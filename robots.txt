@@ -1,7 +1,5 @@
-# robots.txt for ivankyu.com
-
+# ivankyu.com: everything is public, including to search and AI assistant crawlers.
 User-agent: *
 Allow: /
 
-# Sitemap location
 Sitemap: https://ivankyu.com/sitemap.xml

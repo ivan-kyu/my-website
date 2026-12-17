@@ -129,6 +129,8 @@ a:hover {
 
 .visual img {
   width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
 }
 
 /* ---------- Header ---------- */
@@ -914,6 +916,84 @@ a:hover {
 
 .footer-links a {
   color: var(--ink-2);
+}
+
+/* ---------- Phones: denser layout, one headline statement per line ---------- */
+
+@media (max-width: 47.99rem) {
+  .hero {
+    min-height: auto;
+    padding-block: 2rem 2.75rem;
+  }
+
+  .hero-eyebrow {
+    gap: 0.1rem;
+    font-size: 0.8125rem;
+  }
+
+  .hero-title {
+    margin-top: 1rem;
+    font-size: min(8.8vw, 2.75rem);
+  }
+
+  .hero-line {
+    white-space: nowrap;
+  }
+
+  .hero-lead {
+    margin-top: 1.25rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.5rem;
+  }
+
+  .hero-actions .btn {
+    min-height: 2.75rem;
+  }
+
+  .byline {
+    margin-top: 1.5rem;
+  }
+
+  .byline img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .byline span {
+    font-size: 0.8125rem;
+  }
+
+  .section-body {
+    margin-top: 1.75rem;
+  }
+
+  .offer,
+  .case-feature {
+    padding: 1rem;
+  }
+
+  .offer .visual {
+    margin-bottom: 1.25rem;
+  }
+
+  .visual {
+    padding: 0.5rem;
+  }
+
+  .step {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+
+  .timeline > li {
+    padding-block: 1.25rem;
+  }
+
+  .case-grid {
+    gap: 2rem;
+  }
 }
 
 /* ---------- Motion ----------

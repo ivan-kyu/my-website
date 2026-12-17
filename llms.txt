@@ -1,0 +1,24 @@
+# Ivan Kyuchukov
+
+> AI enablement consultant and Forward Deployed Engineer (FDE), based in Oslo, Norway, working remotely and on-site. He builds AI agents and automations, rolls them out with the people who use them, and runs workshops and hands-on coaching for teams, technical or not.
+
+Two ways to work with him:
+
+- **AI enablement for your organization.** For companies of any kind, including businesses without an engineering team. Engagements start with an AI-readiness audit, continue as a 90-day or 30-day implementation and enablement program, and can move to an ongoing retainer.
+- **Hire him for a role.** Forward Deployed Engineer, AI Engineer or AI Enablement roles, full-time or contract, in the Nordics, the EU or remote. Available from January 2027. EU citizen, eligible to work in Norway and the EU, no sponsorship needed.
+
+Background: 10 years of production backends and 2+ years building LLM systems for real users.
+
+## Pages
+
+- [Home](https://ivankyu.com/): overview, services, how engagements work, recent work, experience and contact
+- [Two ways to work with me](https://ivankyu.com/#services): AI enablement for organizations, and roles
+- [How we work together](https://ivankyu.com/#how): audit, implementation and enablement, retainer
+- [Recent work](https://ivankyu.com/#work): AI enablement at Auditdata (regulated health-tech SaaS), a concierge agent for collectors, a brand audit and lead-gen platform, voice and chat agents
+- [Experience](https://ivankyu.com/#experience): work history
+
+## Contact
+
+- [Contact section with email](https://ivankyu.com/#contact)
+- [LinkedIn](https://www.linkedin.com/in/ivan-kyuchukov/)
+- [GitHub](https://github.com/ivan-kyu)
