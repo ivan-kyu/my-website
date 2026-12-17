@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img">
+  <title>AI agents in a HubSpot support desk: a new ticket is triaged, agents prepare a first-line reply, a ticket review and a knowledge-base draft, and all of it goes to the support team.</title>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; font-weight: 500; fill: #4b5f6d; }
+    .s { font-weight: 650; fill: #0f2533; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .c { fill: none; stroke: rgba(15,37,51,.38); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .f { fill: none; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    .n { fill: #ffffff; stroke: #0a6a99; stroke-width: 1.75; }
+    .k { fill: #50c4fa; stroke: #50c4fa; stroke-width: 1.75; }
+    .b { fill: #f6f8fa; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #9db2c0; }
+      .s { fill: #e8f1f6; }
+      .c { stroke: rgba(232,241,246,.38); }
+      .f { stroke: rgba(232,241,246,.2); }
+      .n { fill: #132a38; stroke: #7fd3fb; }
+      .b { fill: #0b1a24; stroke: rgba(232,241,246,.2); }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="c" d="M3 1.5 8 5 3 8.5"/>
+    </marker>
+  </defs>
+
+  <!-- HubSpot frame -->
+  <rect class="f" x="24" y="24" width="432" height="272" rx="14"/>
+  <text class="e" x="440" y="52">HubSpot</text>
+
+  <!-- intake -->
+  <rect class="b" x="46" y="43" width="116" height="34" rx="10"/>
+  <text class="m" x="104" y="66">New ticket</text>
+  <path class="c" d="M104 77V143" marker-end="url(#a)"/>
+  <circle class="k" cx="104" cy="160" r="13"/>
+  <text class="s m" x="104" y="193">Triage</text>
+
+  <!-- fan out -->
+  <path class="c" d="M148 160V114Q148 104 158 104H180" marker-end="url(#a)"/>
+  <path class="c" d="M120 160H180" marker-end="url(#a)"/>
+  <path class="c" d="M148 160V206Q148 216 158 216H180" marker-end="url(#a)"/>
+  <rect class="b" x="184" y="87" width="212" height="34" rx="10"/>
+  <rect class="b" x="184" y="143" width="212" height="34" rx="10"/>
+  <rect class="b" x="184" y="199" width="212" height="34" rx="10"/>
+  <text class="m" x="290" y="110">First-line reply</text>
+  <text class="m" x="290" y="166">Ticket review</text>
+  <text class="m" x="290" y="222">Knowledge-base draft</text>
+
+  <!-- converge -->
+  <path class="c" d="M396 104H410Q420 104 420 114V250" marker-end="url(#a)"/>
+  <path class="c" d="M396 160H410Q420 160 420 170M396 216H410Q420 216 420 226"/>
+  <circle class="n" cx="420" cy="262" r="8"/>
+  <text class="s e" x="402" y="268">Support team</text>
+</svg>

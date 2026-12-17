@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img">
+  <title>AI enablement: your support, sales, ops and admin teams connect through AI agents to the tools they already use, such as CRM, HubSpot and email.</title>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; font-weight: 500; fill: #4b5f6d; }
+    .s { font-weight: 650; fill: #0f2533; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .c { fill: none; stroke: rgba(15,37,51,.38); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .f { fill: none; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    .n { fill: #ffffff; stroke: #0a6a99; stroke-width: 1.75; }
+    .k { fill: #50c4fa; stroke: #50c4fa; stroke-width: 1.75; }
+    .b { fill: #f6f8fa; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #9db2c0; }
+      .s { fill: #e8f1f6; }
+      .c { stroke: rgba(232,241,246,.38); }
+      .f { stroke: rgba(232,241,246,.2); }
+      .n { fill: #132a38; stroke: #7fd3fb; }
+      .b { fill: #0b1a24; stroke: rgba(232,241,246,.2); }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="c" d="M3 1.5 8 5 3 8.5"/>
+    </marker>
+  </defs>
+
+  <!-- team -->
+  <text class="s" x="24" y="80">Your team</text>
+  <text x="24" y="118">Support</text>
+  <text x="24" y="158">Sales</text>
+  <text x="24" y="198">Ops</text>
+  <text x="24" y="238">Admin</text>
+  <path class="c" d="M139 112H150Q160 112 160 122V222Q160 232 150 232H139"/>
+  <path class="c" d="M139 152H160M139 192H160"/>
+  <path class="c" d="M160 172H223" marker-end="url(#a)"/>
+  <circle class="n" cx="128" cy="112" r="8"/>
+  <circle class="n" cx="128" cy="152" r="8"/>
+  <circle class="n" cx="128" cy="192" r="8"/>
+  <circle class="n" cx="128" cy="232" r="8"/>
+
+  <!-- agents -->
+  <circle class="k" cx="240" cy="172" r="13"/>
+  <text class="s m" x="240" y="147">AI agents</text>
+  <path class="c" d="M256 172H311" marker-end="url(#a)"/>
+
+  <!-- tools -->
+  <text class="s" x="316" y="80">Your tools</text>
+  <rect class="f" x="316" y="94" width="136" height="156" rx="14"/>
+  <rect class="b" x="329" y="107" width="110" height="34" rx="10"/>
+  <rect class="b" x="329" y="155" width="110" height="34" rx="10"/>
+  <rect class="b" x="329" y="203" width="110" height="34" rx="10"/>
+  <text class="m" x="384" y="130">CRM</text>
+  <text class="m" x="384" y="178">HubSpot</text>
+  <text class="m" x="384" y="226">Email</text>
+</svg>

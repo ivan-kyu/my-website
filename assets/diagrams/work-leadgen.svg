@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img">
+  <title>Brand audit and lead generation: audit agents review a prospect's website, brand and marketing, and produce a qualified lead and a written diagnosis for sales.</title>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; font-weight: 500; fill: #4b5f6d; }
+    .s { font-weight: 650; fill: #0f2533; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .c { fill: none; stroke: rgba(15,37,51,.38); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .f { fill: none; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    .n { fill: #ffffff; stroke: #0a6a99; stroke-width: 1.75; }
+    .k { fill: #50c4fa; stroke: #50c4fa; stroke-width: 1.75; }
+    .b { fill: #f6f8fa; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #9db2c0; }
+      .s { fill: #e8f1f6; }
+      .c { stroke: rgba(232,241,246,.38); }
+      .f { stroke: rgba(232,241,246,.2); }
+      .n { fill: #132a38; stroke: #7fd3fb; }
+      .b { fill: #0b1a24; stroke: rgba(232,241,246,.2); }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="c" d="M3 1.5 8 5 3 8.5"/>
+    </marker>
+  </defs>
+
+  <!-- prospect -->
+  <rect class="b" x="57" y="38" width="110" height="34" rx="10"/>
+  <rect class="b" x="185" y="38" width="110" height="34" rx="10"/>
+  <rect class="b" x="313" y="38" width="110" height="34" rx="10"/>
+  <text class="m" x="112" y="61">Website</text>
+  <text class="m" x="240" y="61">Brand</text>
+  <text class="m" x="368" y="61">Marketing</text>
+  <path class="c" d="M112 72V80Q112 90 122 90H358Q368 90 368 80V72"/>
+  <path class="c" d="M240 72V113" marker-end="url(#a)"/>
+
+  <!-- audit -->
+  <circle class="k" cx="240" cy="130" r="13"/>
+  <text class="s" x="264" y="136">Audit agents</text>
+
+  <!-- outputs -->
+  <path class="c" d="M240 146V168"/>
+  <path class="c" d="M240 168H146Q136 168 136 178V188" marker-end="url(#a)"/>
+  <path class="c" d="M240 168H334Q344 168 344 178V188" marker-end="url(#a)"/>
+  <rect class="b" x="44" y="192" width="184" height="34" rx="10"/>
+  <rect class="b" x="252" y="192" width="184" height="34" rx="10"/>
+  <text class="m" x="136" y="215">Qualified lead</text>
+  <text class="m" x="344" y="215">Written diagnosis</text>
+
+  <!-- sales -->
+  <path class="c" d="M136 226V236Q136 246 146 246H334Q344 246 344 236V226"/>
+  <path class="c" d="M240 246V262" marker-end="url(#a)"/>
+  <circle class="n" cx="240" cy="274" r="8"/>
+  <text class="s" x="258" y="280">Sales</text>
+</svg>

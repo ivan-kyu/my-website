@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img">
+  <title>Forward Deployed Engineer: a loop of discovery, architecture, build, evals, rollout and adoption, run inside your team.</title>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; font-weight: 500; fill: #4b5f6d; }
+    .s { font-weight: 650; fill: #0f2533; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .c { fill: none; stroke: rgba(15,37,51,.38); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .f { fill: none; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    .n { fill: #ffffff; stroke: #0a6a99; stroke-width: 1.75; }
+    .k { fill: #50c4fa; stroke: #50c4fa; stroke-width: 1.75; }
+    .b { fill: #f6f8fa; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #9db2c0; }
+      .s { fill: #e8f1f6; }
+      .c { stroke: rgba(232,241,246,.38); }
+      .f { stroke: rgba(232,241,246,.2); }
+      .n { fill: #132a38; stroke: #7fd3fb; }
+      .b { fill: #0b1a24; stroke: rgba(232,241,246,.2); }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="c" d="M3 1.5 8 5 3 8.5"/>
+    </marker>
+  </defs>
+
+  <!-- loop, clockwise from top -->
+  <path class="c" d="M247 64.6A96 96 0 0 1 311.9 101.2" marker-end="url(#a)"/>
+  <path class="c" d="M324.1 121.8A96 96 0 0 1 324.9 196.3" marker-end="url(#a)"/>
+  <path class="c" d="M313.1 217.2A96 96 0 0 1 249 255.1" marker-end="url(#a)"/>
+  <path class="c" d="M225 255.4A96 96 0 0 1 160.1 218.8" marker-end="url(#a)"/>
+  <path class="c" d="M147.9 198.2A96 96 0 0 1 147.1 123.7" marker-end="url(#a)"/>
+  <path class="c" d="M158.9 102.8A96 96 0 0 1 223 64.9" marker-end="url(#a)"/>
+
+  <circle class="n" cx="236" cy="64" r="8"/>
+  <circle class="n" cx="319.1" cy="112" r="8"/>
+  <circle class="n" cx="319.1" cy="208" r="8"/>
+  <circle class="n" cx="236" cy="256" r="8"/>
+  <circle class="n" cx="152.9" cy="208" r="8"/>
+  <circle class="n" cx="152.9" cy="112" r="8"/>
+
+  <text class="m" x="236" y="44">Discovery</text>
+  <text x="337" y="118">Architecture</text>
+  <text x="337" y="214">Build</text>
+  <text class="m" x="236" y="286">Evals</text>
+  <text class="e" x="135" y="214">Rollout</text>
+  <text class="e" x="135" y="118">Adoption</text>
+
+  <!-- centre -->
+  <circle class="k" cx="236" cy="160" r="13"/>
+  <text class="s m" x="236" y="194">Your team</text>
+</svg>
