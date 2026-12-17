@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  Source for assets/img/og-image.png (1200x630, the link preview on LinkedIn, Slack, ads).
+  To regenerate: serve the repo root locally, open /docs/redesign/og-template.html at a
+  1200x630 viewport in light mode, and screenshot the viewport.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <style>
+      :root { color-scheme: light; }
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        font-family: var(--font);
+        background: #f6f8fa;
+        color: #0f2533;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        align-items: center;
+        gap: 64px;
+        padding: 0 80px;
+        box-sizing: border-box;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1 {
+        margin: 0;
+        font-size: 84px;
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+      }
+      h1 span { display: block; }
+      .name { margin: 40px 0 0; font-size: 30px; font-weight: 750; letter-spacing: -0.02em; }
+      .role { margin: 6px 0 0; font-size: 24px; color: #4b5f6d; }
+      .photo { width: 420px; height: 420px; border-radius: 40px; overflow: hidden; background: #50c4fa; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1><span>I deploy AI</span><span>into real</span><span>organizations.</span></h1>
+      <p class="name">Ivan Kyuchukov</p>
+      <p class="role">AI Enablement and Forward Deployed Engineering. Oslo / Remote</p>
+    </div>
+    <div class="photo"><img src="/assets/img/ivan-kyuchukov-960.jpg" alt="" /></div>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# GitHub Pages: keep repo-only files off the live site.
+exclude:
+  - docs
+  - README.md
+  - LICENSE

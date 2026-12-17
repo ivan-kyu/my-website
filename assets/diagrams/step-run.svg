@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img">
+  <title>Ongoing support: a loop around the live system. Keep it running, improve it, then move to the next use case.</title>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; font-weight: 500; fill: #4b5f6d; }
+    .s { font-weight: 650; fill: #0f2533; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .c { fill: none; stroke: rgba(15,37,51,.38); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .f { fill: none; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    .n { fill: #ffffff; stroke: #0a6a99; stroke-width: 1.75; }
+    .k { fill: #50c4fa; stroke: #50c4fa; stroke-width: 1.75; }
+    .b { fill: #f6f8fa; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #9db2c0; }
+      .s { fill: #e8f1f6; }
+      .c { stroke: rgba(232,241,246,.38); }
+      .f { stroke: rgba(232,241,246,.2); }
+      .n { fill: #132a38; stroke: #7fd3fb; }
+      .b { fill: #0b1a24; stroke: rgba(232,241,246,.2); }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="c" d="M3 1.5 8 5 3 8.5"/>
+    </marker>
+  </defs>
+
+  <!-- loop, clockwise from top -->
+  <path class="c" d="M261 86.7A90 90 0 0 1 333.6 209.3" marker-end="url(#a)"/>
+  <path class="c" d="M321.9 230.2A90 90 0 0 1 179.3 231.8" marker-end="url(#a)"/>
+  <path class="c" d="M167.2 211.2A90 90 0 0 1 237 86.9" marker-end="url(#a)"/>
+
+  <circle class="n" cx="250" cy="86" r="8"/>
+  <circle class="n" cx="327.9" cy="221" r="8"/>
+  <circle class="n" cx="172.1" cy="221" r="8"/>
+
+  <text class="m" x="250" y="66">Keep it running</text>
+  <text x="344" y="227">Improve</text>
+  <text class="e" x="156" y="227">Next use case</text>
+
+  <!-- centre -->
+  <circle class="k" cx="250" cy="176" r="13"/>
+  <text class="s m" x="250" y="209">Live</text>
+</svg>

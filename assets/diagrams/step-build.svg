@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img">
+  <title>Implementation and enablement: agents and automations built into your CRM and helpdesk, your team trained to use them, and results tracked with KPIs.</title>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; font-weight: 500; fill: #4b5f6d; }
+    .s { font-weight: 650; fill: #0f2533; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .c { fill: none; stroke: rgba(15,37,51,.38); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .f { fill: none; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    .n { fill: #ffffff; stroke: #0a6a99; stroke-width: 1.75; }
+    .k { fill: #50c4fa; stroke: #50c4fa; stroke-width: 1.75; }
+    .b { fill: #f6f8fa; stroke: rgba(15,37,51,.2); stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #9db2c0; }
+      .s { fill: #e8f1f6; }
+      .c { stroke: rgba(232,241,246,.38); }
+      .f { stroke: rgba(232,241,246,.2); }
+      .n { fill: #132a38; stroke: #7fd3fb; }
+      .b { fill: #0b1a24; stroke: rgba(232,241,246,.2); }
+    }
+  </style>
+
+  <!-- tools -->
+  <rect class="b" x="84" y="51" width="104" height="34" rx="10"/>
+  <rect class="b" x="212" y="51" width="104" height="34" rx="10"/>
+  <text class="m" x="136" y="74">CRM</text>
+  <text class="m" x="264" y="74">Helpdesk</text>
+  <path class="c" d="M136 85V96Q136 106 146 106H254Q264 106 264 96V85"/>
+  <path class="c" d="M200 106V156"/>
+
+  <!-- agents -->
+  <circle class="k" cx="200" cy="172" r="13"/>
+  <text class="s" x="225" y="178">Agents and automations</text>
+
+  <!-- KPIs -->
+  <rect class="b" x="56" y="155" width="72" height="34" rx="10"/>
+  <text class="m" x="92" y="178">KPIs</text>
+  <path class="c" d="M128 172H184"/>
+
+  <!-- team -->
+  <path class="c" d="M200 188V245"/>
+  <path class="c" d="M160 245V234Q160 224 170 224H230Q240 224 240 234V245"/>
+  <circle class="n" cx="160" cy="256" r="8"/>
+  <circle class="n" cx="200" cy="256" r="8"/>
+  <circle class="n" cx="240" cy="256" r="8"/>
+  <text x="262" y="262">Your team, trained</text>
+</svg>
