@@ -8,7 +8,7 @@ featured: true
 cta: role
 takeaways:
   - Start HubSpot-native and ship internal drafts before customer-facing auto-replies—and rescope around the Support team's real bottleneck (triage first, not L1 replies first).
-  - Real CRM deployments fail on plumbing, not prompts: default HubSpot workflows overwrote our agent output 45–100 seconds after ticket creation, and CRM field rules silently dropped writes for 25 of 27 products.
+  - "Real CRM deployments fail on plumbing, not prompts: default HubSpot workflows overwrote our agent output 45–100 seconds after ticket creation, and CRM field rules silently dropped writes for 25 of 27 products."
   - Read-back verification, simulated pre-publish tests, and holding back an agent that hit HubSpot's response limit at 374 tickets/week kept bad data out of production.
   - Model credit burn before turning on automation—50 tickets/day running triage plus L1 drafts costs 3,500 to 18,000 HubSpot credits/day.
 faq:

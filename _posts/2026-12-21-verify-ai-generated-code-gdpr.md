@@ -8,7 +8,7 @@ featured: true
 cta: company
 takeaways:
   - In a regulated EU engineering org, AI governance has to be a short, enforceable SDLC standard—one approved coding agent, one blocking review gate with a recorded human override, and an explicit allowlist of MCP servers.
-  - Draw a hard data boundary before anyone connects an agent to a database: production data never, test and pre-prod through approved MCP servers only.
+  - "Draw a hard data boundary before anyone connects an agent to a database: production data never, test and pre-prod through approved MCP servers only."
   - Split pre-merge verification into 4 layers—repo and dependency hygiene, automated CI and security gates, independent AI review, and time-boxed human sign-off—so distrust of AI output turns into repeatable checks.
   - Static policy pages miss real leaks; active reviews caught HubSpot AI model training left ON in production and an internal agent worker routing service code to a non-EU vendor without a DPA.
 faq:

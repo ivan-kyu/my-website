@@ -8,7 +8,7 @@ takeaways:
   - Hire an AI Enablement Consultant when your bottleneck is org-wide adoption—turning paid AI seats into measured workflows, governance, telemetry, and team capability.
   - Hire a Forward Deployed Engineer (FDE) when your bottleneck is shipping a specific AI product, customer integration, or production agent into messy real-world systems.
   - Most 30–150 engineer organizations fail by hiring a generic strategist who cannot write code, or an FDE before leadership agrees on data boundaries and KPIs.
-  - When you need both, sequence them deliberately: audit and guardrails first, then embedded delivery, then team handoff and measurement.
+  - "When you need both, sequence them deliberately: audit and guardrails first, then embedded delivery, then team handoff and measurement."
 faq:
   - q: What is the main difference between an AI Enablement Consultant and a Forward Deployed Engineer?
     a: An AI Enablement Consultant raises an organization's baseline—auditing workflows, setting up usage telemetry and governance, and coaching teams to use AI safely every day. A Forward Deployed Engineer embeds directly with a customer or internal team to architect, build, evaluate, and ship specific production AI systems.
