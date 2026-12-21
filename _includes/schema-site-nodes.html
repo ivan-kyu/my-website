@@ -1,0 +1,20 @@
+{%- comment -%}
+  Short Person and WebSite nodes, so the "@id" references on Writing pages resolve. The full Person is on
+  the home page. Ends without a comma: include it last in a @graph, or add the comma after it.
+  Uses `author` and `person_id`, set in _layouts/base.html.
+{%- endcomment %}
+          {
+            "@type": "Person",
+            "@id": {{ person_id | jsonify }},
+            "name": {{ author.name | jsonify }},
+            "url": {{ author.uri | jsonify }},
+            "image": {{ author.image | absolute_url | jsonify }},
+            "jobTitle": {{ author.job_titles | jsonify }},
+            "sameAs": {{ author.same_as | jsonify }}
+          },
+          {
+            "@type": "WebSite",
+            "@id": {{ "/#website" | absolute_url | jsonify }},
+            "url": {{ "/" | absolute_url | jsonify }},
+            "name": "Ivan Kyuchukov"
+          }

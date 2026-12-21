@@ -1,0 +1,89 @@
+---
+layout: base
+kind: writing
+---
+{%- comment -%}
+  /writing/: every post, newest first, grouped by year. The page's own text (writing/index.html) comes
+  after the list.
+  Once there are 4 posts: "Start here" (posts with `featured: true`) and links to the topics.
+  Once there are writing.search_min_posts posts (_config.yml): a search box (assets/js/writing.js).
+  With no posts, the page is noindex (_layouts/base.html).
+{%- endcomment -%}
+      <div class="page-hero">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><span aria-current="page">Writing</span></li>
+            </ol>
+          </nav>
+
+          <div class="prose">
+            <p class="eyebrow">Writing</p>
+            <h1 class="page-title" id="page-title">{{ page.heading }}</h1>
+            <p class="page-lead">{{ page.lead }}</p>
+            {% include follow.html cta="writing-index" %}
+          </div>
+
+{%- if site.posts.size == 0 %}
+          <section class="section-body prose" aria-labelledby="posts-title">
+            <h2 id="posts-title">Posts</h2>
+            <p>No posts here yet.</p>
+{{ content }}
+          </section>
+{%- else %}
+  {%- if site.posts.size >= 4 %}
+    {%- assign featured = site.posts | where: "featured", true %}
+    {%- if featured.size > 0 %}
+          <section class="section-body" aria-labelledby="featured-title">
+            <h2 class="writing-heading" id="featured-title">Start here</h2>
+            <div class="cards">
+            {%- for p in featured limit: 3 %}
+              {% include post-card.html post=p %}
+            {%- endfor %}
+            </div>
+          </section>
+    {%- endif %}
+          <nav class="section-body writing-topics" aria-labelledby="topics-title">
+            <h2 class="writing-heading" id="topics-title">Topics</h2>
+            <ul class="chips">
+            {%- for t in site.data.topics %}
+              {%- assign tp = site.posts | where: "topic", t[0] %}
+              {%- if tp.size > 0 %}
+              <li><a class="chip" href="/writing/topics/{{ t[0] }}/">{{ t[1].name }} <span class="chip-count">{{ tp.size }}</span></a></li>
+              {%- endif %}
+            {%- endfor %}
+            </ul>
+          </nav>
+  {%- endif %}
+
+          <section class="section-body writing-list" aria-labelledby="posts-title">
+            <h2 class="writing-heading" id="posts-title">All posts</h2>
+  {%- if site.posts.size >= site.writing.search_min_posts %}
+            <div class="writing-search" data-writing-search hidden>
+              <label class="visually-hidden" for="writing-search-field">Search posts</label>
+              <input type="search" id="writing-search-field" placeholder="Search posts" autocomplete="off" />
+              <p class="prose-meta" data-search-empty role="status" hidden>No posts match. Try another word.</p>
+            </div>
+  {%- endif %}
+  {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {%- for year in years %}
+            <div class="post-year">
+              <h3 class="post-year-title">{{ year.name }}</h3>
+              <ol class="posts">
+              {%- for p in year.items %}
+                {% include post-item.html post=p heading="h4" %}
+              {%- endfor %}
+              </ol>
+            </div>
+  {%- endfor %}
+          </section>
+
+          <div class="section-body prose">
+{{ content }}
+          </div>
+{%- endif %}
+        </div>
+      </div>
+
+{% include contact.html cta="writing-index" alt="yes" %}

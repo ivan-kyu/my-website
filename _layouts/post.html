@@ -1,0 +1,162 @@
+---
+layout: base
+kind: post
+---
+{%- comment -%}
+  A post. The text is the Markdown file in _posts/; everything around it comes from its front matter
+  (every field is described in docs/templates/post.md).
+
+  Order: breadcrumbs, header, key takeaways, the text with "On this page" beside it, questions, share
+  links, author. Then the topic's service and more posts, then contact.
+{%- endcomment -%}
+{%- assign topic = site.data.topics[page.topic] -%}
+{%- assign author = site.data.authors[page.author] | default: site.data.authors.ivan -%}
+{%- assign canonical = page.canonical_url | default: page.url | absolute_url -%}
+{%- comment -%} Wide tables scroll sideways on phones instead of squeezing (.table-scroll). {%- endcomment -%}
+{%- assign body = content | replace: "<table>", '<div class="table-scroll"><table>' | replace: "</table>", "</table></div>" -%}
+{%- if page.faq -%}{%- assign has_faq = "yes" -%}{%- else -%}{%- assign has_faq = "no" -%}{%- endif -%}
+{%- capture toc -%}{% include toc.html html=content faq=has_faq %}{%- endcapture -%}
+{%- assign toc = toc | strip %}
+      <article class="post" aria-labelledby="page-title">
+        <div class="page-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="/">Home</a></li>
+                <li><a href="/writing/">Writing</a></li>
+                <li><span aria-current="page">{{ page.title | escape }}</span></li>
+              </ol>
+            </nav>
+
+            <header class="post-header">
+              {%- if topic %}
+              <p class="eyebrow"><a href="/writing/topics/{{ page.topic }}/">{{ topic.name }}</a></p>
+              {%- endif %}
+              <h1 class="page-title" id="page-title">{{ page.title | escape }}</h1>
+              {%- if page.description %}
+              <p class="page-lead">{{ page.description | escape }}</p>
+              {%- endif %}
+              <p class="post-meta">
+                <span>By <a href="{{ author.uri }}" rel="author">{{ author.name }}</a></span>
+                <span aria-hidden="true">·</span>
+                <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+                {%- if page.last_modified_at %}
+                <span aria-hidden="true">·</span>
+                <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d %B %Y" }}</time></span>
+                {%- endif %}
+                <span aria-hidden="true">·</span>
+                <span>{% include reading-time.html content=content %}</span>
+              </p>
+              {%- if page.canonical_url %}
+              {%- assign original = page.canonical_url | split: "/" %}
+              <p class="prose-meta">First published at <a href="{{ page.canonical_url }}" rel="noopener" data-cta="post-original">{{ original[2] }}</a>.</p>
+              {%- endif %}
+            </header>
+
+            {%- if page.takeaways %}
+            <aside class="takeaways panel" aria-labelledby="takeaways-title">
+              <h2 class="takeaways-title" id="takeaways-title">Key takeaways</h2>
+              <ul class="ticks">
+              {%- for item in page.takeaways %}
+                <li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+              {%- endfor %}
+              </ul>
+            </aside>
+            {%- endif %}
+
+            <div class="post-layout{% if toc != '' %} has-toc{% endif %}">
+              {%- if toc != "" %}
+              <div class="post-aside">
+                {{ toc }}
+              </div>
+              {%- endif %}
+              <div class="post-main">
+                <div class="prose post-body">
+{{ body }}
+                </div>
+
+                {%- if page.faq %}
+                <!-- Questions: the same text as the FAQPage structured data in the head -->
+                <section class="prose post-faq" aria-labelledby="faq">
+                  <h2 id="faq">Questions</h2>
+                  <div class="faq">
+                  {%- for item in page.faq %}
+                    <div>
+                      <h3>{{ item.q }}</h3>
+                      {{ item.a | markdownify }}
+                    </div>
+                  {%- endfor %}
+                  </div>
+                </section>
+                {%- endif %}
+
+                <!-- End of the text: analytics.js sends article_read when this comes into view -->
+                <div data-read-end data-topic="{{ page.topic }}"></div>
+
+                {% include share.html url=canonical title=page.title %}
+                {% include author-box.html author=author %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+{%- comment -%}
+  More writing, up to 3: posts on the same topic first, then posts that share a tag, then the latest.
+  `seen` keeps "|URL|" of every post already picked, this one included.
+{%- endcomment -%}
+{%- assign more = "" | split: "" -%}
+{%- capture seen -%}|{{ page.url }}|{%- endcapture -%}
+{%- for p in site.posts -%}
+  {%- if more.size >= 3 -%}{%- break -%}{%- endif -%}
+  {%- capture key -%}|{{ p.url }}|{%- endcapture -%}
+  {%- if page.topic and p.topic == page.topic -%}
+    {%- unless seen contains key -%}
+      {%- assign more = more | push: p -%}
+      {%- assign seen = seen | append: p.url | append: "|" -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for p in site.posts -%}
+  {%- if more.size >= 3 -%}{%- break -%}{%- endif -%}
+  {%- capture key -%}|{{ p.url }}|{%- endcapture -%}
+  {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+  {%- for tag in p.tags -%}
+    {%- if page.tags contains tag -%}
+      {%- assign more = more | push: p -%}
+      {%- assign seen = seen | append: p.url | append: "|" -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- for p in site.posts -%}
+  {%- if more.size >= 3 -%}{%- break -%}{%- endif -%}
+  {%- capture key -%}|{{ p.url }}|{%- endcapture -%}
+  {%- unless seen contains key -%}
+    {%- assign more = more | push: p -%}
+    {%- assign seen = seen | append: p.url | append: "|" -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+{%- if more.size > 0 or topic.service %}
+      <section class="section section-alt post-more" aria-label="Work with me and more writing">
+        <div class="wrap">
+          {% include service-cta.html topic=page.topic %}
+          {%- if more.size > 0 %}
+          <div class="more-writing">
+            <h2 class="section-title" id="more-title">More writing</h2>
+            <div class="cards">
+            {%- for p in more %}
+              {% include post-card.html post=p %}
+            {%- endfor %}
+            </div>
+          </div>
+          {%- endif %}
+        </div>
+      </section>
+      {%- assign contact_alt = "no" -%}
+{%- else -%}
+      {%- assign contact_alt = "yes" -%}
+{%- endif %}
+
+{%- capture contact_cta -%}post-{{ page.slug }}{%- endcapture %}
+{% include contact.html cta=contact_cta paths=page.cta alt=contact_alt %}

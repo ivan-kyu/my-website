@@ -1,0 +1,11 @@
+{%- comment -%}
+  The line above a post in lists and cards: topic, date, reading time.
+  Params: post; show_topic="no" to leave the topic out (on its own topic page).
+{%- endcomment -%}
+{%- assign pm_topic = site.data.topics[include.post.topic] -%}
+<p class="post-item-meta">
+  {%- if pm_topic and include.show_topic != "no" -%}
+  <a href="/writing/topics/{{ include.post.topic }}/">{{ pm_topic.name }}</a><span aria-hidden="true">·</span>
+  {%- endif -%}
+  <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%-d %B %Y" }}</time><span aria-hidden="true">·</span><span>{% include reading-time.html content=include.post.content %}</span>
+</p>

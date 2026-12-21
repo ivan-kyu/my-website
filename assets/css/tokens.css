@@ -27,6 +27,9 @@
   --line: rgb(15 37 51 / 0.12);
   --line-strong: rgb(15 37 51 / 0.28);
   --focus: #0a6a99;
+  /* Code blocks in posts: strings and numbers (keywords use --sky-ink) */
+  --code-string: #8a4b08;
+  --code-number: #7a3e9d;
 
   /* Type */
   --font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -78,6 +81,8 @@
   --line: rgb(232 241 246 / 0.12);
   --line-strong: rgb(232 241 246 / 0.3);
   --focus: #7fd3fb;
+  --code-string: #f0b36b;
+  --code-number: #d2a8ff;
   --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.35);
   --shadow-sheet: 0 -24px 64px rgb(0 0 0 / 0.5);
   --shadow-card: 0 -10px 32px rgb(0 0 0 / 0.4);

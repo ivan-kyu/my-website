@@ -1,0 +1,70 @@
+{%- comment -%}
+  Structured data for a post: BlogPosting, its WebPage (also an FAQPage when the post has `faq:`, with
+  the same text as the visible FAQ), the author, the site and the breadcrumbs.
+  Uses the variables set in _layouts/base.html.
+{%- endcomment -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": {{ url | append: "#article" | jsonify }},
+            "headline": {{ page.title | jsonify }},
+            "description": {{ description | jsonify }},
+            "url": {{ url | jsonify }},
+            "mainEntityOfPage": { "@id": {{ url | append: "#webpage" | jsonify }} },
+            "image": {{ image | jsonify }},
+            "datePublished": {{ published | jsonify }},
+            "dateModified": {{ modified | jsonify }},
+            "author": { "@id": {{ person_id | jsonify }} },
+            "publisher": { "@id": {{ "/#person" | absolute_url | jsonify }} },
+            "isPartOf": { "@id": {{ "/writing/#blog" | absolute_url | jsonify }} },
+{%- if page.canonical_url %}
+            "isBasedOn": {{ page.canonical_url | jsonify }},
+{%- endif %}
+{%- if topic %}
+            "articleSection": {{ topic.name | jsonify }},
+            "about": { "@type": "Thing", "name": {{ topic.name | jsonify }} },
+{%- endif %}
+{%- if page.tags.size > 0 %}
+            "keywords": {{ page.tags | jsonify }},
+{%- endif %}
+            "wordCount": {{ words }},
+            "timeRequired": "PT{{ minutes }}M",
+            "inLanguage": "en"
+          },
+          {
+            "@type": {% if page.faq %}["WebPage", "FAQPage"]{% else %}"WebPage"{% endif %},
+            "@id": {{ url | append: "#webpage" | jsonify }},
+            "url": {{ url | jsonify }},
+            "name": {{ doc_title | jsonify }},
+            "isPartOf": { "@id": {{ "/#website" | absolute_url | jsonify }} },
+            "breadcrumb": { "@id": {{ url | append: "#breadcrumb" | jsonify }} },
+            "primaryImageOfPage": { "@type": "ImageObject", "url": {{ image | jsonify }} },
+{%- if page.faq %}
+            "mainEntity": [
+  {%- for item in page.faq %}
+              {
+                "@type": "Question",
+                "name": {{ item.q | strip | jsonify }},
+                "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | markdownify | strip_html | strip | jsonify }} }
+              }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+            ],
+{%- endif %}
+            "inLanguage": "en"
+          },
+{% include schema-site-nodes.html %},
+          {
+            "@type": "BreadcrumbList",
+            "@id": {{ url | append: "#breadcrumb" | jsonify }},
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ "/" | absolute_url | jsonify }} },
+              { "@type": "ListItem", "position": 2, "name": "Writing", "item": {{ "/writing/" | absolute_url | jsonify }} },
+              { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ url | jsonify }} }
+            ]
+          }
+        ]
+      }
+    </script>

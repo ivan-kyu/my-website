@@ -1,0 +1,28 @@
+# Post authors. A post's `author:` names one of these keys; the default is ivan (_config.yml).
+# The post layout shows the bio box from this; jekyll-feed reads name and uri.
+# Only facts that are already on the site.
+
+ivan:
+  name: Ivan Kyuchukov
+  uri: https://ivankyu.com/
+  # The full Person node is on the home page; posts refer to it by this @id
+  person_id: /#person
+  image: /assets/img/ivan-kyuchukov-192.jpg
+  role: AI enablement consultant and Forward Deployed Engineer, Oslo
+  # For structured data
+  job_titles: [AI Enablement Consultant, Forward Deployed Engineer]
+  same_as:
+    - https://www.linkedin.com/in/ivan-kyuchukov/
+    - https://github.com/ivan-kyu
+    - https://business.ivankyu.com/
+  bio: >-
+    I find where AI helps an organization, build agents and automations into the tools its teams already
+    use, and train the people who use them. 10 years of production backends and 2+ years building LLM
+    systems for real users. Since May 2026, I lead AI enablement at Auditdata, a regulated health-tech SaaS.
+  links:
+    - label: About me
+      url: /
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/ivan-kyuchukov/
+    - label: GitHub
+      url: https://github.com/ivan-kyu

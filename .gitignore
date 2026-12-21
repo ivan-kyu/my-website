@@ -34,3 +34,9 @@ yarn-error.log*
 next-env.d.ts
 # local browser automation output
 .playwright-mcp/
+# Jekyll local preview: the built site and the gems (see Gemfile)
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.bundle/
+/vendor/

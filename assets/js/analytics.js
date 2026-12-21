@@ -1,5 +1,5 @@
-// Analytics and contact: cookie consent banner, lead and outbound-click events, the "Copy email"
-// button, campaign attribution.
+// Analytics and contact: cookie consent banner, lead, outbound-click, share and reading events, the
+// "Copy email" and "Copy link" buttons, campaign attribution.
 //
 // The Google tag itself, and its Consent Mode v2 defaults (everything denied), are inline
 // at the top of every page's <head>, so they run before gtag.js loads. That inline block
@@ -101,7 +101,15 @@
   const onLinkClick = (event) => {
     if (event.type === "auxclick" && event.button !== 1) return; // middle click only
     const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
-    if (!link || link.dataset.track === "none") return;
+    if (!link) return;
+
+    // Share links under a post (data-share is the method): a share, not a lead or an outbound click,
+    // even when the link is a mailto: or goes to LinkedIn.
+    if (link.dataset.share) {
+      gtag("event", "share", { method: link.dataset.share, content_type: "article", item_id: location.pathname });
+      return;
+    }
+    if (link.dataset.track === "none") return;
 
     const page_path = location.pathname;
     const cta_location = link.dataset.cta || "unspecified";
@@ -208,6 +216,48 @@
       });
     }
   });
+
+  /* ---------- Copy link ---------- */
+
+  // "Copy link" under a post: copies the post's canonical URL (data-copy-link), so the copy has no
+  // campaign tags or #fragment. Starts hidden, like "Copy email".
+  for (const button of document.querySelectorAll("[data-copy-link]")) button.hidden = false;
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target instanceof Element ? event.target.closest("[data-copy-link]") : null;
+    if (!button) return;
+    if (!buttonText.has(button)) buttonText.set(button, button.textContent);
+
+    const url = button.dataset.copyLink || `${location.origin}${location.pathname}`;
+    const copied = await copyText(url);
+    button.textContent = copied ? "Copied" : "Copy failed";
+    announce(copied ? "Link copied" : `Couldn't copy. The link is ${url}`);
+    clearTimeout(button.resetTimer);
+    button.resetTimer = setTimeout(() => {
+      button.textContent = buttonText.get(button);
+    }, 2500);
+
+    if (copied) {
+      gtag("event", "share", { method: "copy_link", content_type: "article", item_id: location.pathname });
+    }
+  });
+
+  /* ---------- Reading ---------- */
+
+  // The end of a post's text is marked data-read-end. When it scrolls into view, the post was read
+  // through: article_read, once per page view. Page views alone can't tell a read from a bounce.
+  const readEnd = document.querySelector("[data-read-end]");
+  if (readEnd && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      gtag("event", "article_read", {
+        page_path: location.pathname,
+        topic: readEnd.dataset.topic || "none",
+      });
+    });
+    observer.observe(readEnd);
+  }
 
   /* ---------- Consent banner ---------- */
 

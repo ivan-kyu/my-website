@@ -1,5 +1,71 @@
-# GitHub Pages: keep repo-only files off the live site.
+# GitHub Pages builds this repo with Jekyll on every push to main (the github-pages gem: Jekyll 3.10,
+# kramdown with GitHub-flavored Markdown, Rouge, safe mode, whitelisted plugins only).
+#
+# Pages without front matter (most of the site) are copied as they are. Only the Writing section is
+# generated: posts in _posts/, layouts in _layouts/, shared blocks in _includes/, authors and topics in
+# _data/. A few static pages carry an empty front matter block so they can list the latest posts.
+# How to write a post: README.md, "Writing".
+
+title: Ivan Kyuchukov
+description: >-
+  Notes from deploying AI in real organizations: Claude Code rollouts, AI KPIs, AI support agents, and AI
+  adoption in regulated companies.
+url: https://ivankyu.com
+baseurl: ""
+# For the github-metadata plugin GitHub Pages always runs; set here so local builds don't call the API
+repository: ivan-kyu/my-website
+lang: en
+timezone: Europe/Oslo
+
+# Read by jekyll-feed for the feed's author
+author:
+  name: Ivan Kyuchukov
+  uri: https://ivankyu.com/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+# Posts live at /writing/SLUG/. SLUG comes from the file name (2027-01-10-SLUG.md), or from `slug:`.
+permalink: /writing/:title/
+
+plugins:
+  - jekyll-feed
+
+# The feed: /feed.xml (Atom), the latest 20 posts, full text
+feed:
+  path: feed.xml
+  posts_limit: 20
+
+# Writing settings used by the layouts
+writing:
+  # Words per minute for "N min read"
+  words_per_minute: 220
+  # A topic page is indexed (and listed in sitemap.xml) once it has this many posts; until then it is
+  # a thin page, so it stays noindex.
+  topic_min_posts: 2
+  # The search box on /writing/ appears once there are this many posts.
+  search_min_posts: 6
+  # "Get new posts by email" on /writing/ and under each post. Empty to hide it.
+  subscribe_url: https://business.ivankyu.com/subscribe
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: ivan
+
+# Repo-only files stay off the live site. Setting this list replaces Jekyll's own defaults, so the
+# Ruby and Node files are listed too.
 exclude:
   - docs
   - README.md
   - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

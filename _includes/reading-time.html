@@ -1,0 +1,4 @@
+{%- comment -%} "N min read" for include.content (a post's text). Words per minute: _config.yml. {%- endcomment -%}
+{%- assign rt_words = include.content | strip_html | number_of_words -%}
+{%- assign rt_minutes = rt_words | times: 1.0 | divided_by: site.writing.words_per_minute | round | at_least: 1 -%}
+{{- rt_minutes }} min read

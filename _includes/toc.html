@@ -1,0 +1,22 @@
+{%- comment -%}
+  "On this page": built from the post's <h2> headings, with the ids kramdown gives them. Shown once a
+  post has 3 or more; `toc: false` in a post's front matter turns it off. Params: html (the post's
+  rendered text), faq ("yes" adds the Questions section at the end).
+  assets/js/writing.js marks the section being read.
+{%- endcomment -%}
+{%- assign toc_parts = include.html | split: '<h2 id="' -%}
+{%- if toc_parts.size > 3 and page.toc != false -%}
+<nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol>
+  {%- for part in toc_parts offset: 1 %}
+    {%- assign toc_id = part | split: '"' | first -%}
+    {%- assign toc_label = part | split: '</h2>' | first | remove_first: toc_id | remove_first: '">' | strip_html | strip %}
+    <li><a href="#{{ toc_id }}">{{ toc_label }}</a></li>
+  {%- endfor %}
+  {%- if include.faq == "yes" %}
+    <li><a href="#faq">Questions</a></li>
+  {%- endif %}
+  </ol>
+</nav>
+{%- endif -%}

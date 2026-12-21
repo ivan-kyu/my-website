@@ -1,7 +1,7 @@
 /*
   Layout and components. Values come from tokens.css.
   Order: base, layout, header, buttons, hero, sheet, home sections (in page order),
-  subpages, footer, consent banner, phones, motion.
+  subpages, writing, footer, consent banner, phones, motion.
 */
 
 /* ---------- Base ---------- */
@@ -170,14 +170,16 @@ a:hover {
 .nav a {
   color: var(--ink-2);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav a:hover,
-.nav a[aria-current="page"] {
+.nav a[aria-current] {
   color: var(--ink);
 }
 
-.nav a[aria-current="page"] {
+/* "page" on the page itself, "true" for its section (Blog, on a post) */
+.nav a[aria-current] {
   font-weight: 650;
 }
 
@@ -230,7 +232,7 @@ a:hover {
   display: block;
 }
 
-/* Tablets: tighter, so the four page links on subpages fit next to the button */
+/* Tablets: tighter, so the five page links fit next to the button */
 @media (max-width: 63.99rem) {
   .header-inner {
     gap: 1.25rem;
@@ -247,11 +249,14 @@ a:hover {
   }
 }
 
-/* Small tablets (768-895px): tighter still, so the four page links fit next to the theme switch */
+/* Small tablets (768-895px): tighter still, so the five page links fit next to the theme switch */
 @media (min-width: 48rem) and (max-width: 55.99rem) {
-  .header-inner,
-  .nav {
+  .header-inner {
     gap: 0.875rem;
+  }
+
+  .nav {
+    gap: 0.75rem;
   }
 
   .brand {
@@ -259,7 +264,7 @@ a:hover {
   }
 
   .nav {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
 
   .header-actions {
@@ -1414,6 +1419,638 @@ a:hover {
 
   .page-hero .hero-actions .btn {
     flex: 1 1 auto;
+  }
+}
+
+/* ---------- Writing: posts, /writing/, topic pages (built by Jekyll from _layouts/) ---------- */
+
+/* Pills: topic links, share links, "Copy link" */
+.chips,
+.share-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) ease;
+}
+
+.chip:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip[hidden] {
+  display: none;
+}
+
+.chip-count {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* Lists of posts: /writing/, topic pages, "Latest writing" */
+.writing-heading {
+  font-size: var(--text-h3);
+  font-weight: 700;
+}
+
+.writing-heading + * {
+  margin-top: 1rem;
+}
+
+.writing-list,
+.writing-topics {
+  max-width: 48rem;
+}
+
+.post-year + .post-year {
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+.post-year-title {
+  margin-bottom: 0.25rem;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+
+.posts h4 {
+  font-size: var(--text-h3);
+  font-weight: 700;
+}
+
+.posts h3 a,
+.posts h4 a,
+.post-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.posts h3 a:hover,
+.posts h4 a:hover,
+.post-card:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.posts .post-item-meta {
+  margin-top: 0;
+}
+
+.post-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.post-item-meta + h3,
+.post-item-meta + h4 {
+  margin-top: 0.35rem;
+}
+
+.post-item-meta a {
+  position: relative; /* above the card's stretched link */
+  z-index: 1;
+  color: var(--sky-ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.post-item-meta a:hover {
+  text-decoration: underline;
+}
+
+.posts > li[hidden],
+.post-year[hidden] {
+  display: none;
+}
+
+/* A post as a card: the title's link covers the whole card */
+.post-card {
+  position: relative;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) ease;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-lift);
+}
+
+.post-card h3 {
+  margin-top: 0.6rem;
+}
+
+/* In a card the topic gets its own line, above the date */
+.post-card .post-item-meta > a {
+  flex-basis: 100%;
+}
+
+.post-card .post-item-meta > a + span {
+  display: none;
+}
+
+.post-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.post-card h3 a:focus-visible {
+  outline: none;
+}
+
+.post-card:has(h3 a:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.prose > .follow {
+  margin-top: 1.5rem;
+}
+
+.follow a {
+  font-weight: 600;
+}
+
+.writing-search input {
+  width: min(100%, 26rem);
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.writing-search input::placeholder {
+  color: var(--ink-2);
+}
+
+.writing-search [data-search-empty] {
+  margin-top: 0.75rem;
+}
+
+.writing-search + .post-year {
+  margin-top: 1.5rem;
+}
+
+/* "Latest writing" on the home page and "Writing on ..." on the service pages */
+.latest-writing {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  max-width: 48rem;
+}
+
+.section > .wrap > .latest-writing:first-child {
+  margin-top: 0;
+}
+
+.latest-title {
+  font-size: var(--text-h3);
+  font-weight: 700;
+}
+
+.latest-writing .posts {
+  margin-top: 1rem;
+}
+
+.latest-writing .section-title + .posts {
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+
+.latest-more {
+  margin-top: 1rem;
+}
+
+/* Two alternate sections in a row (FAQ, then Writing) read as one band: no double gap */
+.section-alt + .section-alt {
+  padding-top: 0;
+}
+
+/* The post */
+.post-header {
+  max-width: 48rem;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.post-header .eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-header .eyebrow a:hover {
+  text-decoration: underline;
+}
+
+.post-header .page-title {
+  max-width: 24ch;
+  font-size: clamp(2rem, 1.45rem + 2.6vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin-top: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.post-meta a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.post-header .prose-meta {
+  margin-top: 0.5rem;
+}
+
+.takeaways {
+  max-width: 44rem;
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+.takeaways-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--sky-ink);
+}
+
+.takeaways .ticks li:last-child {
+  padding-bottom: 0;
+}
+
+/* Text left, "On this page" right and sticky; on narrower screens "On this page" comes first */
+.post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem);
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+@media (min-width: 64rem) {
+  .post-layout.has-toc {
+    grid-template-columns: minmax(0, 44rem) minmax(12rem, 16rem);
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  .post-layout.has-toc .post-aside {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .post-layout.has-toc .post-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.toc {
+  font-size: var(--text-sm);
+}
+
+.toc-title {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.toc ol {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.6rem;
+}
+
+.toc a {
+  display: block;
+  padding: 0.3rem 0 0.3rem 0.85rem;
+  border-left: 2px solid var(--line);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--ink);
+}
+
+.toc a[aria-current] {
+  border-left-color: var(--sky);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+@media (max-width: 63.99rem) {
+  .toc {
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+}
+
+/* Post text, on top of the .prose styles above */
+.post-body > :first-child {
+  margin-top: 0;
+}
+
+.heading-link {
+  color: var(--ink-3);
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.post-body :is(h2, h3):hover .heading-link,
+.heading-link:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .heading-link {
+    display: none;
+  }
+}
+
+.prose a {
+  overflow-wrap: break-word;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.prose pre code {
+  font-size: inherit;
+}
+
+.prose img {
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+}
+
+.prose figure {
+  margin-block: 2rem;
+}
+
+.prose figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.prose hr {
+  margin-block: 2.5rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose blockquote p {
+  color: var(--ink);
+}
+
+.prose ol > li {
+  padding-left: 0.25rem;
+}
+
+.prose ol > li + li {
+  margin-top: 0.5rem;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.5rem;
+}
+
+/* Code highlighting (Rouge, which GitHub Pages runs) */
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cs,
+.highlight .cp {
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kr,
+.highlight .kt,
+.highlight .kc,
+.highlight .ow,
+.highlight .nt {
+  color: var(--sky-ink);
+  font-weight: 600;
+}
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sb,
+.highlight .sd,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .sr,
+.highlight .ss,
+.highlight .na {
+  color: var(--code-string);
+}
+
+.highlight .m,
+.highlight .mi,
+.highlight .mf,
+.highlight .mh,
+.highlight .mo,
+.highlight .il {
+  color: var(--code-number);
+}
+
+.highlight .nf,
+.highlight .fm,
+.highlight .nc {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.highlight .gd {
+  color: var(--code-string);
+}
+
+.highlight .gi {
+  color: var(--sky-ink);
+}
+
+/* Questions under a post */
+.post-faq {
+  margin-top: 3rem;
+}
+
+.post-faq .faq {
+  margin-top: 1rem;
+}
+
+.post-faq .faq > div + div {
+  margin-top: 0;
+}
+
+/* Share links and the author, under the text */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.share-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.author-box {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.author-box img {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-name {
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: var(--tracking-tight);
+}
+
+.author-name a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.author-name a:hover {
+  text-decoration: underline;
+}
+
+.author-role {
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--sky-ink);
+}
+
+.author-bio {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+}
+
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* The service a topic leads to: under each post, and on the topic's page */
+.service-cta {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-width: 48rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  background: var(--surface);
+  border-radius: var(--r-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.service-cta h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
+  font-weight: 750;
+}
+
+.service-cta p:not(.eyebrow) {
+  max-width: 40rem;
+  color: var(--ink-2);
+}
+
+.service-cta .btn {
+  margin-top: 0.5rem;
+}
+
+.more-writing {
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.more-writing:first-child {
+  margin-top: 0;
+}
+
+.more-writing .cards {
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+
+@media (max-width: 47.99rem) {
+  .author-box {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .share {
+    margin-top: 2.25rem;
   }
 }
 

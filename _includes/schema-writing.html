@@ -1,0 +1,45 @@
+{%- comment -%}
+  Structured data for /writing/: the Blog with every post, the author, the site and the breadcrumbs.
+  Uses the variables set in _layouts/base.html.
+{%- endcomment -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Blog",
+            "@id": {{ url | append: "#blog" | jsonify }},
+            "url": {{ url | jsonify }},
+            "name": {{ page.blog_name | default: title | jsonify }},
+            "description": {{ og_description | jsonify }},
+            "author": { "@id": {{ person_id | jsonify }} },
+            "publisher": { "@id": {{ person_id | jsonify }} },
+            "isPartOf": { "@id": {{ "/#website" | absolute_url | jsonify }} },
+            "inLanguage": "en",
+            "blogPost": [
+{%- for post in site.posts %}
+              {
+                "@type": "BlogPosting",
+                "@id": {{ post.url | absolute_url | append: "#article" | jsonify }},
+                "headline": {{ post.title | jsonify }},
+                "description": {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | jsonify }},
+                "url": {{ post.url | absolute_url | jsonify }},
+                "datePublished": {{ post.date | date_to_xmlschema | jsonify }},
+                "dateModified": {{ post.last_modified_at | default: post.date | date_to_xmlschema | jsonify }},
+                "author": { "@id": {{ person_id | jsonify }} }
+              }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+            ]
+          },
+{% include schema-site-nodes.html %},
+          {
+            "@type": "BreadcrumbList",
+            "@id": {{ url | append: "#breadcrumb" | jsonify }},
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ "/" | absolute_url | jsonify }} },
+              { "@type": "ListItem", "position": 2, "name": "Writing", "item": {{ url | jsonify }} }
+            ]
+          }
+        ]
+      }
+    </script>
