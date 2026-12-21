@@ -2,9 +2,9 @@
 
 Personal site. Plain HTML and CSS, plus a blog (Writing) written in Markdown. GitHub Pages builds the repo with Jekyll on
 every push to main: pages without front matter are copied as they are, and the Writing pages are generated from
-`_posts/`. Nothing to install to publish. Four small scripts: the card-stack scroll effect on the home page, the
-light/dark switch, analytics (cookie consent, click tracking, "Copy email" and "Copy link"), and the Writing extras
-(section links, "On this page", search).
+`_posts/`. Nothing to install to publish. Five small scripts: the card-stack scroll effect on the home page, the
+light/dark switch, the phone menu, analytics (cookie consent, click tracking, "Copy email" and "Copy link"), and the
+Writing extras (section links, "On this page", search).
 
 ## What the site sells
 
@@ -59,13 +59,14 @@ assets/css/tokens.css             design tokens: colors (light by default + dark
 assets/css/site.css               layout and components: home sections, then subpages, footer, consent banner
 assets/js/stack.js                pins the hero so the page slides over it, and makes the header name scroll to the top
 assets/js/theme.js                the light/dark switch in the header (light is the default; see "Theme")
+assets/js/menu.js                 closes the phone menu after a tap on a link (the menu itself is a popover, no script needed)
 assets/js/analytics.js            cookie banner, generate_lead, outbound_click, share and article_read, Copy email and Copy link, attribution
 assets/js/writing.js              Writing pages: section links in posts, "On this page" highlighting, search on /writing/
 assets/diagrams/                  line diagrams (SVG, own light/dark colors: dark when the src ends in #dark), one per offer, step and case
-assets/fonts/                     Schibsted Grotesk (self-hosted, SIL OFL, see OFL.txt)
+assets/fonts/                     Schibsted Grotesk for everything (OFL.txt) and Familjen Grotesk for the hero headline (OFL-familjen-grotesk.txt), self-hosted, SIL OFL
 assets/img/                       portrait (192 avatar, 960), favicon, apple-touch-icon, og-image (link preview)
 assets/img/og/                    link previews for the service pages and the case study (posts: og/writing/)
-docs/redesign/                    notes, and og-template.html: the source of every link preview
+docs/redesign/                    notes, og-template.html (the source of every link preview), hero-fonts.html (headline font test)
 docs/templates/post.md            template for a post, with every front matter field explained (docs/ is not published)
 favicon.ico                       48px icon at the root, where crawlers look first
 robots.txt                        crawl rules (everything allowed, AI crawlers named)
@@ -82,17 +83,30 @@ The static pages don't use templates, so these are copied into each page. The Wr
 - **Google tag**, at the top of `<head>` (the comment starts with `Google tag (GA4)`). It sets Consent Mode v2
   defaults to denied, re-applies a stored "granted" choice, then loads gtag.js for `G-0CM47J2MBZ`.
 - **Theme** block in `<head>`, right after the `color-scheme` and `theme-color` meta tags (see "Theme").
-- `<script src="/assets/js/theme.js" defer>` and `<script src="/assets/js/analytics.js" defer>` in `<head>`.
-- **Header** on subpages (five page links, the last one Blog; mark the current one with `aria-current="page"`), then
-  the theme switch and "Get in touch" inside `.header-actions`. The home page has its own section links, then Blog.
+- The stylesheets and scripts in `<head>` (`theme.js`, `menu.js`, `analytics.js`), each with
+  `?v={{ site.time | date: '%Y%m%d%H%M' }}` after the file name (see "Asset versions").
+- **Header**: the menu button (`.menu-toggle`, phones only), the IK logo (`.brand`, an inline SVG: the letters are
+  Young Serif, SIL OFL, turned into outlines, so no font file is loaded for it), the page links (`.site-nav`, with
+  `id="site-menu" popover`), then the theme switch and "Get in touch" inside `.header-actions`. On subpages the links
+  are Home, then the four service and case pages, then Blog; mark the current one with `aria-current="page"`. The home
+  page has its own section links, then Blog. On phones the links open as a full-screen menu below the header: the
+  browser's popover does the opening, closing, Esc and tap-outside; `menu.js` only closes it after a link is tapped.
+  The 404 page has no links, so no menu button either.
 - **Footer**: page links, profile links, Privacy, and the `Cookie settings` button (`data-consent-open`).
 
 For a new page, copy the closest existing one: it already has all of the above, plus canonical, Open Graph,
 Twitter and JSON-LD to adapt.
 
 Pages that list posts (home, the three service pages, the case study) start with an empty front matter block (`---`
-twice) and contain `{% include latest-posts.html ... %}`. That is all Jekyll touches on them. They must not contain
-`{{` or `{%` anywhere else.
+twice) and contain `{% include latest-posts.html ... %}`. Privacy and 404 have front matter too, for the asset
+versions (404 also sets `permalink: /404.html`, or Jekyll would move it to `/404/`). The asset versions and the posts
+list are all Jekyll touches on these pages. They must not contain `{{` or `{%` anywhere else.
+
+### Asset versions
+
+Every link to the CSS and JS ends in `?v=` plus the build time, so each push gives browsers (and Cloudflare, which
+keeps them for 4 hours) a new URL. Without it, phones kept the old `site.css` for hours after a release and showed
+new pages unstyled. A new page needs the same `?v=` on its stylesheet and script links, and front matter.
 
 ## Theme
 

@@ -153,12 +153,72 @@ a:hover {
   min-height: var(--header-h);
 }
 
+/* Logo: IK as outlines (Young Serif), see the header markup */
 .brand {
-  font-weight: 750;
-  letter-spacing: var(--tracking-tight);
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.25rem;
   color: var(--ink);
   text-decoration: none;
   margin-right: auto;
+}
+
+.brand-mark {
+  display: block;
+  width: auto;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+/* The page links. On phones they are a popover that the menu button opens (see below); from 48rem
+   they sit in the header, and these rules undo the browser's own popover styles. */
+.site-nav {
+  display: block;
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
+}
+
+/* Menu button: phones only */
+.menu-toggle {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: -0.5rem; /* the icon, not the button, lines up with the page edge */
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.menu-toggle:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.menu-toggle svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.menu-toggle .icon-close,
+.site-header:has(.site-nav:popover-open) .menu-toggle .icon-menu {
+  display: none;
+}
+
+.site-header:has(.site-nav:popover-open) .menu-toggle .icon-close {
+  display: block;
 }
 
 .nav {
@@ -243,9 +303,72 @@ a:hover {
   }
 }
 
+/* Phones: the menu button left of the logo; the page links open below the header and fill the screen */
 @media (max-width: 47.99rem) {
-  .site-nav {
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .site-nav:not(:popover-open) {
     display: none;
+  }
+
+  .site-nav:popover-open {
+    position: fixed;
+    inset: calc(var(--header-h) + 1px) 0 0;
+    padding: 0.5rem var(--gutter) 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+  }
+
+  .site-nav .nav {
+    flex-direction: column;
+    gap: 0;
+    font-size: 1.375rem;
+  }
+
+  .site-nav .nav a {
+    display: block;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 650;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .site-nav .nav a[aria-current="page"] {
+    color: var(--sky-ink);
+  }
+}
+
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  .site-nav:popover-open {
+    animation: menu-in 200ms var(--ease-out);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* Browsers without popovers (Safari before 17): no menu button, and the links stay hidden on phones as before */
+@supports not selector(:popover-open) {
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 47.99rem) {
+    .site-nav {
+      display: none;
+    }
   }
 }
 
@@ -257,13 +380,6 @@ a:hover {
 
   .nav {
     gap: 0.75rem;
-  }
-
-  .brand {
-    font-size: 0.9375rem;
-  }
-
-  .nav {
     font-size: 0.8125rem;
   }
 
@@ -277,16 +393,8 @@ a:hover {
   }
 }
 
-/* Smallest phones (under 360px): tighter, so the name, the theme switch and the button share one line */
+/* Smallest phones (under 360px): tighter, so the menu button, the logo, the theme switch and the button share one line */
 @media (max-width: 22.49rem) {
-  .header-inner {
-    gap: 0.75rem;
-  }
-
-  .brand {
-    font-size: 0.9375rem;
-  }
-
   .header-actions {
     gap: 0.375rem;
   }
@@ -386,10 +494,17 @@ a:hover {
   color: var(--sky-ink);
 }
 
+/* FDE: the full name is in its title, for screen readers and on hover; no dotted underline */
+.hero-kicker abbr {
+  text-decoration: none;
+}
+
+/* The slogan, in Familjen Grotesk (its heaviest weight is 700) */
 .hero-title {
   margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+  font-family: var(--font-display);
   font-size: min(var(--text-display), 11svh);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: var(--tracking-display);
 }
@@ -1951,6 +2066,12 @@ a:hover {
   border-top: 1px solid var(--line);
 }
 
+/* After the questions, whose last row already ends with a line: no second line right under it */
+.post-faq ~ .share {
+  padding-top: 0;
+  border-top: 0;
+}
+
 .share-title {
   font-size: var(--text-sm);
   font-weight: 700;
@@ -2044,6 +2165,50 @@ a:hover {
 }
 
 @media (max-width: 47.99rem) {
+  /* On a post the trail stops at Writing: the post's title is right below it */
+  .post .crumbs li:last-child {
+    display: none;
+  }
+
+  /* Sections of /writing/ and topic pages, far enough apart to read as separate blocks */
+  .page-hero .writing-section {
+    margin-top: 3rem;
+  }
+
+  /* Topic on its own line, so the date and reading time never wrap after a dangling dot */
+  .posts .post-item-meta > a {
+    flex-basis: 100%;
+  }
+
+  .posts .post-item-meta > a + span {
+    display: none;
+  }
+
+  /* Under a post's title: the author on one line, the date and reading time on the next */
+  .post-meta > span:first-child {
+    flex-basis: 100%;
+  }
+
+  .post-meta > span:first-child + span {
+    display: none;
+  }
+
+  /* Titles in lists use the full width rather than balanced, narrow lines */
+  .posts h3,
+  .posts h4,
+  .post-card h3 {
+    text-wrap: pretty;
+  }
+
+  /* "Get new posts": the label above the links */
+  .follow {
+    gap: 0.35rem 1.25rem;
+  }
+
+  .follow > span {
+    flex-basis: 100%;
+  }
+
   .author-box {
     grid-template-columns: 1fr;
     gap: 1rem;

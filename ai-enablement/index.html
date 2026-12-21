@@ -31,7 +31,7 @@
     <link rel="canonical" href="https://ivankyu.com/ai-enablement/" />
 
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f6f8fa" />
+    <meta name="theme-color" content="#ffffff" />
     <!-- Theme: light unless the visitor chose dark with the switch in the header (assets/js/theme.js).
          Same block on every page; it runs before the CSS, so a dark page never flashes light. -->
     <script>
@@ -167,19 +167,36 @@
     </script>
 
     <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/tokens.css" />
-    <link rel="stylesheet" href="/assets/css/site.css" />
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/analytics.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/tokens.css?v={{ site.time | date: '%Y%m%d%H%M' }}" />
+    <link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%Y%m%d%H%M' }}" />
+    <script src="/assets/js/theme.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+    <script src="/assets/js/menu.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+    <script src="/assets/js/analytics.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">Ivan Kyuchukov</a>
-        <nav class="site-nav" aria-label="Main">
+        <!-- Menu button, phones only: opens the page links as a popover (assets/js/menu.js closes it after a tap) -->
+        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+        <a class="brand" href="/">
+          <!-- Logo: IK in Young Serif (SIL OFL), as outlines -->
+          <svg class="brand-mark" viewBox="0 0 1147 750" width="37" height="24" aria-hidden="true">
+            <path d="M249 595Q249 635 264 662Q279 690 316 690H322Q337 690 337 705V735Q337 750 322 750H15Q0 750 0 735V705Q0 690 15 690H22Q60 690 74 662Q89 635 89 595V155Q89 115 74 88Q60 60 22 60H15Q0 60 0 45V15Q0 0 15 0H322Q337 0 337 15V45Q337 60 322 60H316Q279 60 264 88Q249 115 249 155ZM1132 690Q1147 690 1147 705V735Q1147 750 1132 750H825Q810 750 810 735V705Q810 690 825 690H831Q855 690 870 677Q885 664 885 643Q885 620 867 595L721 389L636 481V595Q636 690 703 690H709Q724 690 724 705V735Q724 750 709 750H402Q387 750 387 735V705Q387 690 402 690H409Q476 690 476 595V155Q476 60 410 60H402Q387 60 387 45V15Q387 0 402 0H710Q725 0 725 15V45Q725 60 710 60H703Q636 60 636 156V353L863 102Q869 96 871 90Q873 83 873 78Q873 60 853 60H832Q819 60 819 45V15Q819 0 834 0H1087Q1102 0 1102 15V45Q1102 60 1089 60H1077Q1047 60 1025 73Q1003 86 966 126L819 284L1027 595Q1050 630 1064 650Q1078 669 1087 678Q1096 686 1104 688Q1113 690 1126 690Z" />
+          </svg>
+          <span class="visually-hidden">Ivan Kyuchukov</span>
+        </a>
+        <nav class="site-nav" id="site-menu" popover aria-label="Main">
           <ul class="nav">
+            <li><a href="/">Home</a></li>
             <li><a href="/ai-enablement/" aria-current="page">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/">Readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/">FDE roles</a></li>

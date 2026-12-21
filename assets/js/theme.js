@@ -10,7 +10,7 @@
 //     assets/diagrams/*.svg)
 (() => {
   const KEY = "ik-theme";
-  const BAR_COLORS = { light: "#f6f8fa", dark: "#0b1a24" };
+  const BAR_COLORS = { light: "#ffffff", dark: "#0b1a24" };
   const root = document.documentElement;
 
   const apply = (theme) => {

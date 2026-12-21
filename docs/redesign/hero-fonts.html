@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<!--
+  Hero font test: the home page hero set in different headline fonts, to pick one that doesn't look
+  like every other AI-built site. Open this file in a browser (double-click works, no server needed).
+  Fonts load from Google Fonts and Fontshare, so it needs a connection.
+
+  Toolbar: phone or desktop width, light or dark, headlines only, the body font (current or the
+  suggested pairing), a shortlist (the star on each card, kept in this browser), and a box to try any
+  other Google Font by name.
+
+  Left out on purpose, because AI site builders reach for them all the time: Inter, Geist, Space
+  Grotesk, DM Sans, Manrope, Plus Jakarta Sans, Sora, Outfit, Fraunces, Instrument Serif, Bricolage
+  Grotesque, Syne, Clash Display, Satoshi.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Hero font test | ivankyu.com</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- One link per family: a bad family name only breaks its own link, not all of them -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300..900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+    <!-- Fontshare's CSS points at its files with protocol-relative URLs (//cdn...), which break when this
+         page is opened as a file, so it is fetched and fixed up instead of linked -->
+    <script>
+      for (const family of ["zodiak@400,700,800", "switzer@400,500,600,700"]) {
+        fetch(`https://api.fontshare.com/v2/css?f[]=${family}&display=swap`)
+          .then((res) => (res.ok ? res.text() : ""))
+          .then((css) => {
+            const style = document.createElement("style");
+            style.textContent = css.replaceAll("url('//", "url('https://");
+            document.head.append(style);
+          })
+          .catch(() => {});
+      }
+    </script>
+
+    <style>
+      /* The site's colors (assets/css/tokens.css), with the new white paper */
+      :root {
+        color-scheme: light;
+        --paper: #ffffff;
+        --paper-2: #f5f5f5;
+        --surface: #ffffff;
+        --ink: #0f2533;
+        --ink-2: #4b5f6d;
+        --ink-3: #7d8e9b;
+        --sky: #50c4fa;
+        --sky-ink: #0a6a99;
+        --on-sky: #0f2533;
+        --line: rgb(15 37 51 / 0.12);
+        --line-strong: rgb(15 37 51 / 0.28);
+        --ui: "Schibsted Grotesk", system-ui, sans-serif;
+      }
+
+      :root.dark {
+        color-scheme: dark;
+        --paper: #0b1a24;
+        --paper-2: #10232f;
+        --surface: #132a38;
+        --ink: #e8f1f6;
+        --ink-2: #9db2c0;
+        --ink-3: #6f8494;
+        --sky-ink: #7fd3fb;
+        --line: rgb(232 241 246 / 0.12);
+        --line-strong: rgb(232 241 246 / 0.3);
+      }
+
+      * { box-sizing: border-box; margin: 0; }
+
+      body {
+        background: var(--paper-2);
+        color: var(--ink);
+        font-family: var(--ui);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button, input, select { font: inherit; color: inherit; }
+
+      /* Toolbar */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        padding: 0.75rem 1rem;
+        background: color-mix(in srgb, var(--paper) 90%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        font-size: 0.875rem;
+      }
+
+      .bar h1 { font-size: 0.9375rem; font-weight: 750; margin-right: auto; }
+
+      .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+
+      .seg button, .pill {
+        min-height: 2.125rem;
+        padding: 0 0.85rem;
+        border: 0;
+        background: transparent;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+      .pill { border: 1px solid var(--line-strong); border-radius: 999px; }
+      .pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+      .bar select, .bar input {
+        min-height: 2.125rem;
+        padding: 0 0.75rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: var(--surface);
+      }
+
+      .try { display: inline-flex; gap: 0.375rem; }
+      .try input { width: 13rem; }
+
+      .intro {
+        max-width: 60rem;
+        margin: 1.5rem auto 0;
+        padding: 0 1rem;
+        color: var(--ink-2);
+        font-size: 0.9375rem;
+        line-height: 1.55;
+      }
+
+      .intro strong { color: var(--ink); }
+
+      /* Cards */
+      .list { display: grid; gap: 1.5rem; padding: 1.5rem 1rem 4rem; }
+
+      .card {
+        width: min(100%, 76rem);
+        margin-inline: auto;
+        background: var(--paper);
+        border-radius: 1.25rem;
+        box-shadow: inset 0 0 0 1px var(--line);
+        overflow: hidden;
+      }
+
+      .phone .card { width: min(100%, 393px); }
+
+      .card[hidden] { display: none; }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 0.75rem;
+        padding: 0.9rem 1.1rem;
+        border-bottom: 1px dashed var(--line-strong);
+        font-size: 0.8125rem;
+        color: var(--ink-2);
+        line-height: 1.45;
+      }
+
+      .meta .num { font-weight: 750; color: var(--sky-ink); }
+      .meta .name { font-size: 1rem; font-weight: 750; color: var(--ink); }
+      .meta .group { padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--paper-2); font-weight: 600; }
+      .meta .why { flex-basis: 100%; }
+      .meta .star { margin-left: auto; min-height: 1.875rem; font-size: 0.8125rem; }
+
+      /* A copy of the site header, logo included */
+      .mini-head {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 0.9rem 1.25rem;
+        border-bottom: 1px solid var(--line);
+        font-family: var(--body);
+      }
+
+      .mini-head svg { height: 1.5rem; width: auto; fill: var(--ink); flex: none; }
+      .mini-head nav { display: flex; gap: 1.25rem; margin-left: auto; font-size: 0.875rem; color: var(--ink-2); }
+      .mini-head .btn { min-height: 2.25rem; font-size: 0.875rem; }
+      .phone .mini-head nav { display: none; }
+      .phone .mini-head .btn { margin-left: auto; }
+
+      /* The hero, sized like the site's: the container is the card, so phone mode matches a 393px phone */
+      .hero {
+        container-type: inline-size;
+        padding: clamp(2rem, 5cqi, 4.5rem) 1rem clamp(2.25rem, 5cqi, 4.5rem);
+        text-align: center;
+        font-family: var(--body);
+      }
+
+      .hero > * { margin-inline: auto; }
+
+      .kicker {
+        max-width: 48rem;
+        font-size: clamp(0.8125rem, 0.75rem + 0.4cqi, 0.9375rem);
+        font-weight: 650;
+        line-height: 1.4;
+        color: var(--sky-ink);
+        font-family: var(--kicker, var(--body));
+        letter-spacing: var(--kicker-tracking, 0);
+        text-transform: var(--kicker-transform, none);
+      }
+
+      .title {
+        margin-top: clamp(1rem, 2cqi, 2rem);
+        font-family: var(--head);
+        font-weight: var(--head-weight, 800);
+        font-style: normal;
+        font-variation-settings: var(--head-axes, normal);
+        font-size: calc(var(--head-scale, 1) * clamp(1.9rem, 8.6cqi, 6.6rem));
+        line-height: var(--head-leading, 1);
+        letter-spacing: var(--head-tracking, -0.035em);
+        text-transform: var(--head-transform, none);
+      }
+
+      .title span { display: block; white-space: nowrap; }
+      .title span:nth-child(2) { color: color-mix(in srgb, var(--ink-2) 50%, var(--ink-3)); font-style: var(--italic-2, normal); }
+      .title span:nth-child(3) { color: var(--ink-3); font-style: var(--italic-3, normal); }
+
+      .lead {
+        margin-top: clamp(1.25rem, 2.5cqi, 2.25rem);
+        max-width: 40rem;
+        font-size: clamp(1.0625rem, 1rem + 0.5cqi, 1.4375rem);
+        line-height: 1.55;
+        color: var(--ink-2);
+      }
+
+      .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0 1.4rem;
+        border-radius: 999px;
+        font-weight: 650;
+        font-size: 1rem;
+        text-decoration: none;
+        white-space: nowrap;
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .btn-sky { background: var(--sky); color: var(--on-sky); }
+      .phone .actions .btn { flex: 1 1 0; padding: 0 0.75rem; min-height: 2.75rem; }
+
+      .byline { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin-top: 2rem; text-align: left; }
+      .byline img { width: 3rem; height: 3rem; border-radius: 50%; background: var(--sky); flex: none; }
+      .byline strong { display: block; font-weight: 650; }
+      .byline span { font-size: 0.875rem; color: var(--ink-2); }
+
+      /* Headlines only */
+      .compact .lead, .compact .actions, .compact .byline, .compact .mini-head { display: none; }
+      .compact .hero { padding-block: 1.5rem 1.75rem; }
+
+      /* Phones: the toolbar scrolls away, so the cards get the whole screen */
+      @media (max-width: 40rem) {
+        .bar { position: static; }
+        .bar h1 { flex-basis: 100%; }
+        .try input { width: 10rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar" role="toolbar" aria-label="View">
+      <h1>Hero font test</h1>
+      <div class="seg" aria-label="Width">
+        <button type="button" data-width="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-width="phone" aria-pressed="false">Phone</button>
+      </div>
+      <div class="seg" aria-label="Body font">
+        <button type="button" data-body="current" aria-pressed="true">Body: current</button>
+        <button type="button" data-body="paired" aria-pressed="false">Body: paired</button>
+      </div>
+      <button type="button" class="pill" data-toggle="dark" aria-pressed="false">Dark</button>
+      <button type="button" class="pill" data-toggle="compact" aria-pressed="false">Headlines only</button>
+      <button type="button" class="pill" data-toggle="shortlist" aria-pressed="false">Shortlist only</button>
+      <select data-jump aria-label="Jump to a font"></select>
+      <form class="try" data-try>
+        <input type="text" placeholder="Try a Google Font, e.g. Gelasio" aria-label="Google Font name" />
+        <button type="submit" class="pill">Try</button>
+      </form>
+    </div>
+
+    <p class="intro">
+      Each card is the home page hero with a different <strong>headline font</strong>. The kicker, lead and
+      buttons stay in the current font (Schibsted Grotesk) unless you switch <strong>Body: paired</strong>, which
+      uses the body font suggested for that headline. The logo is the new IK in Young Serif on every card, so you
+      can see how it sits with each one. Star the ones you like, then <strong>Shortlist only</strong> to compare
+      them. On a phone, the cards are already phone width.
+    </p>
+
+    <main class="list" data-list></main>
+
+    <template data-card>
+      <article class="card">
+        <div class="meta">
+          <span class="num"></span>
+          <span class="name"></span>
+          <span class="group"></span>
+          <span class="source"></span>
+          <button type="button" class="pill star" aria-pressed="false">☆ Shortlist</button>
+          <span class="why"></span>
+        </div>
+        <header class="mini-head">
+          <svg viewBox="0 0 1147 750" aria-hidden="true">
+            <path d="M249 595Q249 635 264 662Q279 690 316 690H322Q337 690 337 705V735Q337 750 322 750H15Q0 750 0 735V705Q0 690 15 690H22Q60 690 74 662Q89 635 89 595V155Q89 115 74 88Q60 60 22 60H15Q0 60 0 45V15Q0 0 15 0H322Q337 0 337 15V45Q337 60 322 60H316Q279 60 264 88Q249 115 249 155ZM1132 690Q1147 690 1147 705V735Q1147 750 1132 750H825Q810 750 810 735V705Q810 690 825 690H831Q855 690 870 677Q885 664 885 643Q885 620 867 595L721 389L636 481V595Q636 690 703 690H709Q724 690 724 705V735Q724 750 709 750H402Q387 750 387 735V705Q387 690 402 690H409Q476 690 476 595V155Q476 60 410 60H402Q387 60 387 45V15Q387 0 402 0H710Q725 0 725 15V45Q725 60 710 60H703Q636 60 636 156V353L863 102Q869 96 871 90Q873 83 873 78Q873 60 853 60H832Q819 60 819 45V15Q819 0 834 0H1087Q1102 0 1102 15V45Q1102 60 1089 60H1077Q1047 60 1025 73Q1003 86 966 126L819 284L1027 595Q1050 630 1064 650Q1078 669 1087 678Q1096 686 1104 688Q1113 690 1126 690Z" />
+          </svg>
+          <nav><span>What I do</span><span>How it works</span><span>My work</span><span>Experience</span><span>Blog</span></nav>
+          <span class="btn">Get in touch</span>
+        </header>
+        <section class="hero">
+          <p class="kicker">AI Enablement Consultant &amp; FDE</p>
+          <p class="title"><span>Find where AI helps.</span><span>Build it in.</span><span>Keep it running.</span></p>
+          <p class="lead">I deploy AI into real organizations and train the people who use it. Bring me in as a consultant, or hire me for a role.</p>
+          <div class="actions"><span class="btn">Work with me</span><span class="btn btn-sky">Hire me for a role</span></div>
+          <div class="byline">
+            <img src="../../assets/img/ivan-kyuchukov-192.jpg" width="96" height="96" alt="" />
+            <p><strong>Ivan Kyuchukov</strong><span>AI Enablement · Forward Deployed AI Engineer · Oslo / Remote EU</span></p>
+          </div>
+        </section>
+      </article>
+    </template>
+
+    <script>
+      // Each font: how the headline is set (weight, width axis, tracking, size relative to the site's),
+      // and the body font it pairs with. "why" is the case for it.
+      const FONTS = [
+        {
+          name: "Schibsted Grotesk", group: "Current", source: "Google Fonts",
+          why: "What the site uses now, for comparison. A Norwegian grotesk (made for Schibsted), but at 800 it reads like most AI-built landing pages.",
+          head: '"Schibsted Grotesk"', weight: 800, tracking: "-0.035em",
+          body: '"Schibsted Grotesk"',
+        },
+        {
+          name: "Young Serif", group: "Serif", source: "Google Fonts",
+          why: "The logo's font. Heavy, warm old-style serif: confident without shouting, and the logo and headline become one voice.",
+          head: '"Young Serif"', weight: 400, tracking: "-0.02em", leading: 1.04, scale: 0.9,
+          body: '"Hanken Grotesk"',
+        },
+        {
+          name: "Hedvig Letters Serif", group: "Serif", source: "Google Fonts",
+          why: "Swedish editorial serif with sharp, modern details. Nordic, calm, reads like a quality magazine rather than a startup.",
+          head: '"Hedvig Letters Serif"', weight: 400, axes: '"opsz" 24', tracking: "-0.03em", leading: 1.02, scale: 1.02,
+          body: '"Hedvig Letters Sans"',
+        },
+        {
+          name: "Newsreader, roman + italic", group: "Serif", source: "Google Fonts",
+          why: "Editorial display serif; the second and third lines in italic give the three steps a rhythm. Thoughtful, consultant-like.",
+          head: '"Newsreader"', weight: 500, axes: '"opsz" 72', tracking: "-0.025em", leading: 1.0, scale: 1.08,
+          italic2: "italic", italic3: "italic",
+          body: '"Newsreader"',
+        },
+        {
+          name: "Gloock", group: "Serif", source: "Google Fonts",
+          why: "High-contrast display serif with sharp wedges. The most distinctive of the serifs; very little AI-generated work uses it.",
+          head: '"Gloock"', weight: 400, tracking: "-0.02em", leading: 1.02, scale: 0.98,
+          body: '"Public Sans"',
+        },
+        {
+          name: "Zodiak", group: "Serif", source: "Fontshare (free, ITF licence)",
+          why: "Sharp contemporary serif with tight curves at heavy weights. Editorial but with an edge; pairs with Switzer, a neutral Swiss sans.",
+          head: '"Zodiak"', weight: 700, tracking: "-0.03em", leading: 1.0, scale: 1.0,
+          body: '"Switzer"',
+        },
+        {
+          name: "Familjen Grotesk", group: "Grotesk with character", source: "Google Fonts",
+          why: "Swedish grotesk with ink traps and a slightly quirky rhythm. Stays a sans, like now, but with a clear personality.",
+          head: '"Familjen Grotesk"', weight: 700, tracking: "-0.035em", leading: 1.0, scale: 1.02,
+          body: '"Familjen Grotesk"',
+        },
+        {
+          name: "Funnel Display", group: "Grotesk with character", source: "Google Fonts",
+          why: "New (2024) display sans whose strokes flare like a funnel at the joins. Distinctive up close, still clean from afar.",
+          head: '"Funnel Display"', weight: 800, tracking: "-0.04em", leading: 1.0, scale: 1.0,
+          body: '"Funnel Sans"',
+        },
+        {
+          name: "Darker Grotesque", group: "Grotesk with character", source: "Google Fonts",
+          why: "Narrow, tall and tightly drawn. Poster-like at heavy weights, and the narrow letters let the headline run bigger.",
+          head: '"Darker Grotesque"', weight: 800, tracking: "-0.02em", leading: 0.88, scale: 1.3,
+          body: '"Hanken Grotesk"',
+        },
+        {
+          name: "Archivo Expanded", group: "Width", source: "Google Fonts",
+          why: "Archivo at its widest. Wide, flat letters feel solid and engineered; a common sight in print, rare on AI-built sites.",
+          head: '"Archivo"', weight: 800, axes: '"wdth" 125', tracking: "-0.03em", leading: 1.0, scale: 0.78,
+          body: '"Archivo"',
+        },
+        {
+          name: "Anybody Condensed, caps", group: "Width", source: "Google Fonts",
+          why: "Condensed capitals, like a poster or a race number. Loud and memorable; best if the rest of the site stays quiet.",
+          head: '"Anybody"', weight: 800, axes: '"wdth" 60', tracking: "0", leading: 0.92, scale: 1.3, transform: "uppercase",
+          body: '"Public Sans"',
+        },
+        {
+          name: "Martian Mono", group: "Technical", source: "Google Fonts",
+          why: "Monospace for an engineer who ships: reads like a terminal, but drawn for display. Use it for the kicker too for a full technical look.",
+          head: '"Martian Mono"', weight: 650, axes: '"wdth" 87.5', tracking: "-0.06em", leading: 1.06, scale: 0.7,
+          kicker: '"Martian Mono"', kickerTracking: "-0.02em",
+          body: '"IBM Plex Sans"',
+        },
+      ];
+
+      const root = document.documentElement;
+      const list = document.querySelector("[data-list]");
+      const template = document.querySelector("[data-card]");
+      const jump = document.querySelector("[data-jump]");
+      const STAR_KEY = "hero-font-shortlist";
+      let stars = new Set();
+      try { stars = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || "[]")); } catch {}
+
+      const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+      const render = (font, index) => {
+        const card = template.content.firstElementChild.cloneNode(true);
+        const id = slug(font.name);
+        card.id = id;
+        card.dataset.id = id;
+        card.querySelector(".num").textContent = String(index).padStart(2, "0");
+        card.querySelector(".name").textContent = font.name;
+        card.querySelector(".group").textContent = font.group;
+        card.querySelector(".source").textContent = font.source;
+        card.querySelector(".why").textContent = font.why;
+        const s = card.style;
+        s.setProperty("--head", font.head);
+        s.setProperty("--head-weight", font.weight);
+        if (font.axes) s.setProperty("--head-axes", font.axes);
+        s.setProperty("--head-tracking", font.tracking ?? "-0.035em");
+        s.setProperty("--head-leading", font.leading ?? 1);
+        s.setProperty("--head-scale", font.scale ?? 1);
+        if (font.transform) s.setProperty("--head-transform", font.transform);
+        if (font.italic2) s.setProperty("--italic-2", font.italic2);
+        if (font.italic3) s.setProperty("--italic-3", font.italic3);
+        card.dataset.body = font.body;
+        card.dataset.kicker = font.kicker || "";
+        card.dataset.kickerTracking = font.kickerTracking || "";
+        const star = card.querySelector(".star");
+        const setStar = (on) => {
+          star.setAttribute("aria-pressed", String(on));
+          star.textContent = on ? "★ Shortlisted" : "☆ Shortlist";
+        };
+        setStar(stars.has(id));
+        star.addEventListener("click", () => {
+          if (stars.has(id)) stars.delete(id); else stars.add(id);
+          try { localStorage.setItem(STAR_KEY, JSON.stringify([...stars])); } catch {}
+          setStar(stars.has(id));
+          applyShortlist();
+        });
+        list.append(card);
+        const option = new Option(`${String(index).padStart(2, "0")}  ${font.name}`, id);
+        jump.append(option);
+        return card;
+      };
+
+      // Body font: the current one everywhere, or each headline's suggested pairing
+      const applyBody = () => {
+        const paired = root.classList.contains("paired");
+        for (const card of list.children) {
+          card.style.setProperty("--body", paired ? card.dataset.body : "var(--ui)");
+          if (paired && card.dataset.kicker) {
+            card.style.setProperty("--kicker", card.dataset.kicker);
+            card.style.setProperty("--kicker-tracking", card.dataset.kickerTracking || "0");
+          } else {
+            card.style.removeProperty("--kicker");
+            card.style.removeProperty("--kicker-tracking");
+          }
+        }
+      };
+
+      const applyShortlist = () => {
+        const only = root.classList.contains("shortlist");
+        for (const card of list.children) card.hidden = only && !stars.has(card.dataset.id);
+      };
+
+      jump.append(new Option("Jump to…", ""));
+      FONTS.forEach((font, i) => render(font, i));
+      applyBody();
+
+      // Phones see phone width by default
+      if (matchMedia("(max-width: 40rem)").matches) root.classList.add("phone");
+
+      const syncSeg = (attr, value) => {
+        for (const b of document.querySelectorAll(`[${attr}]`)) b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value));
+      };
+      syncSeg("data-width", root.classList.contains("phone") ? "phone" : "desktop");
+
+      document.addEventListener("click", (event) => {
+        const t = event.target instanceof Element ? event.target : null;
+        const width = t?.closest("[data-width]");
+        if (width) {
+          root.classList.toggle("phone", width.dataset.width === "phone");
+          syncSeg("data-width", width.dataset.width);
+        }
+        const body = t?.closest("[data-body]");
+        if (body) {
+          root.classList.toggle("paired", body.dataset.body === "paired");
+          syncSeg("data-body", body.dataset.body);
+          applyBody();
+        }
+        const toggle = t?.closest("[data-toggle]");
+        if (toggle) {
+          const on = root.classList.toggle(toggle.dataset.toggle);
+          toggle.setAttribute("aria-pressed", String(on));
+          if (toggle.dataset.toggle === "shortlist") applyShortlist();
+        }
+      });
+
+      jump.addEventListener("change", () => {
+        if (jump.value) document.getElementById(jump.value)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        jump.value = "";
+      });
+
+      // Try any Google Font: loads the variable weight range if it has one, otherwise its heaviest
+      // static weight, otherwise regular, and adds a card at the top
+      document.querySelector("[data-try]").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const input = event.target.querySelector("input");
+        const name = input.value.trim().replace(/\s+/g, " ");
+        if (!name) return;
+        const family = name.replace(/ /g, "+");
+        const specs = [
+          [`${family}:wght@100..900`, 800],
+          [`${family}:wght@800`, 800],
+          [`${family}:wght@700`, 700],
+          [family, 400],
+        ];
+        for (const [spec, weight] of specs) {
+          try {
+            const res = await fetch(`https://fonts.googleapis.com/css2?family=${spec}&display=swap`);
+            if (!res.ok) continue;
+            const style = document.createElement("style");
+            style.textContent = await res.text();
+            document.head.append(style);
+            const card = render({
+              name, group: "Your pick", source: "Google Fonts",
+              why: `Loaded at weight ${weight}. Not checked against the AI-default list; tune size and tracking in FONTS if you keep it.`,
+              head: `"${name}"`, weight, tracking: "-0.03em", body: '"Schibsted Grotesk"',
+            }, list.children.length);
+            list.prepend(card);
+            applyBody();
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+            input.value = "";
+            return;
+          } catch {
+            break;
+          }
+        }
+        input.value = "";
+        input.placeholder = `"${name}" not found on Google Fonts`;
+      });
+    </script>
+  </body>

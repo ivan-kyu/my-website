@@ -11,12 +11,22 @@
   font-display: swap;
 }
 
+/* The hero headline (SIL OFL, see OFL-familjen-grotesk.txt). Variable, 400 to 700. */
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("../fonts/familjen-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 
-  /* Palette: cool paper, deep blue ink, and the sky blue from the portrait */
-  --paper: #f6f8fa;
-  --paper-2: #e9eff3;
+  /* Palette: white paper, deep blue ink, and the sky blue from the portrait.
+     paper-2 (alternate bands, code) is a neutral grey, so no section reads as blue. */
+  --paper: #ffffff;
+  --paper-2: #f5f5f5;
   --surface: #ffffff;
   --ink: #0f2533;
   --ink-2: #4b5f6d;
@@ -33,6 +43,7 @@
 
   /* Type */
   --font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Familjen Grotesk", var(--font);
   --text-sm: 0.9375rem;
   --text-base: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
   --text-lg: clamp(1.0625rem, 0.95rem + 0.5vw, 1.4375rem);

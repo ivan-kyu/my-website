@@ -26,7 +26,7 @@ kind: topic
             {% include follow.html cta="topic-page" %}
           </div>
 
-          <section class="section-body writing-list" aria-labelledby="posts-title">
+          <section class="section-body writing-section writing-list" aria-labelledby="posts-title">
             <h2 class="writing-heading" id="posts-title">Posts on {{ topic.name }}</h2>
 {%- if topic_posts.size > 0 %}
             <ol class="posts">
@@ -39,7 +39,7 @@ kind: topic
 {%- endif %}
           </section>
 
-          <div class="section-body">
+          <div class="section-body writing-section">
             {% include service-cta.html topic=page.topic %}
           </div>
 
@@ -53,7 +53,7 @@ kind: topic
             {%- endfor -%}
           {%- endcapture -%}
           {%- if other_topics != "" %}
-          <nav class="section-body writing-topics" aria-labelledby="topics-title">
+          <nav class="section-body writing-section writing-topics" aria-labelledby="topics-title">
             <h2 class="writing-heading" id="topics-title">Other topics</h2>
             <ul class="chips">{{ other_topics }}
             </ul>

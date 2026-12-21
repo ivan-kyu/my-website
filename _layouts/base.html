@@ -119,11 +119,12 @@
 {% case kind %}{% when "post" %}{% include schema-post.html %}{% when "writing" %}{% include schema-writing.html %}{% when "topic" %}{% include schema-topic.html %}{% endcase %}
 
     <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/tokens.css" />
-    <link rel="stylesheet" href="/assets/css/site.css" />
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/analytics.js" defer></script>
-    <script src="/assets/js/writing.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/tokens.css?v={{ site.time | date: '%Y%m%d%H%M' }}" />
+    <link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%Y%m%d%H%M' }}" />
+    <script src="/assets/js/theme.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+    <script src="/assets/js/menu.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+    <script src="/assets/js/analytics.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+    <script src="/assets/js/writing.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
