@@ -27,9 +27,18 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://ivankyu.com/forward-deployed-engineer/" />
 
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1a24" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f8fa" />
+    <!-- Theme: light unless the visitor chose dark with the switch in the header (assets/js/theme.js).
+         Same block on every page; it runs before the CSS, so a dark page never flashes light. -->
+    <script>
+      (function () {
+        var theme = 'light';
+        try { if (localStorage.getItem('ik-theme') === 'dark') theme = 'dark'; } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0b1a24';
+      })();
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
@@ -142,6 +151,7 @@
     <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <script src="/assets/js/theme.js" defer></script>
     <script src="/assets/js/analytics.js" defer></script>
   </head>
   <body>
@@ -158,7 +168,20 @@
             <li><a href="/work/auditdata/">Case study</a></li>
           </ul>
         </nav>
-        <a class="btn btn-sky btn-sm" href="#contact">Get in touch</a>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+              </g>
+            </svg>
+          </button>
+          <a class="btn btn-sky btn-sm" href="#contact">Get in touch</a>
+        </div>
       </div>
     </header>
 

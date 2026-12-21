@@ -16,4 +16,17 @@
   document.documentElement.classList.add("can-stack");
   window.addEventListener("resize", update, { passive: true });
   new ResizeObserver(update).observe(hero);
+
+  // The name in the header links to #top, the hero. A pinned hero is always "in view", so the
+  // browser's own jump barely moves: scroll to the very top instead, and drop the #fragment.
+  const brand = header.querySelector('.brand[href="#top"]');
+  if (brand) {
+    brand.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    });
+  }
 })();

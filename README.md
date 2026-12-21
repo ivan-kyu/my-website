@@ -1,7 +1,8 @@
 # ivankyu.com
 
-Personal site. Plain HTML and CSS, no build step. Two small scripts: the card-stack scroll effect on the home page,
-and analytics (cookie consent, click tracking, the "Copy email" button). GitHub Pages serves the repo root.
+Personal site. Plain HTML and CSS, no build step. Three small scripts: the card-stack scroll effect on the home page,
+the light/dark switch, and analytics (cookie consent, click tracking, the "Copy email" button). GitHub Pages serves
+the repo root.
 
 ## Structure
 
@@ -14,11 +15,12 @@ work/auditdata/index.html         case study (work/index.html only redirects to 
 writing/index.html                post list (noindex until the first post, see "Writing")
 privacy/index.html                privacy policy: GA4, consent, cookies, rights
 404.html                          page for old or broken links (noindex)
-assets/css/tokens.css             design tokens: colors (light + dark), type scale, spacing, radius, motion
+assets/css/tokens.css             design tokens: colors (light by default + dark), type scale, spacing, radius, motion
 assets/css/site.css               layout and components: home sections, then subpages, footer, consent banner
-assets/js/stack.js                pins the hero so the page slides over it (site works without it)
+assets/js/stack.js                pins the hero so the page slides over it, and makes the header name scroll to the top
+assets/js/theme.js                the light/dark switch in the header (light is the default; see "Theme")
 assets/js/analytics.js            cookie banner, generate_lead and outbound_click events, Copy email, attribution
-assets/diagrams/                  line diagrams (SVG, own light/dark colors), one per offer, step and case
+assets/diagrams/                  line diagrams (SVG, own light/dark colors: dark when the src ends in #dark), one per offer, step and case
 assets/fonts/                     Schibsted Grotesk (self-hosted, SIL OFL, see OFL.txt)
 assets/img/                       portrait (192 avatar, 960), favicon, apple-touch-icon, og-image (link preview)
 assets/img/og/                    link previews for the service pages and the case study
@@ -35,12 +37,25 @@ There is no templating, so these are copied into each page. Change them everywhe
 
 - **Google tag**, at the top of `<head>` (the comment starts with `Google tag (GA4)`). It sets Consent Mode v2
   defaults to denied, re-applies a stored "granted" choice, then loads gtag.js for `G-0CM47J2MBZ`.
-- `<script src="/assets/js/analytics.js" defer>` in `<head>`.
-- **Header** on subpages (four page links; mark the current one with `aria-current="page"`).
+- **Theme** block in `<head>`, right after the `color-scheme` and `theme-color` meta tags (see "Theme").
+- `<script src="/assets/js/theme.js" defer>` and `<script src="/assets/js/analytics.js" defer>` in `<head>`.
+- **Header** on subpages (four page links; mark the current one with `aria-current="page"`), then the theme
+  switch and "Get in touch" inside `.header-actions`.
 - **Footer**: page links, profile links, Privacy, and the `Cookie settings` button (`data-consent-open`).
 
 For a new page, copy the closest existing one: it already has all of the above, plus canonical, Open Graph,
 Twitter and JSON-LD to adapt.
+
+## Theme
+
+- Light by default, whatever the visitor's operating system prefers. Dark only when they pick it with the switch in the
+  header; the choice is kept in `localStorage` (`ik-theme`, listed on `/privacy/`).
+- The inline **Theme** block in `<head>` sets `data-theme` on `<html>` before the CSS loads, so a dark page never flashes
+  light. Without JavaScript there is no `data-theme`, the page stays light and the switch is hidden.
+- Colors: `assets/css/tokens.css`, `:root` for light and `[data-theme="dark"]` for dark.
+- Diagrams are SVG images, which page CSS cannot reach, and Safari ignores the page's `color-scheme` inside them. So
+  `theme.js` adds `#dark` to each diagram's src, and the `:where(:target)` rules in the SVG switch its colors. A new
+  diagram needs `id="dark"` on its `<svg>` and the same rules.
 
 ## Analytics and consent
 
