@@ -3,8 +3,8 @@ layout: base
 kind: writing
 ---
 {%- comment -%}
-  /writing/: every post, newest first, grouped by year. The page's own text (writing/index.html) comes
-  after the list.
+  /writing/: every post, newest first, grouped by year. Any text in writing/index.html (below its front
+  matter) comes after the list.
   Once there are 4 posts: "Start here" (posts with `featured: true`) and links to the topics.
   Once there are writing.search_min_posts posts (_config.yml): a search box (assets/js/writing.js).
   With no posts, the page is noindex (_layouts/base.html).
@@ -79,9 +79,12 @@ kind: writing
   {%- endfor %}
           </section>
 
+  {%- assign page_text = content | strip %}
+  {%- if page_text != "" %}
           <div class="section-body prose">
 {{ content }}
           </div>
+  {%- endif %}
 {%- endif %}
         </div>
       </div>
