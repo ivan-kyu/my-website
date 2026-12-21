@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <!--
-  Source for assets/img/og-image.png (1200x630, the link preview on LinkedIn, Slack, ads).
-  To regenerate: serve the repo root locally, open /docs/redesign/og-template.html at a
-  1200x630 viewport in light mode, and screenshot the viewport.
+  Source for the link-preview images (1200x630, used by LinkedIn, Slack and ads):
+    ?page=home                       assets/img/og-image.png (home, privacy, writing, 404)
+    ?page=ai-enablement              assets/img/og/ai-enablement.png
+    ?page=ai-readiness-audit         assets/img/og/ai-readiness-audit.png
+    ?page=forward-deployed-engineer  assets/img/og/forward-deployed-engineer.png
+    ?page=work-auditdata             assets/img/og/work-auditdata.png
+  To regenerate: serve the repo root locally, open /docs/redesign/og-template.html?page=NAME at a
+  1200x630 viewport in light mode, and screenshot the viewport. Text lives in VARIANTS below; a
+  headline that is too wide shrinks until it fits its column.
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <title>Link preview source</title>
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <style>
       :root { color-scheme: light; }
@@ -23,26 +30,77 @@
         box-sizing: border-box;
         -webkit-font-smoothing: antialiased;
       }
+      .text { min-width: 0; }
+      .eyebrow { margin: 0 0 22px; font-size: 24px; font-weight: 650; color: #0a6a99; }
+      .eyebrow:empty { display: none; }
       h1 {
         margin: 0;
         font-size: 84px;
         font-weight: 800;
         line-height: 0.98;
         letter-spacing: -0.035em;
+        overflow: hidden;
       }
-      h1 span { display: block; }
+      h1 span { display: block; white-space: nowrap; }
       .name { margin: 40px 0 0; font-size: 30px; font-weight: 750; letter-spacing: -0.02em; }
-      .role { margin: 6px 0 0; font-size: 24px; color: #4b5f6d; }
+      .role { margin: 6px 0 0; font-size: 24px; color: #4b5f6d; text-wrap: balance; }
       .photo { width: 420px; height: 420px; border-radius: 40px; overflow: hidden; background: #50c4fa; }
       .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     </style>
   </head>
   <body>
-    <div>
+    <div class="text">
+      <p class="eyebrow"></p>
       <h1><span>I deploy AI</span><span>into real</span><span>organizations.</span></h1>
       <p class="name">Ivan Kyuchukov</p>
       <p class="role">AI Enablement and Forward Deployed Engineering. Oslo / Remote</p>
     </div>
     <div class="photo"><img src="/assets/img/ivan-kyuchukov-960.jpg" alt="" /></div>
+
+    <script>
+      // Only facts that are already on the site.
+      const VARIANTS = {
+        home: {
+          eyebrow: "",
+          lines: ["I deploy AI", "into real", "organizations."],
+          role: "AI Enablement and Forward Deployed Engineering. Oslo / Remote",
+        },
+        "ai-enablement": {
+          eyebrow: "AI enablement · Oslo, Nordics and EU",
+          lines: ["AI enablement", "for your", "organization."],
+          role: "Audit, rollout and training, for teams technical or not.",
+        },
+        "ai-readiness-audit": {
+          eyebrow: "AI-readiness audit",
+          lines: ["Find where", "AI actually", "helps."],
+          role: "Priorities, outcome metrics and a 90-day roadmap.",
+        },
+        "forward-deployed-engineer": {
+          eyebrow: "Full-time or contract",
+          lines: ["Forward", "Deployed AI", "Engineer."],
+          role: "Oslo, the Nordics or remote EU. EU citizen, no sponsorship needed.",
+        },
+        "work-auditdata": {
+          eyebrow: "Case study · regulated health-tech SaaS",
+          lines: ["AI enablement", "at Auditdata."],
+          role: "Time to merge from 5 to 3 days. 4 support agents in 4 weeks.",
+        },
+      };
+
+      const v = VARIANTS[new URLSearchParams(location.search).get("page") || "home"];
+      document.querySelector(".eyebrow").textContent = v.eyebrow;
+      const h1 = document.querySelector("h1");
+      h1.replaceChildren(...v.lines.map((text) => Object.assign(document.createElement("span"), { textContent: text })));
+      document.querySelector(".role").textContent = v.role;
+
+      document.fonts.ready.then(() => {
+        let size = 84;
+        while (size > 48 && h1.scrollWidth > h1.clientWidth) {
+          size -= 2;
+          h1.style.fontSize = `${size}px`;
+        }
+        document.body.dataset.ready = "true";
+      });
+    </script>
   </body>
 </html>

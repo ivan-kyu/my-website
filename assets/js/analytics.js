@@ -1,4 +1,5 @@
-// Analytics: cookie consent banner, lead and outbound-click events, campaign attribution.
+// Analytics and contact: cookie consent banner, lead and outbound-click events, the "Copy email"
+// button, campaign attribution.
 //
 // The Google tag itself, and its Consent Mode v2 defaults (everything denied), are inline
 // at the top of every page's <head>, so they run before gtag.js loads. That inline block
@@ -135,6 +136,78 @@
 
   document.addEventListener("click", onLinkClick);
   document.addEventListener("auxclick", onLinkClick);
+
+  /* ---------- Copy email ---------- */
+
+  // For visitors without a mail app, where an email link does nothing: copy the address instead.
+  // Buttons are marked data-copy-email (plus data-lead and data-cta, as on email links) and start
+  // hidden, so they only show when this script runs. The address lives here, not in the page,
+  // because Cloudflare obfuscates addresses in the HTML.
+  const EMAIL = "ivan.kyuchuko@gmail.com";
+  const buttonText = new WeakMap();
+  let status = null;
+
+  const announce = (text) => {
+    if (!status) {
+      status = document.createElement("p");
+      status.className = "visually-hidden";
+      status.setAttribute("role", "status");
+      document.body.append(status);
+    }
+    status.textContent = "";
+    requestAnimationFrame(() => {
+      status.textContent = text; // a fresh change, so a second copy is announced too
+    });
+  };
+
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Older browsers, or no clipboard permission: copy from a hidden text field.
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position: fixed; top: 0; opacity: 0;";
+      document.body.append(field);
+      field.select();
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+      field.remove();
+      return copied;
+    }
+  };
+
+  for (const button of document.querySelectorAll("[data-copy-email]")) button.hidden = false;
+
+  document.addEventListener("click", async (event) => {
+    const button = event.target instanceof Element ? event.target.closest("[data-copy-email]") : null;
+    if (!button) return;
+    if (!buttonText.has(button)) buttonText.set(button, button.textContent);
+
+    const copied = await copyText(EMAIL);
+    button.textContent = copied ? "Copied" : "Copy failed";
+    announce(copied ? `Email address copied: ${EMAIL}` : `Couldn't copy. The address is ${EMAIL}`);
+    clearTimeout(button.resetTimer);
+    button.resetTimer = setTimeout(() => {
+      button.textContent = buttonText.get(button);
+    }, 2500);
+
+    if (copied) {
+      gtag("event", "generate_lead", {
+        method: "copy_email",
+        lead_type: button.dataset.lead || "general",
+        cta_location: button.dataset.cta || "unspecified",
+        page_path: location.pathname,
+        ...attribution(),
+      });
+    }
+  });
 
   /* ---------- Consent banner ---------- */
 

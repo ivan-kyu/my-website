@@ -1,7 +1,7 @@
 # ivankyu.com
 
 Personal site. Plain HTML and CSS, no build step. Two small scripts: the card-stack scroll effect on the home page,
-and analytics (cookie consent and click tracking). GitHub Pages serves the repo root.
+and analytics (cookie consent, click tracking, the "Copy email" button). GitHub Pages serves the repo root.
 
 ## Structure
 
@@ -17,11 +17,12 @@ privacy/index.html                privacy policy: GA4, consent, cookies, rights
 assets/css/tokens.css             design tokens: colors (light + dark), type scale, spacing, radius, motion
 assets/css/site.css               layout and components: home sections, then subpages, footer, consent banner
 assets/js/stack.js                pins the hero so the page slides over it (site works without it)
-assets/js/analytics.js            cookie banner, generate_lead and outbound_click events, campaign attribution
+assets/js/analytics.js            cookie banner, generate_lead and outbound_click events, Copy email, attribution
 assets/diagrams/                  line diagrams (SVG, own light/dark colors), one per offer, step and case
 assets/fonts/                     Schibsted Grotesk (self-hosted, SIL OFL, see OFL.txt)
 assets/img/                       portrait (192 avatar, 960), favicon, apple-touch-icon, og-image (link preview)
-docs/redesign/                    notes and the og-image source
+assets/img/og/                    link previews for the service pages and the case study
+docs/redesign/                    notes, and og-template.html: the source of every link preview
 docs/templates/writing-post.html  template for a post (docs/ is excluded from the live site by _config.yml)
 favicon.ico                       48px icon at the root, where crawlers look first
 robots.txt, sitemap.xml           crawl rules (everything allowed, AI crawlers named) and every indexable URL
@@ -50,6 +51,9 @@ Twitter and JSON-LD to adapt.
   `data-cta` (where on the site it is). A click sends `generate_lead` with `method`, `lead_type`, `cta_location`,
   `page_path` and the campaign tags. Cloudflare email obfuscation rewrites `mailto:` hrefs at the edge, so the
   attribute is what counts; add it to any new email link. `data-track="none"` opts a link out.
+- **Copy email:** for visitors without a mail app. A `<button class="copy-btn" data-copy-email hidden>` with the same
+  `data-lead` and `data-cta` as an email link; the script shows it, copies the address and sends `generate_lead` with
+  `method: "copy_email"`. The address itself is in `analytics.js` (Cloudflare obfuscates it in the HTML).
 - **Outbound:** any link to another host sends `outbound_click` with `link_label` (`linkedin`, `github`, `substack`,
   or the hostname), `link_url`, `link_domain`, `cta_location`, `page_path`.
 - **Attribution:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content` and `gclid` from the landing
@@ -66,6 +70,10 @@ Twitter and JSON-LD to adapt.
   `BreadcrumbList`.
 - When content changes: `dateModified` in the page's JSON-LD and `lastmod` in `sitemap.xml`.
 - New indexable page: add it to `sitemap.xml`, `llms.txt` and the footer.
+- Link previews: each service page and the case study has its own image in `assets/img/og/`; the rest use
+  `assets/img/og-image.png`. Text for every image is in `docs/redesign/og-template.html` (open it with
+  `?page=NAME` at 1200x630 and screenshot the viewport). After changing one, LinkedIn's Post Inspector refreshes
+  its cached preview.
 
 ## Writing
 
