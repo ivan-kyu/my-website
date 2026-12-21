@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+  Post template. Not published: docs/ is excluded from the live site by _config.yml.
+
+  To publish a post:
+  1. Copy this file to writing/SLUG/index.html (SLUG: short, lowercase, hyphens, e.g. claude-code-rollout-kpis).
+  2. Replace every ALL-CAPS placeholder: POST TITLE, POST DESCRIPTION, SLUG, YYYY-MM-DD, DD Month YYYY.
+     Keep the title under about 60 characters and the description under about 155.
+  3. Canonical:
+     - Written for this site: leave the canonical as https://ivankyu.com/writing/SLUG/ and delete the
+       "First published on Substack" line.
+     - Republished from Substack: set the canonical <link> and mainEntityOfPage to the Substack URL, keep the
+       "First published on Substack" line, and keep the post out of sitemap.xml (search engines credit Substack).
+       Better for this site: publish here first, then set the canonical on the Substack copy to this page.
+  4. Add the post to writing/index.html (the <ol class="posts"> list) and to "blogPost" in its structured data.
+  5. Add the URL to sitemap.xml (unless republished, see 3) and to llms.txt with a one-line summary.
+  6. First post only: switch writing/index.html to "index, follow, ..." and add /writing/ to sitemap.xml and llms.txt.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (GA4) with Consent Mode v2. Same block at the top of every page: everything is
+         denied until the visitor accepts in the cookie banner (assets/js/analytics.js). -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      try {
+        if (localStorage.getItem('ik-consent') === 'granted') {
+          gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        }
+      } catch (e) {}
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', new Date());
+      gtag('config', 'G-0CM47J2MBZ');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ"></script>
+
+    <title>POST TITLE | Ivan Kyuchukov</title>
+    <meta name="description" content="POST DESCRIPTION" />
+    <meta name="author" content="Ivan Kyuchukov" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://ivankyu.com/writing/SLUG/" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1a24" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://ivankyu.com/writing/SLUG/" />
+    <meta property="og:site_name" content="Ivan Kyuchukov" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="POST TITLE" />
+    <meta property="og:description" content="POST DESCRIPTION" />
+    <meta property="og:image" content="https://ivankyu.com/assets/img/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
+    <meta property="article:author" content="https://ivankyu.com/" />
+    <meta property="article:published_time" content="YYYY-MM-DD" />
+    <meta property="article:modified_time" content="YYYY-MM-DD" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="POST TITLE" />
+    <meta name="twitter:description" content="POST DESCRIPTION" />
+    <meta name="twitter:image" content="https://ivankyu.com/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://ivankyu.com/writing/SLUG/#article",
+            "headline": "POST TITLE",
+            "description": "POST DESCRIPTION",
+            "url": "https://ivankyu.com/writing/SLUG/",
+            "mainEntityOfPage": "https://ivankyu.com/writing/SLUG/",
+            "image": "https://ivankyu.com/assets/img/og-image.png",
+            "datePublished": "YYYY-MM-DD",
+            "dateModified": "YYYY-MM-DD",
+            "author": { "@id": "https://ivankyu.com/#person" },
+            "publisher": { "@id": "https://ivankyu.com/#person" },
+            "isPartOf": { "@id": "https://ivankyu.com/writing/#blog" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ivankyu.com/#person",
+            "name": "Ivan Kyuchukov",
+            "url": "https://ivankyu.com/",
+            "jobTitle": ["AI Enablement Consultant", "Forward Deployed Engineer"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://ivankyu.com/writing/SLUG/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ivankyu.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://ivankyu.com/writing/" },
+              { "@type": "ListItem", "position": 3, "name": "POST TITLE", "item": "https://ivankyu.com/writing/SLUG/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script src="/assets/js/analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">Ivan Kyuchukov</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul class="nav">
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/">Readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">FDE roles</a></li>
+            <li><a href="/work/auditdata/">Case study</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-ink btn-sm" href="#contact">Get in touch</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/writing/">Writing</a></li>
+              <li><span aria-current="page">POST TITLE</span></li>
+            </ol>
+          </nav>
+
+          <article class="prose" aria-labelledby="page-title">
+            <h1 class="page-title" id="page-title">POST TITLE</h1>
+            <p class="prose-meta">
+              By <a href="/">Ivan Kyuchukov</a> · <time datetime="YYYY-MM-DD">DD Month YYYY</time>
+            </p>
+            <!-- Republished from Substack only; delete otherwise. -->
+            <p class="prose-meta">First published on <a href="https://business.ivankyu.com/p/SUBSTACK-SLUG" rel="noopener">Substack</a>.</p>
+
+            <p class="page-lead">One or two sentences: what this post answers, for whom.</p>
+
+            <h2>Section heading</h2>
+            <p>Body text. Short paragraphs. Use real numbers only, the way the rest of the site does.</p>
+
+            <h2>Another section</h2>
+            <ul>
+              <li>A list item</li>
+              <li>Another list item</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 class="contact-title" id="contact-title">Want to talk about AI for your team, or a role?</h2>
+
+          <div class="paths">
+            <a class="path path-enable" href="mailto:ivan.kyuchuko@gmail.com?subject=AI%20for%20our%20company" data-track="lead-email" data-lead="company" data-cta="post-SLUG-company">
+              <span class="path-title">AI for your company</span>
+              <span class="path-text">Workshops and coaching for your team, an audit, or agents and automations.</span>
+              <span class="path-action">Email me about your company</span>
+            </a>
+            <a class="path path-role" href="mailto:ivan.kyuchuko@gmail.com?subject=Role%20or%20contract" data-track="lead-email" data-lead="role" data-cta="post-SLUG-role">
+              <span class="path-title">A role or contract</span>
+              <span class="path-text">Forward Deployed Engineer and AI Engineering roles, in the Nordics, the EU or remote.</span>
+              <span class="path-action">Email me about a role</span>
+            </a>
+          </div>
+          <p class="email-line">
+            Or write to <a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-lead="general" data-cta="post-SLUG-copy-address">ivan.kyuchuko@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy-email data-lead="general" data-cta="post-SLUG-copy" hidden>Copy email</button>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <nav class="footer-nav" aria-label="Pages">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/">AI-readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
+            <li><a href="/work/auditdata/">Auditdata case study</a></li>
+            <li><a href="/writing/">Writing</a></li>
+          </ul>
+        </nav>
+        <div class="footer-meta">
+          <p>© Ivan Kyuchukov, Oslo, Norway</p>
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener" data-cta="footer">LinkedIn</a></li>
+            <li><a href="https://github.com/ivan-kyu" rel="noopener" data-cta="footer">GitHub</a></li>
+            <li><a href="https://business.ivankyu.com/" rel="noopener" data-cta="footer">Substack</a></li>
+            <li><a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-cta="footer">Email</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button type="button" class="link-button" data-consent-open>Cookie settings</button></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

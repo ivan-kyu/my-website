@@ -3,8 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ivan Kyuchukov | AI Enablement &amp; Forward Deployed Engineer</title>
-    <meta name="description" content="AI enablement consultant and Forward Deployed Engineer in Oslo, Norway. I build AI agents and automations, roll them out with your team, and keep them running." />
+
+    <!-- Google tag (GA4) with Consent Mode v2. Same block at the top of every page: everything is
+         denied until the visitor accepts in the cookie banner (assets/js/analytics.js). -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      try {
+        if (localStorage.getItem('ik-consent') === 'granted') {
+          gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        }
+      } catch (e) {}
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', new Date());
+      gtag('config', 'G-0CM47J2MBZ');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ"></script>
+
+    <title>Ivan Kyuchukov | AI Enablement &amp; Forward Deployed Engineer, Oslo</title>
+    <meta name="description" content="AI enablement consultant and Forward Deployed Engineer in Oslo, for Nordic and EU teams. I build AI agents, roll them out and train the people who use them." />
     <meta name="author" content="Ivan Kyuchukov" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://ivankyu.com/" />
@@ -21,14 +39,15 @@
     <!-- Identity links: same profiles as sameAs in the structured data below -->
     <link rel="me" href="https://www.linkedin.com/in/ivan-kyuchukov/" />
     <link rel="me" href="https://github.com/ivan-kyu" />
+    <link rel="me" href="https://business.ivankyu.com/" />
 
     <!-- Link previews (LinkedIn, Slack, iMessage, ads) -->
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://ivankyu.com/" />
     <meta property="og:site_name" content="Ivan Kyuchukov" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Ivan Kyuchukov | AI Enablement &amp; Forward Deployed Engineer" />
-    <meta property="og:description" content="I deploy AI into real organizations. AI enablement for your organization, or hire me for a role. Oslo / Remote." />
+    <meta property="og:title" content="Ivan Kyuchukov | AI Enablement &amp; Forward Deployed Engineer, Oslo" />
+    <meta property="og:description" content="I deploy AI into real organizations. AI enablement for your organization, or hire me as a Forward Deployed Engineer. Oslo, the Nordics and the EU." />
     <meta property="og:image" content="https://ivankyu.com/assets/img/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -37,13 +56,14 @@
     <meta property="profile:first_name" content="Ivan" />
     <meta property="profile:last_name" content="Kyuchukov" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ivan Kyuchukov | AI Enablement &amp; Forward Deployed Engineer" />
-    <meta name="twitter:description" content="I deploy AI into real organizations. AI enablement for your organization, or hire me for a role. Oslo / Remote." />
+    <meta name="twitter:title" content="Ivan Kyuchukov | AI Enablement &amp; Forward Deployed Engineer, Oslo" />
+    <meta name="twitter:description" content="I deploy AI into real organizations. AI enablement for your organization, or hire me as a Forward Deployed Engineer. Oslo, the Nordics and the EU." />
     <meta name="twitter:image" content="https://ivankyu.com/assets/img/og-image.png" />
     <meta name="twitter:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
 
-    <!-- Structured data: site name (WebSite), profile page, and the person behind it.
-         Update dateModified when the content changes. -->
+    <!-- Structured data: site (WebSite), this profile page, and the person behind it. Subpages refer
+         to the person by "@id": "https://ivankyu.com/#person". Update dateModified when the content changes.
+         areaServed sits on the offers: schema.org does not define it for a Person. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -54,16 +74,18 @@
             "url": "https://ivankyu.com/",
             "name": "Ivan Kyuchukov",
             "alternateName": ["Ivan Kyu", "ivankyu.com"],
+            "description": "AI enablement consultant and Forward Deployed Engineer in Oslo, Norway, for organizations in the Nordics and the EU.",
+            "publisher": { "@id": "https://ivankyu.com/#person" },
             "inLanguage": "en"
           },
           {
             "@type": "ProfilePage",
             "@id": "https://ivankyu.com/#profile",
             "url": "https://ivankyu.com/",
-            "name": "Ivan Kyuchukov | AI Enablement & Forward Deployed Engineer",
+            "name": "Ivan Kyuchukov | AI Enablement & Forward Deployed Engineer, Oslo",
             "isPartOf": { "@id": "https://ivankyu.com/#website" },
             "mainEntity": { "@id": "https://ivankyu.com/#person" },
-            "dateModified": "2026-12-17",
+            "dateModified": "2026-12-21",
             "inLanguage": "en"
           },
           {
@@ -76,7 +98,7 @@
             "url": "https://ivankyu.com/",
             "image": "https://ivankyu.com/assets/img/ivan-kyuchukov-960.jpg",
             "jobTitle": ["AI Enablement Consultant", "Forward Deployed Engineer"],
-            "description": "AI enablement consultant and Forward Deployed Engineer. Builds AI agents and automations, rolls them out with the people who use them, and runs workshops and coaching for teams, technical or not.",
+            "description": "AI enablement consultant and Forward Deployed Engineer based in Oslo, Norway. Builds AI agents and automations, rolls them out with the people who use them, and runs workshops and coaching for teams, technical or not. Works on-site in Norway and remotely across the Nordics and the EU.",
             "address": { "@type": "PostalAddress", "addressLocality": "Oslo", "addressCountry": "NO" },
             "workLocation": { "@type": "Place", "name": "Oslo, Norway and remote" },
             "knowsLanguage": ["en", "bg", "no"],
@@ -84,24 +106,44 @@
             "knowsAbout": [
               "AI enablement",
               "AI adoption",
+              "AI-readiness audits",
+              "AI KPIs",
               "Forward deployed engineering",
               "AI agents",
+              "AI support agents",
               "AI workshops and coaching",
               "Claude Code",
+              "Agentic coding",
               "Model Context Protocol",
+              "Retrieval-augmented generation",
               "LLM evaluation",
               "OpenTelemetry",
               "HubSpot AI agents",
               "Voice AI agents",
-              "AI governance"
+              "AI governance",
+              "GDPR"
             ],
             "makesOffer": [
+              {
+                "@type": "Offer",
+                "itemOffered": { "@type": "Service", "@id": "https://ivankyu.com/ai-enablement/#service", "name": "AI enablement for organizations", "url": "https://ivankyu.com/ai-enablement/" },
+                "areaServed": [{ "@type": "Country", "name": "Norway" }, { "@type": "Place", "name": "Nordic countries" }, { "@type": "Place", "name": "Europe" }]
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": { "@type": "Service", "@id": "https://ivankyu.com/ai-readiness-audit/#service", "name": "AI-readiness audit and 90-day roadmap", "url": "https://ivankyu.com/ai-readiness-audit/" },
+                "areaServed": [{ "@type": "Country", "name": "Norway" }, { "@type": "Place", "name": "Nordic countries" }, { "@type": "Place", "name": "Europe" }]
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": { "@type": "Service", "@id": "https://ivankyu.com/forward-deployed-engineer/#service", "name": "Forward Deployed AI Engineer, full-time or contract", "url": "https://ivankyu.com/forward-deployed-engineer/" },
+                "areaServed": [{ "@type": "Country", "name": "Norway" }, { "@type": "Place", "name": "Nordic countries" }, { "@type": "Place", "name": "Europe" }]
+              },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI workshops and hands-on coaching" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI-readiness audit" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI implementation and enablement program (90-day or 30-day)" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ongoing AI retainer" } }
             ],
-            "sameAs": ["https://www.linkedin.com/in/ivan-kyuchukov/", "https://github.com/ivan-kyu"]
+            "sameAs": ["https://www.linkedin.com/in/ivan-kyuchukov/", "https://github.com/ivan-kyu", "https://business.ivankyu.com/"]
           }
         ]
       }
@@ -111,6 +153,7 @@
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
     <script src="/assets/js/stack.js" defer></script>
+    <script src="/assets/js/analytics.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -134,20 +177,19 @@
       <!-- Hero: pinned, the sheet below slides over it -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="wrap hero-stage">
-          <p class="hero-eyebrow">
-            <span>AI enablement for organizations</span>
-            <span>FDE and Engineering roles</span>
-          </p>
+          <h1 class="hero-kicker" id="hero-title">
+            Ivan Kyuchukov, AI Enablement Consultant &amp; Forward Deployed Engineer in Oslo, Norway
+          </h1>
 
-          <h1 class="hero-title" id="hero-title">
+          <p class="hero-title">
             <span class="hero-line">Find where AI helps.</span>
             <span class="hero-line">Build it in.</span>
             <span class="hero-line">Keep it running.</span>
-          </h1>
+          </p>
 
           <p class="hero-lead">
             I deploy AI into real organizations and train the people who use it. Bring me in as a consultant, or hire me
-            for a role.
+            for a role, in Oslo, the Nordics or remote across the EU.
           </p>
 
           <div class="hero-actions">
@@ -156,10 +198,10 @@
           </div>
 
           <div class="byline">
-            <img src="/assets/img/ivan-kyuchukov-192.jpg" width="96" height="96" alt="" />
+            <img src="/assets/img/ivan-kyuchukov-192.jpg" width="96" height="96" alt="Ivan Kyuchukov, AI enablement consultant in Oslo" />
             <p>
               <strong>Ivan Kyuchukov</strong>
-              <span>AI Enablement · Forward Deployed AI Engineer · Oslo / Remote</span>
+              <span>AI Enablement · Forward Deployed AI Engineer · Oslo / Remote EU</span>
             </p>
           </div>
 
@@ -203,7 +245,7 @@
                   including in regulated environments.
                 </p>
 
-                <a class="btn btn-ink offer-cta" href="#how">How we work together</a>
+                <a class="btn btn-ink offer-cta" href="/ai-enablement/">How AI enablement works</a>
               </article>
 
               <article class="offer" id="role" aria-labelledby="role-title">
@@ -236,7 +278,7 @@
                   </div>
                 </dl>
 
-                <a class="btn btn-sky offer-cta" href="#experience">See my experience</a>
+                <a class="btn btn-sky offer-cta" href="/forward-deployed-engineer/">Hiring me as an FDE</a>
               </article>
             </div>
           </div>
@@ -257,6 +299,7 @@
                 <div class="step-text">
                   <h3>AI-readiness audit</h3>
                   <p>We look at how your team works today and where AI can actually help. You get priorities and a plan.</p>
+                  <p><a class="more" href="/ai-readiness-audit/">What the audit covers</a></p>
                 </div>
               </li>
               <li class="step">
@@ -323,6 +366,8 @@
                   <li>Support agents for triage, first-line replies, ticket review and knowledge-base drafting, with running cost modelled before the build.</li>
                   <li>Co-authored the AI-assisted development decision record, with GDPR rules for health data.</li>
                 </ul>
+
+                <p class="case-more"><a class="more" href="/work/auditdata/">Read the Auditdata case study</a></p>
               </article>
 
               <div class="case-grid">
@@ -488,12 +533,12 @@
             <h2 class="contact-title" id="contact-title">Want to talk about AI for your team, or a role?</h2>
 
             <div class="paths">
-              <a class="path path-enable" href="mailto:ivan.kyuchuko@gmail.com?subject=AI%20for%20our%20company">
+              <a class="path path-enable" href="mailto:ivan.kyuchuko@gmail.com?subject=AI%20for%20our%20company" data-track="lead-email" data-lead="company" data-cta="home-contact-company">
                 <span class="path-title">AI for your company</span>
                 <span class="path-text">Workshops and coaching for your team, an audit, or agents and automations.</span>
                 <span class="path-action">Email me about your company</span>
               </a>
-              <a class="path path-role" href="mailto:ivan.kyuchuko@gmail.com?subject=Role%20or%20contract">
+              <a class="path path-role" href="mailto:ivan.kyuchuko@gmail.com?subject=Role%20or%20contract" data-track="lead-email" data-lead="role" data-cta="home-contact-role">
                 <span class="path-title">A role or contract</span>
                 <span class="path-text">Forward Deployed Engineer and AI Engineering roles, in the Nordics, the EU or remote.</span>
                 <span class="path-action">Email me about a role</span>
@@ -503,9 +548,10 @@
             <div class="contact-meta">
               <p>Open to consulting clients now. Available for full-time roles and new contracts from January 2027.</p>
               <ul class="contact-links">
-                <li><a href="mailto:ivan.kyuchuko@gmail.com">ivan.kyuchuko@gmail.com</a></li>
-                <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener">LinkedIn</a></li>
-                <li><a href="https://github.com/ivan-kyu" rel="noopener">GitHub</a></li>
+                <li><a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-cta="home-contact-links">ivan.kyuchuko@gmail.com</a></li>
+                <li><button type="button" class="copy-btn" data-copy-email data-cta="home-contact-copy" hidden>Copy email</button></li>
+                <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener" data-cta="home-contact-links">LinkedIn</a></li>
+                <li><a href="https://github.com/ivan-kyu" rel="noopener" data-cta="home-contact-links">GitHub</a></li>
               </ul>
             </div>
           </div>
@@ -515,12 +561,27 @@
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p>© Ivan Kyuchukov, Oslo, Norway</p>
-        <ul class="footer-links">
-          <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/ivan-kyu" rel="noopener">GitHub</a></li>
-          <li><a href="mailto:ivan.kyuchuko@gmail.com">Email</a></li>
-        </ul>
+        <nav class="footer-nav" aria-label="Pages">
+          <ul class="footer-links">
+            <li><a href="/" aria-current="page">Home</a></li>
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/">AI-readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
+            <li><a href="/work/auditdata/">Auditdata case study</a></li>
+            <li><a href="/writing/">Writing</a></li>
+          </ul>
+        </nav>
+        <div class="footer-meta">
+          <p>© Ivan Kyuchukov, Oslo, Norway</p>
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener" data-cta="footer">LinkedIn</a></li>
+            <li><a href="https://github.com/ivan-kyu" rel="noopener" data-cta="footer">GitHub</a></li>
+            <li><a href="https://business.ivankyu.com/" rel="noopener" data-cta="footer">Substack</a></li>
+            <li><a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-cta="footer">Email</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button type="button" class="link-button" data-consent-open>Cookie settings</button></li>
+          </ul>
+        </div>
       </div>
     </footer>
   </body>

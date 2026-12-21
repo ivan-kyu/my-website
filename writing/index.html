@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (GA4) with Consent Mode v2. Same block at the top of every page: everything is
+         denied until the visitor accepts in the cookie banner (assets/js/analytics.js). -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      try {
+        if (localStorage.getItem('ik-consent') === 'granted') {
+          gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        }
+      } catch (e) {}
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', new Date());
+      gtag('config', 'G-0CM47J2MBZ');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ"></script>
+
+    <title>Writing on AI Enablement and AI Adoption | Ivan Kyuchukov</title>
+    <meta name="description" content="Notes from deploying AI in real organizations: Claude Code rollouts, AI KPIs, AI support agents and AI adoption in regulated companies. By Ivan Kyuchukov." />
+    <meta name="author" content="Ivan Kyuchukov" />
+    <!-- noindex until the first post is up: an empty list is a thin page. With the first post, change this to
+         "index, follow, max-image-preview:large, max-snippet:-1" and add /writing/ to sitemap.xml and llms.txt. -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://ivankyu.com/writing/" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1a24" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ivankyu.com/writing/" />
+    <meta property="og:site_name" content="Ivan Kyuchukov" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Writing on AI enablement | Ivan Kyuchukov" />
+    <meta property="og:description" content="Notes from deploying AI in real organizations: Claude Code rollouts, AI KPIs, AI support agents, and AI adoption in regulated companies." />
+    <meta property="og:image" content="https://ivankyu.com/assets/img/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Writing on AI enablement | Ivan Kyuchukov" />
+    <meta name="twitter:description" content="Notes from deploying AI in real organizations: Claude Code rollouts, AI KPIs, AI support agents, and AI adoption in regulated companies." />
+    <meta name="twitter:image" content="https://ivankyu.com/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
+
+    <!-- Structured data: the blog and breadcrumbs. With each post, add it to blogPost:
+         { "@id": "https://ivankyu.com/writing/SLUG/#article" } -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Blog",
+            "@id": "https://ivankyu.com/writing/#blog",
+            "url": "https://ivankyu.com/writing/",
+            "name": "Writing on AI enablement",
+            "description": "Notes from deploying AI in real organizations: Claude Code rollouts, AI KPIs, AI support agents, and AI adoption in regulated companies.",
+            "author": { "@id": "https://ivankyu.com/#person" },
+            "publisher": { "@id": "https://ivankyu.com/#person" },
+            "isPartOf": { "@id": "https://ivankyu.com/#website" },
+            "inLanguage": "en",
+            "blogPost": []
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ivankyu.com/#person",
+            "name": "Ivan Kyuchukov",
+            "url": "https://ivankyu.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://ivankyu.com/#website",
+            "url": "https://ivankyu.com/",
+            "name": "Ivan Kyuchukov"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://ivankyu.com/writing/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ivankyu.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://ivankyu.com/writing/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script src="/assets/js/analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">Ivan Kyuchukov</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul class="nav">
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/">Readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">FDE roles</a></li>
+            <li><a href="/work/auditdata/">Case study</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-ink btn-sm" href="/#contact">Get in touch</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-hero">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><span aria-current="page">Writing</span></li>
+            </ol>
+          </nav>
+
+          <div class="prose">
+            <p class="eyebrow">Writing</p>
+            <h1 class="page-title" id="page-title">Notes from deploying AI in real organizations</h1>
+            <p class="page-lead">
+              Claude Code rollouts, AI KPIs, AI support agents, and AI adoption in regulated companies.
+            </p>
+          </div>
+
+          <!-- Posts, newest first. With the first post, replace "No posts here yet." with:
+            <ol class="posts">
+              <li>
+                <p class="prose-meta"><time datetime="YYYY-MM-DD">DD Month YYYY</time></p>
+                <h3><a href="/writing/SLUG/">Post title</a></h3>
+                <p>One-sentence summary.</p>
+              </li>
+            </ol>
+          -->
+          <section class="section-body prose" aria-labelledby="posts-title">
+            <h2 id="posts-title">Posts</h2>
+            <p>No posts here yet.</p>
+            <p>
+              Earlier writing, on AI, careers and business, is on my Substack,
+              <a href="https://business.ivankyu.com/" rel="noopener" data-cta="writing-index">Business Talks by Ivan Kyu</a>.
+              Meanwhile, the <a href="/work/auditdata/">Auditdata case study</a> shows how I run AI enablement.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <nav class="footer-nav" aria-label="Pages">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/">AI-readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
+            <li><a href="/work/auditdata/">Auditdata case study</a></li>
+            <li><a href="/writing/" aria-current="page">Writing</a></li>
+          </ul>
+        </nav>
+        <div class="footer-meta">
+          <p>© Ivan Kyuchukov, Oslo, Norway</p>
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener" data-cta="footer">LinkedIn</a></li>
+            <li><a href="https://github.com/ivan-kyu" rel="noopener" data-cta="footer">GitHub</a></li>
+            <li><a href="https://business.ivankyu.com/" rel="noopener" data-cta="footer">Substack</a></li>
+            <li><a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-cta="footer">Email</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button type="button" class="link-button" data-consent-open>Cookie settings</button></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,5 +1,21 @@
-# ivankyu.com: everything is public, including to search and AI assistant crawlers.
+# ivankyu.com: everything is public, to search engines and to AI search and assistant crawlers.
+# The AI crawlers are named so it's explicit that they're welcome; they share the rules below.
 User-agent: *
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
 Allow: /
+# Cloudflare's own paths, such as the email-protection links its email obfuscation adds
+Disallow: /cdn-cgi/
 
 Sitemap: https://ivankyu.com/sitemap.xml

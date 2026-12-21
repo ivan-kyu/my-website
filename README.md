@@ -1,43 +1,101 @@
 # ivankyu.com
 
-Personal site. Plain HTML and CSS, no build step. One small optional script for the card-stack scroll effect. GitHub Pages serves the repo root.
+Personal site. Plain HTML and CSS, no build step. Two small scripts: the card-stack scroll effect on the home page,
+and analytics (cookie consent, click tracking, the "Copy email" button). GitHub Pages serves the repo root.
 
 ## Structure
 
 ```
-index.html              all page content
-assets/css/tokens.css   design tokens: colors (light + dark), type scale, spacing, radius, motion
-assets/css/site.css     layout and components, in page order
-assets/js/stack.js      pins the hero so the page slides over it (site works without it)
-assets/diagrams/        line diagrams (SVG, own light/dark colors), one per offer, step and case
-assets/fonts/           Schibsted Grotesk (self-hosted, SIL OFL, see OFL.txt)
-assets/img/             portrait (192 avatar, 960), favicon, apple-touch-icon, og-image (link preview)
-docs/redesign/          notes and the og-image source (excluded from the live site by _config.yml)
-404.html                page for old or broken links (noindex)
-favicon.ico             48px icon at the root, where crawlers look first
-robots.txt, sitemap.xml crawl rules (everything allowed) and the one URL
-llms.txt                plain-language summary for AI assistants (llmstxt.org proposal)
+index.html                        home page
+ai-enablement/index.html          service page, also the Google Ads landing page
+ai-readiness-audit/index.html     service page: audit and 90-day roadmap
+forward-deployed-engineer/        hiring page for FDE / AI Engineer roles
+work/auditdata/index.html         case study (work/index.html only redirects to /#work)
+writing/index.html                post list (noindex until the first post, see "Writing")
+privacy/index.html                privacy policy: GA4, consent, cookies, rights
+404.html                          page for old or broken links (noindex)
+assets/css/tokens.css             design tokens: colors (light + dark), type scale, spacing, radius, motion
+assets/css/site.css               layout and components: home sections, then subpages, footer, consent banner
+assets/js/stack.js                pins the hero so the page slides over it (site works without it)
+assets/js/analytics.js            cookie banner, generate_lead and outbound_click events, Copy email, attribution
+assets/diagrams/                  line diagrams (SVG, own light/dark colors), one per offer, step and case
+assets/fonts/                     Schibsted Grotesk (self-hosted, SIL OFL, see OFL.txt)
+assets/img/                       portrait (192 avatar, 960), favicon, apple-touch-icon, og-image (link preview)
+assets/img/og/                    link previews for the service pages and the case study
+docs/redesign/                    notes, and og-template.html: the source of every link preview
+docs/templates/writing-post.html  template for a post (docs/ is excluded from the live site by _config.yml)
+favicon.ico                       48px icon at the root, where crawlers look first
+robots.txt, sitemap.xml           crawl rules (everything allowed, AI crawlers named) and every indexable URL
+llms.txt                          summary and page directory for AI assistants (llmstxt.org proposal)
 ```
+
+## Blocks every page shares
+
+There is no templating, so these are copied into each page. Change them everywhere at once:
+
+- **Google tag**, at the top of `<head>` (the comment starts with `Google tag (GA4)`). It sets Consent Mode v2
+  defaults to denied, re-applies a stored "granted" choice, then loads gtag.js for `G-0CM47J2MBZ`.
+- `<script src="/assets/js/analytics.js" defer>` in `<head>`.
+- **Header** on subpages (four page links; mark the current one with `aria-current="page"`).
+- **Footer**: page links, profile links, Privacy, and the `Cookie settings` button (`data-consent-open`).
+
+For a new page, copy the closest existing one: it already has all of the above, plus canonical, Open Graph,
+Twitter and JSON-LD to adapt.
+
+## Analytics and consent
+
+- Consent Mode v2, advanced mode: gtag.js loads on every page with all four consent types denied. Until the visitor
+  accepts, Google gets cookieless pings only. Accept grants all four; Decline denies them, deletes `_ga`/`_gcl`
+  cookies and drops stored campaign tags. The choice is kept in `localStorage` (`ik-consent`).
+- **Leads:** every email link carries `data-track="lead-email"`, plus `data-lead` (`company` or `role`) and
+  `data-cta` (where on the site it is). A click sends `generate_lead` with `method`, `lead_type`, `cta_location`,
+  `page_path` and the campaign tags. Cloudflare email obfuscation rewrites `mailto:` hrefs at the edge, so the
+  attribute is what counts; add it to any new email link. `data-track="none"` opts a link out.
+- **Copy email:** for visitors without a mail app. A `<button class="copy-btn" data-copy-email hidden>` with the same
+  `data-lead` and `data-cta` as an email link; the script shows it, copies the address and sends `generate_lead` with
+  `method: "copy_email"`. The address itself is in `analytics.js` (Cloudflare obfuscates it in the HTML).
+- **Outbound:** any link to another host sends `outbound_click` with `link_label` (`linkedin`, `github`, `substack`,
+  or the hostname), `link_url`, `link_domain`, `cta_location`, `page_path`.
+- **Attribution:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content` and `gclid` from the landing
+  URL are kept in `sessionStorage` (`ik-attribution`) for the tab and added to `generate_lead`. `gclid` is only
+  sent once ads consent is granted.
+- If any of this changes, update `/privacy/` to match.
 
 ## Discovery and SEO
 
-- `index.html` head: title, description, canonical, robots directives, Open Graph and Twitter tags,
-  `rel="me"` identity links, and JSON-LD (`WebSite`, `ProfilePage`, `Person`).
-- When the content changes, update `dateModified` in the JSON-LD and `lastmod` in `sitemap.xml`.
-- Outside the repo (needs your accounts): Cloudflare "Always Use HTTPS", Google Search Console and
-  Bing Webmaster Tools with the sitemap submitted, and ivankyu.com as the website on LinkedIn and GitHub.
+- Each page: unique title and description, canonical, Open Graph and Twitter tags, JSON-LD.
+- JSON-LD: the home page defines `WebSite` and the full `Person` (`https://ivankyu.com/#person`); other pages refer
+  to that `@id` and repeat a short Person node so the reference resolves. Service pages add `Service` and are typed
+  `["WebPage", "FAQPage"]`; their FAQ text must match the visible FAQ word for word. Every subpage has a
+  `BreadcrumbList`.
+- When content changes: `dateModified` in the page's JSON-LD and `lastmod` in `sitemap.xml`.
+- New indexable page: add it to `sitemap.xml`, `llms.txt` and the footer.
+- Link previews: each service page and the case study has its own image in `assets/img/og/`; the rest use
+  `assets/img/og-image.png`. Text for every image is in `docs/redesign/og-template.html` (open it with
+  `?page=NAME` at 1200x630 and screenshot the viewport). After changing one, LinkedIn's Post Inspector refreshes
+  its cached preview.
+
+## Writing
+
+1. Copy `docs/templates/writing-post.html` to `writing/SLUG/index.html` and follow the steps in its top comment.
+2. First post: switch `writing/index.html` from `noindex` to indexable and add `/writing/` to `sitemap.xml` and
+   `llms.txt`.
+3. Republishing from Substack: the canonical goes to the original. Better: publish here first and point the
+   Substack copy's canonical here.
 
 ## Edit
 
-- Copy: `index.html`. Each section is marked with a comment.
+- Copy: the page's `index.html`. Each section is marked with a comment.
 - Look: `assets/css/tokens.css` only, unless the layout itself changes.
 - Preview locally: `python3 -m http.server 8765 --bind 127.0.0.1`, then open http://127.0.0.1:8765
 
 ## Things that go stale
 
-- January 2027 is mentioned in the role card (Two ways to work with me) and in Contact.
-- The Auditdata line in Experience says "May 2026 – Present". From January 2027, change it to "May 2026 – Dec 2026".
-- `sitemap.xml` lastmod and the JSON-LD `dateModified`.
+- January 2027 availability: home (role card, Contact), `forward-deployed-engineer/` (hero note, In short, facts,
+  FAQ), `llms.txt`.
+- "Since May 2026" / "May 2026 – Present" for Auditdata: home Experience, `ai-enablement/`, `work/auditdata/`,
+  `forward-deployed-engineer/`, `llms.txt`. When it ends, change all of them.
+- `sitemap.xml` lastmod, JSON-LD `dateModified`, and the "Last updated" date on `/privacy/`.
 
 ## Revert to the old site
 
