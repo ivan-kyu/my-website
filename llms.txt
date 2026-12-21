@@ -10,7 +10,7 @@ Key facts:
 
 - Based in the Oslo area, Norway. Works on-site and remotely, for organizations in Norway, the Nordics and the EU.
 - Background: 10 years of production backends and 2+ years building LLM systems for real users.
-- Since May 2026: leads AI enablement at Auditdata, a regulated health-tech SaaS, as a contractor.
+- Since May 2026: leads AI enablement at a regulated health-tech SaaS, as a contractor.
 - Open to consulting clients now. Available for full-time roles and new contracts from January 2027.
 - EU citizen, eligible to work in Norway and the EU, no sponsorship needed.
 - Languages: English (professional working), Bulgarian (native), Norwegian (elementary).
@@ -25,7 +25,7 @@ Key facts:
 
 ## Case studies
 
-- [AI enablement at Auditdata](https://ivankyu.com/work/auditdata/): Regulated health-tech SaaS with about 100 people in R&D and 150 Claude seats; Ivan leads AI enablement as a contractor since May 2026. Results: Claude Code usage telemetry from none to 24 developers reporting in 22 hours; time to merge for the pilot team from 5 to 3 days, the first AI KPI; 4 HubSpot support agents (triage, first-line replies, ticket review, knowledge-base drafting) from research to production in 4 weeks, with running cost modelled before the build. Also: an AI-readiness audit, strategy, 90-day roadmap and outcome metrics set with leadership; workshops and coaching for engineers, product owners and Support; co-authored the AI-assisted development decision record, with GDPR rules for health data.
+- [AI enablement at a regulated health-tech SaaS](https://ivankyu.com/work/health-tech-ai-enablement/): About 100 people in R&D and 150 Claude seats; Ivan leads AI enablement as a contractor since May 2026. Results: Claude Code usage telemetry from none to 24 developers reporting in 22 hours; time to merge for the pilot team from 5 to 3 days, the first AI KPI; 4 HubSpot support agents (triage, first-line replies, ticket review, knowledge-base drafting) from research to production in 4 weeks, with running cost modelled before the build. Also: an AI-readiness audit, strategy, 90-day roadmap and outcome metrics set with leadership; workshops and coaching for engineers, product owners and Support; co-authored the AI-assisted development decision record, with GDPR rules for health data.
 {%- if site.posts.size > 0 %}
 
 ## Writing

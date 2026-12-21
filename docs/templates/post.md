@@ -67,7 +67,7 @@ Each `##` section answers one thing, and becomes an entry in "On this page". Use
 section if needed. Don't use `#`: the title is the page's only h1.
 
 Use real numbers only, the way the rest of the site does. Link to the page that sells the work where it
-fits naturally, like [AI enablement](/ai-enablement/) or the [Auditdata case study](/work/auditdata/).
+fits naturally, like [AI enablement](/ai-enablement/) or the [health-tech case study](/work/health-tech-ai-enablement/).
 
 ## Formatting that works
 

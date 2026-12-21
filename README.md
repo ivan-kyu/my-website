@@ -11,7 +11,7 @@ light/dark switch, analytics (cookie consent, click tracking, "Copy email" and "
 Every page, and every post, serves one of two ways to work with me. Each post should make it obvious which one it is for.
 
 1. **AI enablement consulting, for organizations.** Pages: `/ai-enablement/`, `/ai-readiness-audit/`, and the proof,
-   `/work/auditdata/`.
+   `/work/health-tech-ai-enablement/`.
    - Readers: CTOs and engineering leads rolling out Claude Code and agentic coding; heads of support, sales and
      operations who want agents in their tools; leadership in regulated, GDPR-bound companies. In Norway, the Nordics
      and the EU, including organizations without engineers.
@@ -43,7 +43,7 @@ index.html                        home page
 ai-enablement/index.html          service page, also the Google Ads landing page
 ai-readiness-audit/index.html     service page: audit and 90-day roadmap
 forward-deployed-engineer/        hiring page for FDE / AI Engineer roles
-work/auditdata/index.html         case study (work/index.html only redirects to /#work)
+work/health-tech-ai-enablement/   case study (work/index.html only redirects to /#work)
 writing/index.html                /writing/: its text; the list is built from _posts/ (noindex until the first post)
 writing/topics/                   one small stub per topic page, /writing/topics/KEY/
 _posts/                           the posts, in Markdown: YYYY-MM-DD-SLUG.md (see "Writing")
@@ -278,8 +278,9 @@ sitemap. Better: publish here first.
 
 - January 2027 availability: home (role card, Contact), `forward-deployed-engineer/` (hero note, In short, facts,
   FAQ), `llms.txt`, and "What the site sells" in this README.
-- "Since May 2026" / "May 2026 – Present" for Auditdata: home Experience, `ai-enablement/`, `work/auditdata/`,
-  `forward-deployed-engineer/`, `llms.txt`, the author bio in `_data/authors.yml`. When it ends, change all of them.
+- "Since May 2026" / "May 2026 – Present" for the health-tech client: home Experience, `ai-enablement/`,
+  `work/health-tech-ai-enablement/`, `forward-deployed-engineer/`, `llms.txt`, the author bio in `_data/authors.yml`.
+  When it ends, change all of them.
 - `sitemap.xml` lastmod for the static pages, JSON-LD `dateModified`, and the "Last updated" date on `/privacy/`.
   Posts: `last_modified_at` when one changes; their sitemap and feed dates follow.
 

@@ -120,7 +120,7 @@ Just as important are the **honesty rules** we attached to every leadership repo
 2. **Label every estimate.** Keep measured system data apart from self-reported time savings and vendor estimates.
 3. **Correlation, not attribution.** When delivery metrics move during a rollout, present them with the confounding factors, rather than claiming AI alone caused the change.
 
-When developers see that telemetry is used to fix rate limits, right-size seats and unblock teams, not to police individuals, adoption stops being a political fight. The [case study](/work/auditdata/) shows where this telemetry fits in the wider rollout.
+When developers see that telemetry is used to fix rate limits, right-size seats and unblock teams, not to police individuals, adoption stops being a political fight. The [case study](/work/health-tech-ai-enablement/) shows where this telemetry fits in the wider rollout.
 
 ## What to do next
 

@@ -29,7 +29,7 @@ This matters to engineers as much as to the DPO. In our internal pulse survey, t
 
 ## Start with an enforceable AI-assisted SDLC decision record
 
-When teams experiment with AI coding tools on their own, tool sprawl arrives before governance does. At this regulated .NET and TypeScript organization on Azure DevOps, I co-authored the **AI-assisted SDLC Architecture Decision Record (ADR)** and its onboarding playbook with the chief architect ([case study](/work/auditdata/)).
+When teams experiment with AI coding tools on their own, tool sprawl arrives before governance does. At this regulated .NET and TypeScript organization on Azure DevOps, I co-authored the **AI-assisted SDLC Architecture Decision Record (ADR)** and its onboarding playbook with the chief architect ([case study](/work/health-tech-ai-enablement/)).
 
 Instead of abstract principles, the ADR locks down four concrete decisions:
 
