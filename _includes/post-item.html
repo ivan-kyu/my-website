@@ -1,0 +1,13 @@
+{%- comment -%}
+  One post in a list: /writing/, topic pages, "Latest writing" on the home and service pages.
+  Params: post; heading (h3 by default); show_topic="no" (see post-meta.html).
+  data-search is what the search box on /writing/ matches (assets/js/writing.js).
+{%- endcomment -%}
+{%- assign pi = include.post -%}
+{%- assign pi_heading = include.heading | default: "h3" -%}
+{%- capture pi_search -%}{{ pi.title }} {{ pi.description }} {{ site.data.topics[pi.topic].name }} {{ pi.tags | join: " " }}{%- endcapture -%}
+<li data-search="{{ pi_search | strip_html | normalize_whitespace | downcase | escape }}">
+  {% include post-meta.html post=pi show_topic=include.show_topic %}
+  <{{ pi_heading }}><a href="{{ pi.url }}">{{ pi.title | escape }}</a></{{ pi_heading }}>
+  <p>{{ pi.description | default: pi.excerpt | strip_html | normalize_whitespace | escape }}</p>
+</li>

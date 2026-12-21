@@ -1,0 +1,35 @@
+{%- comment -%}
+  The contact section at the end of Writing pages: the same two paths as the static pages. Every email
+  link carries data-cta, so GA4's generate_lead says which page and which path a lead came from.
+  Params:
+    cta    where on the site this is, e.g. "post-SLUG" or "writing-index" (data-cta prefix)
+    paths  "both" (default), "company" or "role" (a post's `cta:` front matter)
+    alt    "yes" for the alternate background, to keep sections alternating
+{%- endcomment -%}
+{%- assign c_paths = include.paths | default: "both" -%}
+      <section class="section{% if include.alt == 'yes' %} section-alt{% endif %}" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 class="contact-title" id="contact-title">{% if c_paths == "role" %}Hiring for an AI role?{% elsif c_paths == "company" %}Want to talk about AI for your team?{% else %}Want to talk about AI for your team, or a role?{% endif %}</h2>
+
+          <div class="paths{% if c_paths != 'both' %} paths-single{% endif %}">
+          {%- unless c_paths == "role" %}
+            <a class="path path-enable" href="mailto:ivan.kyuchuko@gmail.com?subject=AI%20for%20our%20company" data-track="lead-email" data-lead="company" data-cta="{{ include.cta }}-company">
+              <span class="path-title">AI for your company</span>
+              <span class="path-text">Workshops and coaching for your team, an audit, or agents and automations.</span>
+              <span class="path-action">Email me about your company</span>
+            </a>
+          {%- endunless %}
+          {%- unless c_paths == "company" %}
+            <a class="path path-role" href="mailto:ivan.kyuchuko@gmail.com?subject=Role%20or%20contract" data-track="lead-email" data-lead="role" data-cta="{{ include.cta }}-role">
+              <span class="path-title">A role or contract</span>
+              <span class="path-text">Forward Deployed Engineer and AI Engineering roles, in the Nordics, the EU or remote.</span>
+              <span class="path-action">Email me about a role</span>
+            </a>
+          {%- endunless %}
+          </div>
+          <p class="email-line">
+            Or write to <a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-lead="general" data-cta="{{ include.cta }}-copy-address">ivan.kyuchuko@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy-email data-lead="general" data-cta="{{ include.cta }}-copy" hidden>Copy email</button>
+          </p>
+        </div>
+      </section>

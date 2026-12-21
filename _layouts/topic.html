@@ -1,0 +1,66 @@
+---
+layout: base
+kind: topic
+---
+{%- comment -%}
+  A topic page, /writing/topics/KEY/: the topic's posts and the service it leads to. The stub file in
+  writing/topics/ only names the topic; the text is in _data/topics.yml. Indexed once the topic has
+  writing.topic_min_posts posts (_layouts/base.html).
+{%- endcomment -%}
+{%- assign topic = site.data.topics[page.topic] -%}
+{%- assign topic_posts = site.posts | where: "topic", page.topic %}
+      <div class="page-hero">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/writing/">Writing</a></li>
+              <li><span aria-current="page">{{ topic.name }}</span></li>
+            </ol>
+          </nav>
+
+          <div class="prose">
+            <p class="eyebrow">Topic</p>
+            <h1 class="page-title" id="page-title">{{ topic.name }}</h1>
+            <p class="page-lead">{{ topic.description }}</p>
+            {% include follow.html cta="topic-page" %}
+          </div>
+
+          <section class="section-body writing-list" aria-labelledby="posts-title">
+            <h2 class="writing-heading" id="posts-title">Posts on {{ topic.name }}</h2>
+{%- if topic_posts.size > 0 %}
+            <ol class="posts">
+            {%- for p in topic_posts %}
+              {% include post-item.html post=p show_topic="no" %}
+            {%- endfor %}
+            </ol>
+{%- else %}
+            <p class="prose-meta">No posts on this topic yet. <a href="/writing/">All writing</a></p>
+{%- endif %}
+          </section>
+
+          <div class="section-body">
+            {% include service-cta.html topic=page.topic %}
+          </div>
+
+          {%- capture other_topics -%}
+            {%- for t in site.data.topics -%}
+              {%- if t[0] == page.topic -%}{%- continue -%}{%- endif -%}
+              {%- assign tp = site.posts | where: "topic", t[0] -%}
+              {%- if tp.size > 0 %}
+              <li><a class="chip" href="/writing/topics/{{ t[0] }}/">{{ t[1].name }} <span class="chip-count">{{ tp.size }}</span></a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if other_topics != "" %}
+          <nav class="section-body writing-topics" aria-labelledby="topics-title">
+            <h2 class="writing-heading" id="topics-title">Other topics</h2>
+            <ul class="chips">{{ other_topics }}
+            </ul>
+          </nav>
+          {%- endif %}
+        </div>
+      </div>
+
+{%- capture contact_cta -%}topic-{{ page.topic }}{%- endcapture %}
+{% include contact.html cta=contact_cta alt="yes" %}

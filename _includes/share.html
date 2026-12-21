@@ -1,0 +1,16 @@
+{%- comment -%}
+  Share links under a post. Plain links, so they work without JavaScript; "Copy link" appears when
+  assets/js/analytics.js runs. A click sends a GA4 `share` event (data-share is the method), not an
+  outbound_click or a lead. Params: url (the canonical URL), title.
+{%- endcomment -%}
+{%- assign share_url = include.url | url_encode -%}
+{%- assign share_title = include.title | url_encode | replace: "+", "%20" -%}
+<div class="share">
+  <p class="share-title" id="share-title">Share this post</p>
+  <ul class="share-links" aria-labelledby="share-title">
+    <li><a class="chip" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener" data-share="linkedin">LinkedIn</a></li>
+    <li><a class="chip" href="https://x.com/intent/tweet?text={{ share_title }}&amp;url={{ share_url }}" target="_blank" rel="noopener" data-share="x">X</a></li>
+    <li><a class="chip" href="mailto:?subject={{ share_title }}&amp;body={{ share_url | replace: '+', '%20' }}" data-share="email" data-track="none">Email</a></li>
+    <li><button type="button" class="chip" data-copy-link="{{ include.url }}" hidden>Copy link</button></li>
+  </ul>
+</div>

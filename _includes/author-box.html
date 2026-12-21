@@ -1,0 +1,18 @@
+{%- comment -%}
+  Who wrote the post, under it: name, role, a short bio and links. From _data/authors.yml.
+  Params: author (the author's entry).
+{%- endcomment -%}
+{%- assign ab = include.author -%}
+<aside class="author-box panel" aria-labelledby="author-name">
+  <img src="{{ ab.image }}" width="72" height="72" alt="" loading="lazy" decoding="async" />
+  <div>
+    <p class="author-name" id="author-name"><a href="{{ ab.uri }}" rel="author">{{ ab.name }}</a></p>
+    <p class="author-role">{{ ab.role }}</p>
+    <p class="author-bio">{{ ab.bio }}</p>
+    <ul class="author-links">
+    {%- for link in ab.links %}
+      <li><a href="{{ link.url }}"{% if link.url contains "://" %} rel="noopener" data-cta="post-author"{% endif %}>{{ link.label }}</a></li>
+    {%- endfor %}
+    </ul>
+  </div>
+</aside>

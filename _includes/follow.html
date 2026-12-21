@@ -1,0 +1,12 @@
+{%- comment -%}
+  Ways to get new posts: the feed, LinkedIn and email (writing.subscribe_url in _config.yml).
+  Params: cta (data-cta, where on the site this is).
+{%- endcomment -%}
+<p class="follow">
+  <span>Get new posts:</span>
+  <a href="/feed.xml" type="application/atom+xml">RSS feed</a>
+  <a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener" data-cta="{{ include.cta }}">Follow on LinkedIn</a>
+  {%- if site.writing.subscribe_url %}
+  <a href="{{ site.writing.subscribe_url }}" rel="noopener" data-cta="{{ include.cta }}">By email</a>
+  {%- endif %}
+</p>

@@ -1,0 +1,11 @@
+    <meta name="theme-color" content="#f6f8fa" />
+    <!-- Theme: light unless the visitor chose dark with the switch in the header (assets/js/theme.js).
+         Same block on every page; it runs before the CSS, so a dark page never flashes light. -->
+    <script>
+      (function () {
+        var theme = 'light';
+        try { if (localStorage.getItem('ik-theme') === 'dark') theme = 'dark'; } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0b1a24';
+      })();
+    </script>

@@ -1,0 +1,13 @@
+{%- comment -%}
+  The service a topic leads to (`service` in _data/topics.yml): under each post on the topic, and on
+  the topic's page. It links the writing to the page that sells the work. Params: topic (a topic key).
+{%- endcomment -%}
+{%- assign sc = site.data.topics[include.topic].service -%}
+{%- if sc -%}
+<aside class="service-cta" aria-labelledby="service-cta-title">
+  <p class="eyebrow">Work with me</p>
+  <h2 id="service-cta-title">{{ sc.title }}</h2>
+  <p>{{ sc.text }}</p>
+  <a class="btn {% if sc.url contains 'forward-deployed' %}btn-sky{% else %}btn-ink{% endif %}" href="{{ sc.url }}">{{ sc.label }}</a>
+</aside>
+{%- endif -%}

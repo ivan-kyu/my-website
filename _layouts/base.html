@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+{%- comment -%}
+  Base for the Writing section: posts (post.html), the /writing/ index (writing.html) and topic pages
+  (topic.html). Each of those sets `kind` in its front matter; this file works out the whole <head>
+  from it and from the page's front matter.
+
+  The Google tag, the theme block, the header and the footer are includes with the same markup as the
+  static pages. Change one, change the other (README, "Blocks every page shares").
+{%- endcomment -%}
+{%- assign kind = layout.kind -%}
+{%- assign topic = site.data.topics[page.topic] -%}
+{%- assign author = site.data.authors[page.author] | default: site.data.authors.ivan -%}
+{%- assign person_id = author.person_id | default: "/#person" | absolute_url -%}
+{%- assign url = page.url | absolute_url -%}
+{%- assign canonical = page.canonical_url | default: url -%}
+
+{%- if kind == "topic" -%}
+  {%- assign title = topic.name -%}
+  {%- assign doc_title = topic.name | append: " | Writing | Ivan Kyuchukov" -%}
+  {%- assign description = topic.description | strip -%}
+{%- else -%}
+  {%- assign title = page.title -%}
+  {%- assign doc_title = page.seo_title | default: page.title | append: " | Ivan Kyuchukov" -%}
+  {%- assign description = page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 155 -%}
+{%- endif -%}
+{%- assign og_title = page.og_title | default: title -%}
+{%- assign og_description = page.og_description | default: description -%}
+
+{%- comment -%} Index unless the page would be thin: no posts yet, or a topic with too few. {%- endcomment -%}
+{%- assign robots = "index, follow, max-image-preview:large, max-snippet:-1" -%}
+{%- if kind == "writing" and site.posts.size == 0 -%}
+  {%- assign robots = "noindex, follow" -%}
+{%- endif -%}
+{%- if kind == "topic" -%}
+  {%- assign topic_posts = site.posts | where: "topic", page.topic -%}
+  {%- if topic_posts.size < site.writing.topic_min_posts -%}
+    {%- assign robots = "noindex, follow" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if page.noindex -%}
+  {%- assign robots = "noindex, follow" -%}
+{%- endif -%}
+
+{%- if page.image -%}
+  {%- assign image = page.image | absolute_url -%}
+  {%- assign image_alt = page.image_alt | default: title -%}
+{%- else -%}
+  {%- assign image = "/assets/img/og-image.png" | absolute_url -%}
+  {%- assign image_alt = "Ivan Kyuchukov. I deploy AI into real organizations." -%}
+{%- endif -%}
+{%- assign image_ext = image | split: "." | last | downcase -%}
+{%- case image_ext -%}
+  {%- when "jpg", "jpeg" -%}{%- assign image_type = "image/jpeg" -%}
+  {%- when "webp" -%}{%- assign image_type = "image/webp" -%}
+  {%- else -%}{%- assign image_type = "image/png" -%}
+{%- endcase -%}
+
+{%- if kind == "post" -%}
+  {%- assign words = page.content | strip_html | number_of_words -%}
+  {%- assign minutes = words | times: 1.0 | divided_by: site.writing.words_per_minute | round | at_least: 1 -%}
+  {%- assign published = page.date | date_to_xmlschema -%}
+  {%- assign modified = page.last_modified_at | default: page.date | date_to_xmlschema -%}
+{%- endif %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+{% include google-tag.html %}
+
+    <title>{{ doc_title | escape }}</title>
+    <meta name="description" content="{{ description | escape }}" />
+    <meta name="author" content="{{ author.name | escape }}" />
+    <meta name="robots" content="{{ robots }}" />
+    <link rel="canonical" href="{{ canonical }}" />
+    <link rel="alternate" type="application/atom+xml" title="Writing by Ivan Kyuchukov" href="{{ '/feed.xml' | absolute_url }}" />
+
+    <meta name="color-scheme" content="light" />
+{% include theme-init.html %}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <meta property="og:type" content="{% if kind == 'post' %}article{% else %}website{% endif %}" />
+    <meta property="og:url" content="{{ canonical }}" />
+    <meta property="og:site_name" content="Ivan Kyuchukov" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="{{ og_title | escape }}" />
+    <meta property="og:description" content="{{ og_description | escape }}" />
+    <meta property="og:image" content="{{ image }}" />
+    <meta property="og:image:type" content="{{ image_type }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ image_alt | escape }}" />
+{%- if kind == "post" %}
+    <meta property="article:author" content="{{ author.uri }}" />
+    <meta property="article:published_time" content="{{ published }}" />
+    <meta property="article:modified_time" content="{{ modified }}" />
+  {%- if topic %}
+    <meta property="article:section" content="{{ topic.name | escape }}" />
+  {%- endif %}
+  {%- for tag in page.tags %}
+    <meta property="article:tag" content="{{ tag | escape }}" />
+  {%- endfor %}
+{%- endif %}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ og_title | escape }}" />
+    <meta name="twitter:description" content="{{ og_description | escape }}" />
+    <meta name="twitter:image" content="{{ image }}" />
+    <meta name="twitter:image:alt" content="{{ image_alt | escape }}" />
+{%- if kind == "post" %}
+    <!-- Shown in Slack link previews -->
+    <meta name="twitter:label1" content="Written by" />
+    <meta name="twitter:data1" content="{{ author.name | escape }}" />
+    <meta name="twitter:label2" content="Reading time" />
+    <meta name="twitter:data2" content="{{ minutes }} min read" />
+{%- endif %}
+
+{% case kind %}{% when "post" %}{% include schema-post.html %}{% when "writing" %}{% include schema-writing.html %}{% when "topic" %}{% include schema-topic.html %}{% endcase %}
+
+    <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/analytics.js" defer></script>
+    <script src="/assets/js/writing.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+    <main id="main">
+{{ content }}
+    </main>
+
+{% include footer.html %}
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{%- comment -%}
+  A post as a card: "Start here" on /writing/ and "More writing" under a post. The whole card is a link
+  (the title's link stretches over it, see .post-card in site.css). Params: post.
+{%- endcomment -%}
+<article class="card post-card">
+  {% include post-meta.html post=include.post %}
+  <h3><a href="{{ include.post.url }}">{{ include.post.title | escape }}</a></h3>
+  <p>{{ include.post.description | default: include.post.excerpt | strip_html | normalize_whitespace | escape }}</p>
+</article>

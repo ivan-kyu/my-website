@@ -1,3 +1,7 @@
+---
+# Built by Jekyll, so the Writing section lists every post. The rest is plain text: edit it as before.
+layout: null
+---
 # Ivan Kyuchukov
 
 > Ivan Kyuchukov is an AI enablement consultant and Forward Deployed Engineer (FDE) based in Oslo, Norway. He finds where AI helps an organization, builds AI agents and automations into the tools its teams already use, trains the people who use them, technical or not, and keeps it running. He works on-site in Norway and remotely across the Nordics and the EU.
@@ -22,6 +26,14 @@ Key facts:
 ## Case studies
 
 - [AI enablement at Auditdata](https://ivankyu.com/work/auditdata/): Regulated health-tech SaaS with about 100 people in R&D and 150 Claude seats; Ivan leads AI enablement as a contractor since May 2026. Results: Claude Code usage telemetry from none to 24 developers reporting in 22 hours; time to merge for the pilot team from 5 to 3 days, the first AI KPI; 4 HubSpot support agents (triage, first-line replies, ticket review, knowledge-base drafting) from research to production in 4 weeks, with running cost modelled before the build. Also: an AI-readiness audit, strategy, 90-day roadmap and outcome metrics set with leadership; workshops and coaching for engineers, product owners and Support; co-authored the AI-assisted development decision record, with GDPR rules for health data.
+{%- if site.posts.size > 0 %}
+
+## Writing
+
+Notes from deploying AI in real organizations. All posts: [Writing](https://ivankyu.com/writing/). Feed: https://ivankyu.com/feed.xml
+{% for post in site.posts %}{% unless post.noindex %}
+- [{{ post.title }}]({{ post.url | absolute_url }}) ({{ post.date | date: "%-d %B %Y" }}): {{ post.description | default: post.excerpt | strip_html | normalize_whitespace }}{% endunless %}{% endfor %}
+{%- endif %}
 
 ## Other work
 
@@ -36,7 +48,8 @@ Summarized on the [home page](https://ivankyu.com/#work):
 
 - [Home](https://ivankyu.com/): Overview of both ways to work with Ivan, how engagements run, recent work, experience, tools and contact.
 - [Experience](https://ivankyu.com/#experience): Work history from 2016.
-- [Privacy policy](https://ivankyu.com/privacy/): How the site uses Google Analytics 4 with Consent Mode, cookies and browser storage, and visitors' rights under GDPR.
+{% if site.posts.size > 0 %}- [Writing](https://ivankyu.com/writing/): Posts on AI enablement, Claude Code and agentic coding, AI agents in production, and forward deployed engineering.
+{% endif %}- [Privacy policy](https://ivankyu.com/privacy/): How the site uses Google Analytics 4 with Consent Mode, cookies and browser storage, and visitors' rights under GDPR.
 
 ## Contact
 

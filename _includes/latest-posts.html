@@ -1,0 +1,39 @@
+{%- comment -%}
+  The latest posts, for pages outside /writing/: "Latest writing" on the home page, "Writing on this"
+  on the service pages. Prints nothing until there is a matching post.
+  Params:
+    topics   comma-separated topic keys to pick from (all posts when empty)
+    limit    how many (3)
+    title    the heading ("Latest writing")
+    section  a section class ("section-alt") to wrap the block in its own <section>, with an h2 title;
+             without it, the block goes inside the caller's section, with an h3 title
+{%- endcomment -%}
+{%- assign lp_limit = include.limit | default: 3 | plus: 0 -%}
+{%- if include.section -%}{%- assign lp_item_heading = "h3" -%}{%- else -%}{%- assign lp_item_heading = "h4" -%}{%- endif -%}
+{%- assign lp_topics = include.topics | split: "," -%}
+{%- assign lp_posts = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- if lp_posts.size >= lp_limit -%}{%- break -%}{%- endif -%}
+  {%- if lp_topics.size == 0 or lp_topics contains post.topic -%}
+    {%- assign lp_posts = lp_posts | push: post -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if lp_posts.size > 0 -%}
+{%- if include.section %}
+      <section class="section {{ include.section }}" id="writing" aria-labelledby="writing-title">
+        <div class="wrap">
+{%- endif %}
+          <div class="latest-writing">
+            {% if include.section %}<h2 class="section-title" id="writing-title">{% else %}<h3 class="latest-title">{% endif %}{{ include.title | default: "Latest writing" }}{% if include.section %}</h2>{% else %}</h3>{% endif %}
+            <ol class="posts">
+            {%- for post in lp_posts %}
+              {% include post-item.html post=post heading=lp_item_heading %}
+            {%- endfor %}
+            </ol>
+            <p class="latest-more"><a class="more" href="/writing/">All writing</a></p>
+          </div>
+{%- if include.section %}
+        </div>
+      </section>
+{%- endif %}
+{%- endif -%}

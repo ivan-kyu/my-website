@@ -1,0 +1,57 @@
+# Topics: the few subjects the writing covers. Each post sets one `topic:` (a key below).
+#
+# Every topic has a page at /writing/topics/KEY/, from a small stub file in writing/topics/ (copy one to
+# add a topic). The page is indexed once it has enough posts (writing.topic_min_posts in _config.yml).
+#
+# `service` is where a reader of this topic can hire me: every post on the topic ends with it, so each
+# post also links to the page that sells the work.
+
+ai-enablement:
+  name: AI enablement
+  description: >-
+    Rolling AI out to teams, technical or not: readiness audits, roadmaps, training, adoption and AI KPIs.
+  service:
+    title: Rolling AI out in your organization?
+    text: >-
+      It starts with an AI-readiness audit: where AI actually helps your team, the outcome metrics to
+      agree with leadership, and a 90-day roadmap.
+    label: How the AI-readiness audit works
+    url: /ai-readiness-audit/
+
+agentic-coding:
+  name: Claude Code and agentic coding
+  description: >-
+    Claude Code and agentic coding for engineering teams: rollouts, usage telemetry, AI KPIs and rules for
+    AI-written code.
+  service:
+    title: Rolling out Claude Code to your engineers?
+    text: >-
+      I run Claude Code and agentic coding rollouts with usage telemetry, AI KPIs and governance for
+      AI-written code, including in regulated, GDPR-bound teams.
+    label: AI enablement for engineering teams
+    url: /ai-enablement/
+
+ai-agents:
+  name: AI agents in production
+  description: >-
+    Support, voice, chat and sales agents that run in production: what they do, how they are tested, what
+    they cost, and the tools around them.
+  service:
+    title: Want agents like these in your tools?
+    text: >-
+      I build support, voice and chat agents into the tools your team already uses, like your CRM and
+      helpdesk, then train the team and keep them running.
+    label: AI enablement for your organization
+    url: /ai-enablement/
+
+forward-deployed-engineering:
+  name: Forward Deployed Engineering
+  description: >-
+    How forward deployed engineering works: embedding with teams and taking AI from discovery to production.
+  service:
+    title: Hiring a Forward Deployed Engineer?
+    text: >-
+      I take Forward Deployed Engineer, AI Engineer and AI Enablement roles, full-time or contract, in Oslo,
+      the Nordics, the EU or remote.
+    label: Hire me for a role
+    url: /forward-deployed-engineer/

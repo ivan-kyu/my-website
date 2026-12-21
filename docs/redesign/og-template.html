@@ -6,6 +6,9 @@
     ?page=ai-readiness-audit         assets/img/og/ai-readiness-audit.png
     ?page=forward-deployed-engineer  assets/img/og/forward-deployed-engineer.png
     ?page=work-auditdata             assets/img/og/work-auditdata.png
+    ?page=post&...                   assets/img/og/writing/SLUG.png, a post's `image:` (see below)
+  A post: the text comes from the URL instead of VARIANTS. Lines of the headline are separated by "|":
+    ?page=post&eyebrow=Writing · Claude Code&lines=How to measure|a Claude Code|rollout&role=Telemetry first, then one KPI.
   To regenerate: serve the repo root locally, open /docs/redesign/og-template.html?page=NAME at a
   1200x630 viewport in light mode, and screenshot the viewport. Text lives in VARIANTS below; a
   headline that is too wide shrinks until it fits its column.
@@ -87,7 +90,17 @@
         },
       };
 
-      const v = VARIANTS[new URLSearchParams(location.search).get("page") || "home"];
+      const params = new URLSearchParams(location.search);
+      const page = params.get("page") || "home";
+      // A post: eyebrow, lines ("|" between them) and role come from the URL.
+      const v =
+        page === "post"
+          ? {
+              eyebrow: params.get("eyebrow") || "Writing",
+              lines: (params.get("lines") || "Post title").split("|"),
+              role: params.get("role") || "Ivan Kyuchukov, AI enablement and Forward Deployed Engineering",
+            }
+          : VARIANTS[page];
       document.querySelector(".eyebrow").textContent = v.eyebrow;
       const h1 = document.querySelector("h1");
       h1.replaceChildren(...v.lines.map((text) => Object.assign(document.createElement("span"), { textContent: text })));

@@ -1,27 +1,57 @@
+---
+# Built by Jekyll. The static pages are listed by hand (update lastmod when one changes); /writing/,
+# posts and topic pages are added from _posts/. Left out: posts first published elsewhere
+# (canonical_url) or marked noindex, and topic pages with too few posts (writing.topic_min_posts).
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ivankyu.com/</loc>
+    <loc>{{ "/" | absolute_url }}</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://ivankyu.com/ai-enablement/</loc>
+    <loc>{{ "/ai-enablement/" | absolute_url }}</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://ivankyu.com/ai-readiness-audit/</loc>
+    <loc>{{ "/ai-readiness-audit/" | absolute_url }}</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://ivankyu.com/forward-deployed-engineer/</loc>
+    <loc>{{ "/forward-deployed-engineer/" | absolute_url }}</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://ivankyu.com/work/auditdata/</loc>
+    <loc>{{ "/work/auditdata/" | absolute_url }}</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://ivankyu.com/privacy/</loc>
+    <loc>{{ "/privacy/" | absolute_url }}</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
+{%- if site.posts.size > 0 %}
+  {%- assign latest = site.posts.first %}
+  <url>
+    <loc>{{ "/writing/" | absolute_url }}</loc>
+    <lastmod>{{ latest.last_modified_at | default: latest.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{%- endif %}
+{%- for post in site.posts %}
+  {%- unless post.canonical_url or post.noindex %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+  {%- endunless %}
+{%- endfor %}
+{%- for t in site.data.topics %}
+  {%- assign tp = site.posts | where: "topic", t[0] %}
+  {%- if tp.size >= site.writing.topic_min_posts %}
+  <url>
+    <loc>{{ "/writing/topics/" | append: t[0] | append: "/" | absolute_url }}</loc>
+    <lastmod>{{ tp.first.last_modified_at | default: tp.first.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+  {%- endif %}
+{%- endfor %}
 </urlset>
