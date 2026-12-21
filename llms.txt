@@ -1,24 +1,49 @@
 # Ivan Kyuchukov
 
-> AI enablement consultant and Forward Deployed Engineer (FDE), based in Oslo, Norway, working remotely and on-site. He builds AI agents and automations, rolls them out with the people who use them, and runs workshops and hands-on coaching for teams, technical or not.
+> Ivan Kyuchukov is an AI enablement consultant and Forward Deployed Engineer (FDE) based in Oslo, Norway. He finds where AI helps an organization, builds AI agents and automations into the tools its teams already use, trains the people who use them, technical or not, and keeps it running. He works on-site in Norway and remotely across the Nordics and the EU.
 
-Two ways to work with him:
+Key facts:
 
-- **AI enablement for your organization.** For companies of any kind, including businesses without an engineering team. Engagements start with an AI-readiness audit, continue as a 90-day or 30-day implementation and enablement program, and can move to an ongoing retainer.
-- **Hire him for a role.** Forward Deployed Engineer, AI Engineer or AI Enablement roles, full-time or contract, in the Nordics, the EU or remote. Available from January 2027. EU citizen, eligible to work in Norway and the EU, no sponsorship needed.
+- Based in the Oslo area, Norway. Works on-site and remotely, for organizations in Norway, the Nordics and the EU.
+- Background: 10 years of production backends and 2+ years building LLM systems for real users.
+- Since May 2026: leads AI enablement at Auditdata, a regulated health-tech SaaS, as a contractor.
+- Open to consulting clients now. Available for full-time roles and new contracts from January 2027.
+- EU citizen, eligible to work in Norway and the EU, no sponsorship needed.
+- Languages: English (professional working), Bulgarian (native), Norwegian (elementary).
+- Education: B.Sc. Informatics and Molecular Biology, University of Plovdiv.
+- Contact: ivan.kyuchuko@gmail.com
 
-Background: 10 years of production backends and 2+ years building LLM systems for real users.
+## Services
+
+- [AI enablement for organizations](https://ivankyu.com/ai-enablement/): For organizations of any kind, including businesses without an engineering team. Workshops and hands-on coaching; support agents for ticket triage, first replies, ticket review and knowledge-base drafts; voice and chat agents for lead qualification, booking and sales roleplay, connected to the CRM; lead research for sales. For engineering teams: Claude Code and agentic coding rollouts, usage telemetry, AI KPIs, and governance for AI-written code, including in regulated, GDPR-bound environments. Runs as an AI-readiness audit, then a 30-day or 90-day implementation and enablement program, then an optional ongoing retainer.
+- [AI-readiness audit and 90-day roadmap](https://ivankyu.com/ai-readiness-audit/): The first step. A look at how a team works today and where AI can actually help, ending with priorities, outcome metrics agreed with leadership, and a 90-day roadmap (or a 30-day one for a smaller scope).
+- [Forward Deployed Engineer, hire for a role](https://ivankyu.com/forward-deployed-engineer/): Forward Deployed Engineer, AI Engineer or AI Enablement roles, full-time or contract, in Oslo, the Nordics, the EU or remote. Embeds with customer or internal teams and takes AI agents from discovery to production: retrieval, tool use, evals, cost and access guardrails, integrations and adoption.
+
+## Case studies
+
+- [AI enablement at Auditdata](https://ivankyu.com/work/auditdata/): Regulated health-tech SaaS with about 100 people in R&D and 150 Claude seats; Ivan leads AI enablement as a contractor since May 2026. Results: Claude Code usage telemetry from none to 24 developers reporting in 22 hours; time to merge for the pilot team from 5 to 3 days, the first AI KPI; 4 HubSpot support agents (triage, first-line replies, ticket review, knowledge-base drafting) from research to production in 4 weeks, with running cost modelled before the build. Also: an AI-readiness audit, strategy, 90-day roadmap and outcome metrics set with leadership; workshops and coaching for engineers, product owners and Support; co-authored the AI-assisted development decision record, with GDPR rules for health data.
+
+## Other work
+
+Summarized on the [home page](https://ivankyu.com/#work):
+
+- A concierge agent for collectors, for a stealth AI startup (on-site in Jakarta, Jun to Oct 2026, as AI Engineer and Solutions Architect). It hunts rare, high-value items across dealers, marketplaces, Reddit and Facebook groups, watches the market for 30 days, and only recommends a find once it passes checks on price, condition and region. Owned from spec and architecture to delivery, with an evals harness.
+- A brand audit and lead-gen platform for a Dutch creative agency: agents audit a prospect's website, brand and marketing, and hand sales a qualified lead and a written diagnosis. Live since early 2026.
+- 5+ production voice and chat agents connected to CRMs, for lead qualification, booking and sales roleplay, for agencies and service businesses.
+- Before going independent in 2025: Senior Backend Engineer at Chiliz (core engineer on PepperCoin, a community token with 2M+ users whose sale raised $14M in 24 hours), Backend Engineer at LimeChain, Full-stack .NET Developer at Accedia, Team Lead at eDynamix.
 
 ## Pages
 
-- [Home](https://ivankyu.com/): overview, services, how engagements work, recent work, experience and contact
-- [Two ways to work with me](https://ivankyu.com/#services): AI enablement for organizations, and roles
-- [How we work together](https://ivankyu.com/#how): audit, implementation and enablement, retainer
-- [Recent work](https://ivankyu.com/#work): AI enablement at Auditdata (regulated health-tech SaaS), a concierge agent for collectors, a brand audit and lead-gen platform, voice and chat agents
-- [Experience](https://ivankyu.com/#experience): work history
+- [Home](https://ivankyu.com/): Overview of both ways to work with Ivan, how engagements run, recent work, experience, tools and contact.
+- [Experience](https://ivankyu.com/#experience): Work history from 2016.
+- [Privacy policy](https://ivankyu.com/privacy/): How the site uses Google Analytics 4 with Consent Mode, cookies and browser storage, and visitors' rights under GDPR.
 
 ## Contact
 
-- [Contact section with email](https://ivankyu.com/#contact)
+- Email: ivan.kyuchuko@gmail.com
 - [LinkedIn](https://www.linkedin.com/in/ivan-kyuchukov/)
 - [GitHub](https://github.com/ivan-kyu)
+
+## Optional
+
+- [Business Talks by Ivan Kyu](https://business.ivankyu.com/): Ivan's Substack, with earlier writing on AI, careers and business.

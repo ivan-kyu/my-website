@@ -3,12 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (GA4) with Consent Mode v2. Same block at the top of every page: everything is
+         denied until the visitor accepts in the cookie banner (assets/js/analytics.js). -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      try {
+        if (localStorage.getItem('ik-consent') === 'granted') {
+          gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        }
+      } catch (e) {}
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', new Date());
+      gtag('config', 'G-0CM47J2MBZ');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ"></script>
+
     <title>Page not found | Ivan Kyuchukov</title>
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    <script src="/assets/js/analytics.js" defer></script>
     <style>
       .not-found {
         min-height: calc(100svh - var(--header-h));
@@ -29,11 +48,41 @@
     </header>
     <main class="wrap not-found">
       <h1 class="section-title">This page doesn't exist.</h1>
-      <p class="section-intro">The link may be old. Everything is on the home page now.</p>
+      <p class="section-intro">
+        The link may be old. Try the <a href="/">home page</a>, <a href="/ai-enablement/">AI enablement</a>,
+        <a href="/forward-deployed-engineer/">hiring me as a Forward Deployed Engineer</a> or the
+        <a href="/work/auditdata/">Auditdata case study</a>.
+      </p>
       <div class="hero-actions">
         <a class="btn btn-ink" href="/">Go to the home page</a>
         <a class="btn btn-sky" href="/#contact">Get in touch</a>
       </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <nav class="footer-nav" aria-label="Pages">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/">AI-readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
+            <li><a href="/work/auditdata/">Auditdata case study</a></li>
+            <li><a href="/writing/">Writing</a></li>
+          </ul>
+        </nav>
+        <div class="footer-meta">
+          <p>© Ivan Kyuchukov, Oslo, Norway</p>
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener" data-cta="footer">LinkedIn</a></li>
+            <li><a href="https://github.com/ivan-kyu" rel="noopener" data-cta="footer">GitHub</a></li>
+            <li><a href="https://business.ivankyu.com/" rel="noopener" data-cta="footer">Substack</a></li>
+            <li><a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-cta="footer">Email</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button type="button" class="link-button" data-consent-open>Cookie settings</button></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

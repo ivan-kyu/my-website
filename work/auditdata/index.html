@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (GA4) with Consent Mode v2. Same block at the top of every page: everything is
+         denied until the visitor accepts in the cookie banner (assets/js/analytics.js). -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      try {
+        if (localStorage.getItem('ik-consent') === 'granted') {
+          gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        }
+      } catch (e) {}
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', new Date());
+      gtag('config', 'G-0CM47J2MBZ');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ"></script>
+
+    <title>AI Enablement Case Study: Auditdata | Ivan Kyuchukov</title>
+    <meta name="description" content="AI enablement at Auditdata, a regulated health-tech SaaS: Claude Code telemetry in 22 hours, merge time from 5 to 3 days, 4 support agents in 4 weeks." />
+    <meta name="author" content="Ivan Kyuchukov" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://ivankyu.com/work/auditdata/" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1a24" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://ivankyu.com/work/auditdata/" />
+    <meta property="og:site_name" content="Ivan Kyuchukov" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI enablement at Auditdata, a regulated health-tech SaaS | Ivan Kyuchukov" />
+    <meta property="og:description" content="Claude Code telemetry in 22 hours, time to merge from 5 to 3 days, and 4 HubSpot support agents from research to production in 4 weeks." />
+    <meta property="og:image" content="https://ivankyu.com/assets/img/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
+    <meta property="article:author" content="https://ivankyu.com/" />
+    <meta property="article:published_time" content="2026-12-21" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI enablement at Auditdata, a regulated health-tech SaaS | Ivan Kyuchukov" />
+    <meta name="twitter:description" content="Claude Code telemetry in 22 hours, time to merge from 5 to 3 days, and 4 HubSpot support agents from research to production in 4 weeks." />
+    <meta name="twitter:image" content="https://ivankyu.com/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
+
+    <!-- Structured data: the case study (Article), breadcrumbs. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://ivankyu.com/work/auditdata/#article",
+            "headline": "AI enablement at Auditdata, from software teams out to other departments",
+            "description": "AI enablement at Auditdata, a regulated health-tech SaaS: Claude Code telemetry in 22 hours, merge time from 5 to 3 days, 4 support agents in 4 weeks.",
+            "url": "https://ivankyu.com/work/auditdata/",
+            "mainEntityOfPage": { "@id": "https://ivankyu.com/work/auditdata/#webpage" },
+            "image": "https://ivankyu.com/assets/img/og-image.png",
+            "author": { "@id": "https://ivankyu.com/#person" },
+            "publisher": { "@id": "https://ivankyu.com/#person" },
+            "datePublished": "2026-12-21",
+            "dateModified": "2026-12-21",
+            "about": [
+              { "@type": "Organization", "name": "Auditdata", "description": "Regulated health-tech SaaS" },
+              { "@type": "Thing", "name": "AI enablement" }
+            ],
+            "keywords": ["AI enablement", "Claude Code rollout", "AI KPIs", "HubSpot AI support agents", "GDPR", "health-tech"],
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://ivankyu.com/work/auditdata/#webpage",
+            "url": "https://ivankyu.com/work/auditdata/",
+            "name": "AI Enablement Case Study: Auditdata | Ivan Kyuchukov",
+            "isPartOf": { "@id": "https://ivankyu.com/#website" },
+            "breadcrumb": { "@id": "https://ivankyu.com/work/auditdata/#breadcrumb" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ivankyu.com/#person",
+            "name": "Ivan Kyuchukov",
+            "url": "https://ivankyu.com/",
+            "jobTitle": ["AI Enablement Consultant", "Forward Deployed Engineer"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://ivankyu.com/#website",
+            "url": "https://ivankyu.com/",
+            "name": "Ivan Kyuchukov"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://ivankyu.com/work/auditdata/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ivankyu.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Auditdata case study", "item": "https://ivankyu.com/work/auditdata/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script src="/assets/js/analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">Ivan Kyuchukov</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul class="nav">
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/">Readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">FDE roles</a></li>
+            <li><a href="/work/auditdata/" aria-current="page">Case study</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-ink btn-sm" href="#contact">Get in touch</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <article aria-labelledby="page-title">
+        <section class="page-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="/">Home</a></li>
+                <li><span aria-current="page">Auditdata case study</span></li>
+              </ol>
+            </nav>
+
+            <div class="page-hero-grid">
+              <div>
+                <p class="eyebrow">Case study · Auditdata, regulated health-tech SaaS</p>
+                <h1 class="page-title" id="page-title">AI enablement at Auditdata</h1>
+                <p class="page-lead">
+                  From software teams out to other departments. About 100 people in R&amp;D and 150 Claude seats. I lead AI
+                  enablement as a contractor, since May 2026.
+                </p>
+              </div>
+
+              <div class="visual">
+                <img src="/assets/diagrams/work-support-agents.svg" width="480" height="320" decoding="async"
+                  alt="Diagram: a new HubSpot ticket goes to triage, then to a first-line reply, a ticket review or a knowledge-base draft, and on to the support team." />
+              </div>
+            </div>
+
+            <dl class="figures">
+              <div>
+                <dt>22 hours</dt>
+                <dd>to take Claude Code usage telemetry from none to 24 developers reporting</dd>
+              </div>
+              <div>
+                <dt>5 to 3 days</dt>
+                <dd>time to merge for the pilot team, the first AI KPI</dd>
+              </div>
+              <div>
+                <dt>4 weeks</dt>
+                <dd>to take 4 HubSpot support agents from research to production</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="in-short" aria-labelledby="in-short-title">
+          <div class="wrap">
+            <h2 class="section-title" id="in-short-title">In short</h2>
+            <p class="summary section-intro">
+              Since May 2026, I've led AI enablement at <strong>Auditdata</strong>, a regulated health-tech SaaS, as a
+              contractor. The work covers an AI-readiness audit and a 90-day roadmap, a Claude Code rollout in engineering
+              with telemetry and KPIs, and AI agents for the Support team in HubSpot: from software teams out to other
+              departments.
+            </p>
+
+            <dl class="facts facts-grid">
+              <div>
+                <dt>Client</dt>
+                <dd>Auditdata, a regulated health-tech SaaS. About 100 people in R&amp;D and 150 Claude seats.</dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd>AI Enablement Engineer / Forward Deployed Engineer. Client contract, remote. May 2026 to present.</dd>
+              </div>
+              <div>
+                <dt>Teams</dt>
+                <dd>Engineers, product owners, Support and leadership.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>Claude, Claude Code, HubSpot AI agents.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section" id="strategy" aria-labelledby="strategy-title">
+          <div class="wrap split">
+            <div>
+              <p class="eyebrow">1 · Strategy</p>
+              <h2 class="section-title" id="strategy-title">Audit first, then a 90-day roadmap</h2>
+            </div>
+            <div class="section-body">
+              <p class="summary">
+                I audited AI readiness, then set the strategy, a 90-day roadmap and outcome metrics with leadership. That
+                set what to build first, and how to tell whether it worked.
+              </p>
+              <p class="page-note"><a class="more" href="/ai-readiness-audit/">How the AI-readiness audit works</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="engineering" aria-labelledby="engineering-title">
+          <div class="wrap split">
+            <div>
+              <p class="eyebrow">2 · Engineering</p>
+              <h2 class="section-title" id="engineering-title">Claude Code, with telemetry and a KPI</h2>
+            </div>
+            <ul class="section-body ticks">
+              <li><strong>22 hours</strong> to take Claude Code usage telemetry from none to 24 developers reporting.</li>
+              <li><strong>Time to merge from 5 to 3 days</strong> for the pilot team. It was the first AI KPI.</li>
+              <li><strong>Rules for AI-written code.</strong> I co-authored the AI-assisted development decision record, with GDPR rules for health data.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="support" aria-labelledby="support-title">
+          <div class="wrap split">
+            <div>
+              <p class="eyebrow">3 · Support</p>
+              <h2 class="section-title" id="support-title">4 support agents in HubSpot, in 4 weeks</h2>
+            </div>
+            <div class="section-body">
+              <p class="summary">
+                Four HubSpot support agents went from research to production in 4 weeks. A new ticket is triaged, then
+                agents prepare a first-line reply, a ticket review or a knowledge-base draft for the Support team.
+              </p>
+              <ul class="ticks">
+                <li>Triage of new tickets</li>
+                <li>First-line replies</li>
+                <li>Ticket review</li>
+                <li>Knowledge-base drafting</li>
+                <li><strong>Running cost modelled before the build</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="people" aria-labelledby="people-title">
+          <div class="wrap split">
+            <div>
+              <p class="eyebrow">4 · People</p>
+              <h2 class="section-title" id="people-title">Workshops and coaching</h2>
+            </div>
+            <div class="section-body">
+              <p class="summary">
+                Workshops and coaching sessions for engineers, product owners and Support, alongside the rollout.
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 class="contact-title" id="contact-title">Want the same for your organization?</h2>
+          <p class="section-intro">
+            It starts with an <a href="/ai-readiness-audit/">AI-readiness audit</a>. Read how
+            <a href="/ai-enablement/">AI enablement</a> works, or email me.
+          </p>
+
+          <div class="paths">
+            <a class="path path-enable" href="mailto:ivan.kyuchuko@gmail.com?subject=AI%20for%20our%20company" data-track="lead-email" data-lead="company" data-cta="case-auditdata-company">
+              <span class="path-title">AI for your company</span>
+              <span class="path-text">Workshops and coaching for your team, an audit, or agents and automations.</span>
+              <span class="path-action">Email me about your company</span>
+            </a>
+            <a class="path path-role" href="mailto:ivan.kyuchuko@gmail.com?subject=Role%20or%20contract" data-track="lead-email" data-lead="role" data-cta="case-auditdata-role">
+              <span class="path-title">A role or contract</span>
+              <span class="path-text">Forward Deployed Engineer and AI Engineering roles, in the Nordics, the EU or remote.</span>
+              <span class="path-action">Email me about a role</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <nav class="footer-nav" aria-label="Pages">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/">AI-readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
+            <li><a href="/work/auditdata/" aria-current="page">Auditdata case study</a></li>
+            <li><a href="/writing/">Writing</a></li>
+          </ul>
+        </nav>
+        <div class="footer-meta">
+          <p>© Ivan Kyuchukov, Oslo, Norway</p>
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener" data-cta="footer">LinkedIn</a></li>
+            <li><a href="https://github.com/ivan-kyu" rel="noopener" data-cta="footer">GitHub</a></li>
+            <li><a href="https://business.ivankyu.com/" rel="noopener" data-cta="footer">Substack</a></li>
+            <li><a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-cta="footer">Email</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button type="button" class="link-button" data-consent-open>Cookie settings</button></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

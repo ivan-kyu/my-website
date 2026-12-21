@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (GA4) with Consent Mode v2. Same block at the top of every page: everything is
+         denied until the visitor accepts in the cookie banner (assets/js/analytics.js). -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      try {
+        if (localStorage.getItem('ik-consent') === 'granted') {
+          gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        }
+      } catch (e) {}
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', new Date());
+      gtag('config', 'G-0CM47J2MBZ');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ"></script>
+
+    <title>AI-Readiness Audit and 90-Day AI Roadmap | Ivan Kyuchukov</title>
+    <meta name="description" content="An AI-readiness audit: how your team works today, where AI actually helps, and a plan with priorities, KPIs and a 90-day roadmap. Oslo, Norway and remote." />
+    <meta name="author" content="Ivan Kyuchukov" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://ivankyu.com/ai-readiness-audit/" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1a24" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ivankyu.com/ai-readiness-audit/" />
+    <meta property="og:site_name" content="Ivan Kyuchukov" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI-readiness audit and 90-day roadmap | Ivan Kyuchukov, Oslo" />
+    <meta property="og:description" content="How your team works today, where AI actually helps, and a plan with priorities, KPIs and a 90-day roadmap." />
+    <meta property="og:image" content="https://ivankyu.com/assets/img/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI-readiness audit and 90-day roadmap | Ivan Kyuchukov, Oslo" />
+    <meta name="twitter:description" content="How your team works today, where AI actually helps, and a plan with priorities, KPIs and a 90-day roadmap." />
+    <meta name="twitter:image" content="https://ivankyu.com/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Ivan Kyuchukov. I deploy AI into real organizations." />
+
+    <!-- Structured data: this page (with its FAQ), the service, breadcrumbs. FAQ text must match
+         the visible FAQ word for word. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["WebPage", "FAQPage"],
+            "@id": "https://ivankyu.com/ai-readiness-audit/#webpage",
+            "url": "https://ivankyu.com/ai-readiness-audit/",
+            "name": "AI-Readiness Audit and 90-Day AI Roadmap | Ivan Kyuchukov",
+            "description": "An AI-readiness audit: how your team works today, where AI actually helps, and a plan with priorities, KPIs and a 90-day roadmap. Oslo, Norway and remote.",
+            "isPartOf": { "@id": "https://ivankyu.com/#website" },
+            "about": { "@id": "https://ivankyu.com/ai-readiness-audit/#service" },
+            "author": { "@id": "https://ivankyu.com/#person" },
+            "breadcrumb": { "@id": "https://ivankyu.com/ai-readiness-audit/#breadcrumb" },
+            "dateModified": "2026-12-21",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is an AI-readiness audit?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A structured look at how your team works today and where AI can actually help. It ends with priorities, outcome metrics and a plan, so you spend on the use cases that matter and skip the rest." }
+              },
+              {
+                "@type": "Question",
+                "name": "What do we get at the end?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A map of how the work flows today with the steps worth automating marked, a short list of priorities, outcome metrics agreed with leadership, and a 90-day roadmap, or a 30-day one for a smaller scope." }
+              },
+              {
+                "@type": "Question",
+                "name": "Do we need an engineering team?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. The audit works for organizations of any kind, including businesses without an engineering team. For engineering teams it also covers agentic coding tools like Claude Code, usage telemetry and governance for AI-written code." }
+              },
+              {
+                "@type": "Question",
+                "name": "Have you done this before?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. At Auditdata, a regulated health-tech SaaS with about 100 people in R&D, I audited AI readiness, then set the strategy, a 90-day roadmap and outcome metrics with leadership." }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the audit cover GDPR and regulated data?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. What an AI tool may see, and the rules that apply to it, are part of deciding what to build. At Auditdata I co-authored the decision record for AI-assisted development, including GDPR rules for health data." }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens after the audit?",
+                "acceptedAnswer": { "@type": "Answer", "text": "If you want to go ahead, a 30-day or 90-day implementation and enablement program: we build and roll out what's worth doing, set KPIs together, and I train and coach your team. After that, an optional ongoing retainer." }
+              }
+            ]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://ivankyu.com/ai-readiness-audit/#service",
+            "name": "AI-readiness audit and 90-day roadmap",
+            "serviceType": "AI readiness assessment",
+            "description": "A look at how a team works today and where AI can actually help, ending with priorities, outcome metrics agreed with leadership, and a 90-day roadmap.",
+            "url": "https://ivankyu.com/ai-readiness-audit/",
+            "provider": { "@id": "https://ivankyu.com/#person" },
+            "areaServed": [{ "@type": "Country", "name": "Norway" }, { "@type": "Place", "name": "Nordic countries" }, { "@type": "Place", "name": "Europe" }],
+            "audience": { "@type": "BusinessAudience", "audienceType": "Organizations with or without an engineering team" },
+            "isRelatedTo": { "@id": "https://ivankyu.com/ai-enablement/#service" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ivankyu.com/#person",
+            "name": "Ivan Kyuchukov",
+            "url": "https://ivankyu.com/",
+            "jobTitle": ["AI Enablement Consultant", "Forward Deployed Engineer"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://ivankyu.com/#website",
+            "url": "https://ivankyu.com/",
+            "name": "Ivan Kyuchukov"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://ivankyu.com/ai-readiness-audit/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ivankyu.com/" },
+              { "@type": "ListItem", "position": 2, "name": "AI enablement", "item": "https://ivankyu.com/ai-enablement/" },
+              { "@type": "ListItem", "position": 3, "name": "AI-readiness audit", "item": "https://ivankyu.com/ai-readiness-audit/" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script src="/assets/js/analytics.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">Ivan Kyuchukov</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul class="nav">
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/" aria-current="page">Readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">FDE roles</a></li>
+            <li><a href="/work/auditdata/">Case study</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-ink btn-sm" href="#contact">Get in touch</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/ai-enablement/">AI enablement</a></li>
+              <li><span aria-current="page">AI-readiness audit</span></li>
+            </ol>
+          </nav>
+
+          <div class="page-hero-grid">
+            <div>
+              <p class="eyebrow">Step 1 of AI enablement · Oslo, Norway and remote</p>
+              <h1 class="page-title" id="page-title">AI-readiness audit and 90-day roadmap</h1>
+              <p class="page-lead">
+                We look at how your team works today and where AI can actually help. You get priorities, outcome metrics
+                and a plan for the next 90 days.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-ink" href="mailto:ivan.kyuchuko@gmail.com?subject=AI-readiness%20audit" data-track="lead-email" data-lead="company" data-cta="audit-hero">Email me about an audit</a>
+                <a class="btn btn-sky" href="#deliverables">What you get</a>
+              </div>
+              <p class="page-note">For organizations of any kind, with or without an engineering team.</p>
+            </div>
+
+            <div class="visual">
+              <img src="/assets/diagrams/step-audit.svg" width="480" height="320" decoding="async"
+                alt="Diagram: the steps of how your team works today, with two marked as worth automating, leading to priorities and a plan." />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="in-short" aria-labelledby="in-short-title">
+        <div class="wrap">
+          <h2 class="section-title" id="in-short-title">The audit, in short</h2>
+          <p class="summary section-intro">
+            An <strong>AI-readiness audit</strong> finds where AI can actually help your organization before you spend on
+            it. It ends with priorities, outcome metrics agreed with leadership, and a 90-day roadmap. It is the first step
+            of an AI enablement engagement, and you can stop after it.
+          </p>
+
+          <dl class="facts facts-grid">
+            <div>
+              <dt>Who it's for</dt>
+              <dd>Leadership teams that want AI to help, and need to know where to start. With or without engineers.</dd>
+            </div>
+            <div>
+              <dt>What we look at</dt>
+              <dd>How the work flows today, the tools you use, where time goes, and what an AI tool may see.</dd>
+            </div>
+            <div>
+              <dt>What you get</dt>
+              <dd>Priorities, outcome metrics and a 90-day roadmap, or a 30-day one for a smaller scope.</dd>
+            </div>
+            <div>
+              <dt>What comes next</dt>
+              <dd>Optional: a 30-day or 90-day implementation and enablement program, then an ongoing retainer.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="scope" aria-labelledby="scope-title">
+        <div class="wrap split">
+          <div>
+            <h2 class="section-title" id="scope-title">What we look at</h2>
+            <p class="section-intro">The work as it is today, not as the org chart says it is.</p>
+          </div>
+          <ul class="section-body ticks">
+            <li><strong>How the work flows.</strong> The tasks, the handoffs and the tools, like your CRM, helpdesk and email.</li>
+            <li><strong>Where time goes.</strong> Which steps are worth automating, and which are better left to people.</li>
+            <li><strong>What AI may see.</strong> Data and access rules, including GDPR, before anything is built.</li>
+            <li><strong>What it would cost to run.</strong> Running cost modelled for each agent in the plan.</li>
+            <li><strong>Your engineering team, if you have one.</strong> Agentic coding tools like Claude Code, usage telemetry and governance for AI-written code.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="deliverables" aria-labelledby="deliverables-title">
+        <div class="wrap">
+          <h2 class="section-title" id="deliverables-title">What you get</h2>
+
+          <ul class="section-body cards">
+            <li class="card">
+              <h3>A map and priorities</h3>
+              <p>How the work flows today, with the steps worth automating marked. A short list of what to do first, and what to skip.</p>
+            </li>
+            <li class="card">
+              <h3>Outcome metrics</h3>
+              <p>KPIs agreed with leadership, so everyone can tell whether it worked. At Auditdata, the first was time to merge.</p>
+            </li>
+            <li class="card">
+              <h3>A 90-day roadmap</h3>
+              <p>What to build, in what order, and who needs training. A 30-day version for a smaller scope.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="example" aria-labelledby="example-title">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Example</p>
+            <h2 class="section-title" id="example-title">The audit at Auditdata</h2>
+          </div>
+          <div class="section-body">
+            <p class="summary">
+              At Auditdata, a regulated health-tech SaaS with about 100 people in R&amp;D and 150 Claude seats, I audited AI
+              readiness, then set the strategy, a 90-day roadmap and outcome metrics with leadership. The first AI KPI, time
+              to merge for the pilot team, went from 5 to 3 days.
+            </p>
+            <p class="page-note"><a class="more" href="/work/auditdata/">Read the Auditdata case study</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ: same text as the FAQPage structured data in the head -->
+      <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="faq-title">Questions</h2>
+          <div class="section-body faq">
+            <div>
+              <h3>What is an AI-readiness audit?</h3>
+              <p>A structured look at how your team works today and where AI can actually help. It ends with priorities, outcome metrics and a plan, so you spend on the use cases that matter and skip the rest.</p>
+            </div>
+            <div>
+              <h3>What do we get at the end?</h3>
+              <p>A map of how the work flows today with the steps worth automating marked, a short list of priorities, outcome metrics agreed with leadership, and a 90-day roadmap, or a 30-day one for a smaller scope.</p>
+            </div>
+            <div>
+              <h3>Do we need an engineering team?</h3>
+              <p>No. The audit works for organizations of any kind, including businesses without an engineering team. For engineering teams it also covers agentic coding tools like Claude Code, usage telemetry and governance for AI-written code.</p>
+            </div>
+            <div>
+              <h3>Have you done this before?</h3>
+              <p>Yes. At Auditdata, a regulated health-tech SaaS with about 100 people in R&amp;D, I audited AI readiness, then set the strategy, a 90-day roadmap and outcome metrics with leadership.</p>
+            </div>
+            <div>
+              <h3>Does the audit cover GDPR and regulated data?</h3>
+              <p>Yes. What an AI tool may see, and the rules that apply to it, are part of deciding what to build. At Auditdata I co-authored the decision record for AI-assisted development, including GDPR rules for health data.</p>
+            </div>
+            <div>
+              <h3>What happens after the audit?</h3>
+              <p>If you want to go ahead, a 30-day or 90-day implementation and enablement program: we build and roll out what's worth doing, set KPIs together, and I train and coach your team. After that, an optional ongoing retainer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 class="contact-title" id="contact-title">Want to know where AI helps your team?</h2>
+          <p class="section-intro">Tell me what your team does and the tools you use. A few lines are enough.</p>
+
+          <div class="paths paths-single">
+            <a class="path path-enable" href="mailto:ivan.kyuchuko@gmail.com?subject=AI-readiness%20audit" data-track="lead-email" data-lead="company" data-cta="audit-contact">
+              <span class="path-title">Email me about an audit</span>
+              <span class="path-text">How your team works today, where AI actually helps, and a 90-day plan.</span>
+              <span class="path-action">ivan.kyuchuko@gmail.com</span>
+            </a>
+          </div>
+
+          <div class="contact-meta">
+            <p>Want the full picture first? <a href="/ai-enablement/">See how AI enablement works</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <nav class="footer-nav" aria-label="Pages">
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/ai-enablement/">AI enablement</a></li>
+            <li><a href="/ai-readiness-audit/" aria-current="page">AI-readiness audit</a></li>
+            <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
+            <li><a href="/work/auditdata/">Auditdata case study</a></li>
+            <li><a href="/writing/">Writing</a></li>
+          </ul>
+        </nav>
+        <div class="footer-meta">
+          <p>© Ivan Kyuchukov, Oslo, Norway</p>
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/ivan-kyuchukov/" rel="noopener" data-cta="footer">LinkedIn</a></li>
+            <li><a href="https://github.com/ivan-kyu" rel="noopener" data-cta="footer">GitHub</a></li>
+            <li><a href="https://business.ivankyu.com/" rel="noopener" data-cta="footer">Substack</a></li>
+            <li><a href="mailto:ivan.kyuchuko@gmail.com" data-track="lead-email" data-cta="footer">Email</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button type="button" class="link-button" data-consent-open>Cookie settings</button></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
