@@ -22,7 +22,9 @@ topic: agentic-coding
 
 # Optional
 tags: [claude-code, telemetry, ai-kpis]
-#   Lowercase, hyphens. Used for related posts, the feed and article:tag. There are no tag pages.
+#   3 to 6, lowercase, hyphens. Reuse the list in README ("Writing", "Tags") before inventing one. Used for
+#   related posts, the feed and article:tag. There are no tag pages.
+#   Before writing: README, "Writing", "How to publish a post" (the reader, the question, SEO and reach).
 # seo_title: "A longer or different title for the browser tab and search results"
 # last_modified_at: 2027-02-01
 #   When you change the post in a way that matters. Shows "Updated", and goes to the sitemap and feed.

@@ -6,6 +6,36 @@ every push to main: pages without front matter are copied as they are, and the W
 light/dark switch, analytics (cookie consent, click tracking, "Copy email" and "Copy link"), and the Writing extras
 (section links, "On this page", search).
 
+## What the site sells
+
+Every page, and every post, serves one of two ways to work with me. Each post should make it obvious which one it is for.
+
+1. **AI enablement consulting, for organizations.** Pages: `/ai-enablement/`, `/ai-readiness-audit/`, and the proof,
+   `/work/auditdata/`.
+   - Readers: CTOs and engineering leads rolling out Claude Code and agentic coding; heads of support, sales and
+     operations who want agents in their tools; leadership in regulated, GDPR-bound companies. In Norway, the Nordics
+     and the EU, including organizations without engineers.
+   - Offer: an AI-readiness audit, then a 30-day or 90-day implementation and enablement program, then an optional
+     retainer.
+   - Lead: "Email me about your company" (`data-lead="company"`). Topics: `ai-enablement`, `agentic-coding`, `ai-agents`.
+2. **Forward Deployed Engineer and AI Engineer roles: hire me.** Page: `/forward-deployed-engineer/`.
+   - Readers: founders, hiring managers and recruiters at AI companies, and at companies building AI teams. Full-time or
+     contract, in Oslo, the Nordics, the EU or remote. Available from January 2027.
+   - Lead: "Email me about a role" (`data-lead="role"`). Topic: `forward-deployed-engineering`; posts on
+     `ai-agents` double as proof of building.
+
+What makes the writing worth finding: first-hand work with real numbers, in a regulated company. Claude Code telemetry
+from none to 24 developers in 22 hours, time to merge from 5 to 3 days, 4 support agents in 4 weeks. Generic AI
+explainers are everywhere; what a buyer or a hiring manager can't find elsewhere is what happened when someone did the
+work.
+
+Phrases to aim for over time, in titles, descriptions and headings where they fit naturally:
+
+- Consulting: AI enablement consultant (Norway, Oslo, Nordics), AI-readiness audit, AI roadmap, Claude Code rollout,
+  AI KPIs for engineering teams, governance for AI-written code, AI support agents in HubSpot, AI agents for sales.
+- Roles: Forward Deployed Engineer, what a Forward Deployed Engineer does, forward deployed AI engineer (Oslo,
+  Europe), AI engineer contract.
+
 ## Structure
 
 ```
@@ -122,18 +152,95 @@ twice) and contain `{% include latest-posts.html ... %}`. That is all Jekyll tou
 ## Writing
 
 Posts are Markdown files in `_posts/`, built by GitHub Pages. The structure follows the old augmentica-web blog
-(posts with front matter, authors and categories as data), adapted to Jekyll.
+(posts with front matter, authors and categories as data), adapted to Jekyll. The menu calls it Blog; the pages and
+URLs call it Writing (`/writing/`).
 
-**Publish a post**
+### How to publish a post
 
-1. Copy `docs/templates/post.md` to `_posts/YYYY-MM-DD-SLUG.md`. The template explains every field.
-2. Fill in `title`, `description` and `topic`; add `takeaways`, `faq` and `tags` if they help.
-3. Optional: a link preview image (`image:`) from `docs/redesign/og-template.html?page=post&...`.
-4. Preview it (see "Edit"), then push to main. It is live in about a minute.
+1. **Pick the reader and the question.** Which path is it for, company or role (see "What the site sells")? What
+   would that person type into Google or ask ChatGPT? That question is the post's main phrase. Check the existing
+   posts first: one post per question. Two posts after the same question compete with each other in search; update
+   the older one instead.
+2. **Create the file.** Copy `docs/templates/post.md` to `_posts/YYYY-MM-DD-SLUG.md`. The template explains every
+   field. SLUG: 3 to 6 words with the main phrase, lowercase, hyphens, like `claude-code-rollout-kpis`. It becomes the
+   URL, so never change it after publishing.
+3. **Fill in the front matter.**
+   - `title`: the main phrase near the start, about 60 characters or fewer, and what the reader gets.
+   - `description`: about 140 to 155 characters, the answer in short and who it is for. It is the snippet in Google
+     and the text under LinkedIn and Slack previews.
+   - `topic`: one, picked by the reader you want rather than the subject. It decides the "Work with me" box.
+   - `tags`: 3 to 6 (see "Tags").
+   - `takeaways`: 3 to 5 lines that each make sense alone.
+   - `faq`: 2 to 4 questions people actually ask (from calls, comments, Search Console), 1 to 3 sentences each.
+   - `cta`: `company` or `role` when the post is clearly for one reader; leave it out to show both.
+   - `featured: true` on the 2 or 3 posts that best show the work.
+4. **Write it.** The template's body shows the formatting.
+   - The first 2 or 3 sentences answer the question. Search snippets and AI assistants quote the opening most.
+   - `##` headings phrased as questions or clear claims. Short paragraphs; lists and tables for steps and comparisons.
+   - What you did, the numbers you measured, the tools by name (Claude Code, HubSpot, MCP), what you would do
+     differently. That first-hand detail is what search engines reward and what convinces buyers.
+   - 2 to 4 links to the site with descriptive text (the service page, the case study, related posts), and links to
+     primary sources (docs, studies) for any claim you didn't measure yourself.
+   - As long as a complete answer needs, without padding.
+   - Images in `assets/img/writing/SLUG/`, compressed (under about 200 KB), with alt text and width and height.
+5. **Make the link preview.** Open `docs/redesign/og-template.html?page=post&...` (see its top comment) at 1200x630,
+   save the screenshot as `assets/img/og/writing/SLUG.png`, and set `image` and `image_alt`.
+6. **Preview** (see "Edit"): the title, "On this page", every link, the preview image, and a phone-width window.
+7. **Publish:** commit and push to main. It is live in about a minute, and `/writing/`, its topic page, the home and
+   service pages, `sitemap.xml`, `feed.xml` and `llms.txt` update themselves.
+8. **Right after publishing:**
+   - Google Search Console: URL Inspection, then "Request indexing". Bing Webmaster Tools: URL Submission. (The first
+     time only: submit `https://ivankyu.com/sitemap.xml` in both. Bing's index also serves Copilot and some AI search.)
+   - LinkedIn: run the URL through the Post Inspector, then share it with the main idea and a number or two written in
+     the post itself, not just the link.
+   - Substack: post a short version that links to the full post here, rather than a full copy, which would compete
+     with this page in search.
+   - Link to the new post from 1 or 2 related older posts.
+9. **After 2 to 4 weeks:** look at Search Console (queries, impressions, clicks, position) and GA4 (`article_read`,
+   `share`, and `generate_lead` with `cta_location` starting `post-SLUG`).
+   - Seen in search but rarely clicked: rewrite the title and description.
+   - Read but no leads: make the topic's "Work with me" more specific, or link the service page earlier in the text.
+   - Getting old: update the facts and set `last_modified_at`.
 
-Everything else updates itself. After the first post: submit `https://ivankyu.com/sitemap.xml` in Google Search Console
-and Bing Webmaster Tools (Bing's index also serves Copilot and some AI search), and refresh the link with LinkedIn's Post
-Inspector before sharing.
+### Tags
+
+3 to 6 per post, lowercase, with hyphens. Reuse an existing tag before inventing one, and prefer specific over
+generic: `claude-code`, not `ai`. Tags don't get pages; they pick related posts, and go to the feed and
+`article:tag`, so consistency matters more than number. The vocabulary so far (add to it when needed):
+
+- Rollout and measurement: `ai-adoption`, `ai-readiness-audit`, `ai-roadmap`, `ai-kpis`, `telemetry`, `workshops`
+- Engineering: `claude-code`, `agentic-coding`, `code-review`, `mcp`, `developer-productivity`
+- Agents: `support-agents`, `voice-agents`, `sales-agents`, `hubspot`, `crm`, `rag`, `evals`, `llm-costs`
+- Governance: `ai-governance`, `gdpr`, `regulated-industries`, `health-tech`
+- Roles: `fde`, `ai-engineer`, `hiring`, `careers`
+
+### SEO and reach, in short
+
+- One question per post, and one post per question. Answer first.
+- The main phrase in the title, slug, description, first paragraph and one `##` heading, written naturally. No
+  repeating keywords for their own sake.
+- First-hand experience and real numbers. No generic explainers and no unedited AI drafts: they don't rank, and they
+  don't sell.
+- Link posts to each other by hand. Posts and service pages already link to each other automatically.
+- Never change a published slug. Update a post instead of writing a near-copy.
+- A steady pace beats bursts: for example, 2 posts a month.
+- Keep the name and roles the same everywhere (site, LinkedIn, Substack), so search engines and AI assistants
+  connect the posts to the person and the services.
+- The technical side (titles, canonical, structured data, sitemap, feed, `llms.txt`) is automatic: see "Discovery
+  and SEO".
+
+### Post ideas from work already on the site
+
+- Company path: how to roll out Claude Code to an engineering team (`agentic-coding`); Claude Code usage telemetry,
+  from none to 24 developers in 22 hours (`agentic-coding`); time to merge as a first AI KPI (`agentic-coding`);
+  rules for AI-written code in a GDPR-bound company (`agentic-coding`); what an AI-readiness audit covers and what
+  you get (`ai-enablement`); 4 HubSpot support agents in 4 weeks (`ai-agents`); modelling what agents will cost
+  before building them (`ai-agents`).
+- Role path: what a Forward Deployed Engineer does (`forward-deployed-engineering`); a concierge agent with an evals
+  harness, from spec to delivery (`forward-deployed-engineering`); from backend engineer to Forward Deployed Engineer
+  (`forward-deployed-engineering`).
+
+### How the Writing section works
 
 **What a post page has:** topic, title, summary, author, dates and reading time; key takeaways; "On this page" (3 or more
 `##` headings); the text; questions; share links; the author box; the topic's service ("Work with me"); 3 more posts
@@ -170,7 +277,7 @@ sitemap. Better: publish here first.
 ## Things that go stale
 
 - January 2027 availability: home (role card, Contact), `forward-deployed-engineer/` (hero note, In short, facts,
-  FAQ), `llms.txt`.
+  FAQ), `llms.txt`, and "What the site sells" in this README.
 - "Since May 2026" / "May 2026 – Present" for Auditdata: home Experience, `ai-enablement/`, `work/auditdata/`,
   `forward-deployed-engineer/`, `llms.txt`, the author bio in `_data/authors.yml`. When it ends, change all of them.
 - `sitemap.xml` lastmod for the static pages, JSON-LD `dateModified`, and the "Last updated" date on `/privacy/`.
