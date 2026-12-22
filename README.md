@@ -303,7 +303,6 @@ sitemap. Better: publish here first.
 ## Revert to the old site
 
 The previous version is tagged `v1-before-redesign`.
-
 ```
 git checkout v1-before-redesign -- .
 ```
