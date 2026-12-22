@@ -150,7 +150,9 @@ new pages unstyled. A new page needs the same `?v=` on its stylesheet and script
   to that `@id` and repeat a short Person node so the reference resolves. Service pages add `Service` and are typed
   `["WebPage", "FAQPage"]`; their FAQ text must match the visible FAQ word for word. Every subpage has a
   `BreadcrumbList`.
-- When content changes: `dateModified` in the page's JSON-LD and `lastmod` in `sitemap.xml`.
+- When content changes: `dateModified` in the page's JSON-LD and `lastmod` in `sitemap.xml`. On the home page
+  (`ProfilePage`) and the case study (`Article`), write JSON-LD dates with time and timezone
+  (`2026-12-21T12:00:00+01:00`): Search Console flags a bare date as an invalid datetime.
 - New indexable page: add it to `sitemap.xml`, `llms.txt` and the footer.
 - Writing is automatic: each post gets its title, description, canonical, Open Graph and Twitter tags (with Slack's
   "Reading time" label), `BlogPosting` JSON-LD with breadcrumbs (and `FAQPage` when it has `faq:`), and is added to
