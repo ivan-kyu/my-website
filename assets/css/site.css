@@ -21,6 +21,13 @@ html {
   scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
+/* Desktop default scale, matching a browser zoom of 80%. Phones stay at 100%. */
+@media (min-width: 48rem) {
+  html {
+    zoom: 0.8;
+  }
+}
+
 body {
   font-family: var(--font);
   font-size: var(--text-base);
@@ -507,6 +514,17 @@ a:hover {
   font-weight: 700;
   line-height: 1;
   letter-spacing: var(--tracking-display);
+}
+
+/* Keep the first screen full after the desktop zoom shrinks viewport units. */
+@media (min-width: 48rem) {
+  .hero {
+    min-height: calc((100svh - var(--header-h)) / 0.8);
+  }
+
+  .hero-title {
+    font-size: min(var(--text-display), calc(11svh / 0.8));
+  }
 }
 
 .hero-line {
