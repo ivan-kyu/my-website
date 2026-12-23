@@ -75,7 +75,7 @@ For growing companies, the two roles are rarely either-or. They are phases of th
 2. **Phase 2, embedded production builds (FDE):** build the first production agents, integrations and eval harnesses with the teams who will use them, modelling running cost before turning on automation.
 3. **Phase 3, handoff and scaling (enablement):** trim the documentation for onboarding, train internal champions, track team-level KPIs, and turn one-off wins into a repeatable capability.
 
-In a 30 to 150 person company, you often do not need two people for these three phases. An engineer-first practitioner with 10 years of production backend experience and hands-on enablement experience can cover all three: auditing the org, shipping the first production agents, and leaving the team able to run them without a permanent outside dependency.
+In a 30 to 150 person company, you often do not need two people for these three phases. An engineer-first practitioner with 10+ years of full-stack experience and hands-on enablement experience can cover all three: auditing the org, shipping the first production agents, and leaving the team able to run them without a permanent outside dependency.
 
 At an AI-native vendor selling to dozens of enterprise customers, or in an enterprise of 500 people or more, the roles split: hire dedicated FDEs to land and expand customer deployments, and an internal enablement lead to standardize tooling, telemetry and governance across the company.
 

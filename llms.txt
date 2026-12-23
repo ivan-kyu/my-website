@@ -9,8 +9,8 @@ layout: null
 Key facts:
 
 - Based in the Oslo area, Norway. Works on-site and remotely, for organizations in Norway, the Nordics and the EU.
-- Background: 10 years of production backends and 2+ years building LLM systems for real users.
-- Since May 2026: leads AI enablement at a regulated health-tech SaaS, as a contractor.
+- Background: 10+ years of full-stack experience and 2+ years building LLM systems.
+- Since May 2026: leads AI enablement at a regulated health-tech SaaS.
 - Open to consulting clients now. Available for full-time roles and new contracts from January 2027.
 - EU citizen, eligible to work in Norway and the EU, no sponsorship needed.
 - Languages: English (professional working), Bulgarian (native), Norwegian (elementary).
@@ -20,12 +20,18 @@ Key facts:
 ## Services
 
 - [AI enablement for organizations](https://ivankyu.com/ai-enablement/): For organizations of any kind, including businesses without an engineering team. Workshops and hands-on coaching; support agents for ticket triage, first replies, ticket review and knowledge-base drafts; voice and chat agents for lead qualification, booking and sales roleplay, connected to the CRM; lead research for sales. For engineering teams: Claude Code and agentic coding rollouts, usage telemetry, AI KPIs, and governance for AI-written code, including in regulated, GDPR-bound environments. Runs as an AI-readiness audit, then a 30-day or 90-day implementation and enablement program, then an optional ongoing retainer.
-- [AI-readiness audit and 90-day roadmap](https://ivankyu.com/ai-readiness-audit/): The first step. A look at how a team works today and where AI can actually help, ending with priorities, outcome metrics agreed with leadership, and a 90-day roadmap (or a 30-day one for a smaller scope).
+- [AI-readiness audit and 90-day roadmap](https://ivankyu.com/ai-readiness-audit/): The first step. A look at how a team works today and where AI can actually help, ending with priorities, outcome metrics agreed with leadership, and a 90-day roadmap (or a 30-day one for a smaller scope). Includes a redacted sample audit and 90-day KPI roadmap, plus a tool and license governance scorecard.
 - [Forward Deployed Engineer, hire for a role](https://ivankyu.com/forward-deployed-engineer/): Forward Deployed Engineer, AI Engineer or AI Enablement roles, full-time or contract, in Oslo, the Nordics, the EU or remote. Embeds with customer or internal teams and takes AI agents from discovery to production: retrieval, tool use, evals, cost and access guardrails, integrations and adoption.
 
 ## Case studies
 
-- [AI enablement at a regulated health-tech SaaS](https://ivankyu.com/work/health-tech-ai-enablement/): About 100 people in R&D and 150 Claude seats; Ivan leads AI enablement as a contractor since May 2026. Results: Claude Code usage telemetry from none to 24 developers reporting in 22 hours; time to merge for the pilot team from 5 to 3 days, the first AI KPI; 4 HubSpot support agents (triage, first-line replies, ticket review, knowledge-base drafting) from research to production in 4 weeks, with running cost modelled before the build. Also: an AI-readiness audit, strategy, 90-day roadmap and outcome metrics set with leadership; workshops and coaching for engineers, product owners and Support; co-authored the AI-assisted development decision record, with GDPR rules for health data.
+All case studies: [Work](https://ivankyu.com/work/).
+
+- [AI enablement at a regulated health-tech SaaS](https://ivankyu.com/work/health-tech-ai-enablement/): About 100 people in R&D and 150 Claude seats; Ivan leads AI enablement since May 2026. Results: Claude Code usage telemetry from none to 24 developers reporting in 22 hours; time to merge for the pilot team from 5 to 3 days; 4 HubSpot support agents from research to production in 4 weeks. Also: 8 R&D leader interviews and a 90-day roadmap with the Chief Architect; a dashboard audit showing 84.3% of spend from automation traffic; CLAUDE.md in 14 repos with about 285 generated claims checked and 13 wrong ones caught; 11 services migrated to .NET 10 in about 1.5 hours, with 25 PRs opened across 5 teams (in review); 12 developer workshops and 9 small-group sessions.
+- [Collector concierge agent](https://ivankyu.com/work/collector-concierge-agent/): Personal concierge agent for niche collectibles. About 40 tools, a pgvector warehouse with provenance, a 30-day watch, and Langfuse evals. Includes a system architecture write-up.
+- [Brand-audit and lead-gen platform](https://ivankyu.com/work/brand-audit-platform/): LangGraph multi-agent website, brand and marketing audit for a Dutch creative agency, evaluated in Langfuse. Live at https://www.ose-studio.com/audit-tool.
+- [Voice and chat CRM agents](https://ivankyu.com/work/voice-chat-crm-agents/): 5+ production voice and chat agents wired into CRMs for lead qualification, booking and sales roleplay (Vapi.ai, Whisper STT, TTS), at sub-2s latency and 99%+ uptime. AI Engineer at Augmentica Labs, through Oct 2026.
+- [PepperCoin token sale and platform](https://ivankyu.com/work/peppercoin/): Core backend engineer at Chiliz on the Chiliz Chain community token (2M+ users): sale, staking, Web3 auth, self-custodial wallet. $14M raised in 24 hours and sold out. Live at https://www.peppercoin.com/.
 {%- if site.posts.size > 0 %}
 
 ## Writing
@@ -35,18 +41,18 @@ Notes from deploying AI in real organizations. All posts: [Writing](https://ivan
 - [{{ post.title }}]({{ post.url | absolute_url }}) ({{ post.date | date: "%-d %B %Y" }}): {{ post.description | default: post.excerpt | strip_html | normalize_whitespace }}{% endunless %}{% endfor %}
 {%- endif %}
 
-## Other work
+## Experience
 
-Summarized on the [home page](https://ivankyu.com/#work):
-
-- A concierge agent for collectors, for a stealth AI startup (on-site in Jakarta, Jun to Oct 2026, as AI Engineer and Solutions Architect). It hunts rare, high-value items across dealers, marketplaces, Reddit and Facebook groups, watches the market for 30 days, and only recommends a find once it passes checks on price, condition and region. Owned from spec and architecture to delivery, with an evals harness.
-- A brand audit and lead-gen platform for a Dutch creative agency: agents audit a prospect's website, brand and marketing, and hand sales a qualified lead and a written diagnosis. Live since early 2026.
-- 5+ production voice and chat agents connected to CRMs, for lead qualification, booking and sales roleplay, for agencies and service businesses.
-- Before going independent in 2025: Senior Backend Engineer at Chiliz (core engineer on PepperCoin, a community token with 2M+ users whose sale raised $14M in 24 hours), Backend Engineer at LimeChain, Full-stack .NET Developer at Accedia, Team Lead at eDynamix.
+- Independent AI Engineer / Consultant, Sep 2025 to present. Includes AI enablement at a regulated health-tech SaaS (May 2026 to present), a collector concierge agent for a stealth AI startup in Jakarta (Jun to Oct 2026), and AI Engineer at Augmentica Labs (Sep 2025 to Oct 2026).
+- Senior Backend Engineer at Chiliz (May 2024 to Sep 2025): core engineer on PepperCoin.
+- Backend Engineer at LimeChain (Nov 2022 to May 2024).
+- Full-stack .NET Developer at Accedia (Oct 2019 to Nov 2022).
+- Team Lead and .NET / Database Developer at eDynamix (Aug 2016 to Oct 2019).
 
 ## Pages
 
 - [Home](https://ivankyu.com/): Overview of both ways to work with Ivan, how engagements run, recent work, experience, tools and contact.
+- [Work](https://ivankyu.com/work/): Index of the five case studies.
 - [Experience](https://ivankyu.com/#experience): Work history from 2016.
 {% if site.posts.size > 0 %}- [Writing](https://ivankyu.com/writing/): Posts on AI enablement, Claude Code and agentic coding, AI agents in production, and forward deployed engineering.
 {% endif %}- [Privacy policy](https://ivankyu.com/privacy/): How the site uses Google Analytics 4 with Consent Mode, cookies and browser storage, and visitors' rights under GDPR.

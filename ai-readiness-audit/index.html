@@ -79,7 +79,7 @@
             "about": { "@id": "https://ivankyu.com/ai-readiness-audit/#service" },
             "author": { "@id": "https://ivankyu.com/#person" },
             "breadcrumb": { "@id": "https://ivankyu.com/ai-readiness-audit/#breadcrumb" },
-            "dateModified": "2026-12-21",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "mainEntity": [
               {
@@ -186,7 +186,7 @@
             <li><a href="/ai-enablement/">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/" aria-current="page">Readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/">FDE roles</a></li>
-            <li><a href="/work/health-tech-ai-enablement/">Case study</a></li>
+            <li><a href="/work/">Work</a></li>
             <li><a href="/writing/">Blog</a></li>
           </ul>
         </nav>
@@ -320,11 +320,79 @@
           </div>
           <div class="section-body">
             <p class="summary">
-              At a regulated health-tech SaaS with about 100 people in R&amp;D and 150 Claude seats, I audited AI
-              readiness, then set the strategy, a 90-day roadmap and outcome metrics with leadership. The first AI KPI, time
-              to merge for the pilot team, went from 5 to 3 days.
+              At a regulated health-tech SaaS with about 100 people in R&amp;D and 150 Claude seats, I interviewed 8
+              R&amp;D leaders, audited tools and repos, then set a 90-day roadmap and outcome metrics with the Chief
+              Architect. The first AI KPI, time to merge for the pilot team, went from 5 to 3 days.
             </p>
             <p class="page-note"><a class="more" href="/work/health-tech-ai-enablement/">Read the case study</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="sample" aria-labelledby="sample-title">
+        <div class="wrap">
+          <p class="eyebrow">Redacted sample</p>
+          <h2 class="section-title" id="sample-title">Sample readiness audit and 90-day KPI roadmap</h2>
+          <p class="section-intro">
+            Names and internal system titles are removed. The findings below are from the regulated health-tech SaaS
+            engagement. A new audit would use the same shape, with that organization's own numbers.
+          </p>
+
+          <div class="section-body cards cards-2">
+            <article class="card">
+              <h3>What the audit covered</h3>
+              <ul class="ticks">
+                <li>8 interviews with R&amp;D leaders: tools, power users, skeptics</li>
+                <li>Internal architecture advisor: described as RAG, with no retrieval wired to a 100M+ document index</li>
+                <li>8 front-end repos: 9 behavioral bugs, 28 orphan symbols, 0 of 8 with CI lint or typecheck</li>
+                <li>13-repo package-management survey: 27 version conflicts, a committed plaintext feed credential</li>
+                <li>19-tool code-indexer bake-off, which avoided a $20/seat add-on</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>90-day KPI roadmap</h3>
+              <ul class="ticks">
+                <li>Days 1 to 30: telemetry live, baseline cycle time and merge time, data-boundary decision record</li>
+                <li>Days 31 to 60: pilot team on repo rules and review, first Support or PO workflow in the tools they already use</li>
+                <li>Days 61 to 90: outcome KPIs in front of leadership (time to merge, hours saved from a pulse survey, new-joiner first PR in one week or less)</li>
+                <li>Activity counts (prompts run, seats assigned) stay diagnostic. They are not the success metric</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="scorecard" aria-labelledby="scorecard-title">
+        <div class="wrap">
+          <h2 class="section-title" id="scorecard-title">Tool and license governance scorecard</h2>
+          <p class="section-intro">Seat tiers, telemetry and build-vs-buy, recorded before spend grows.</p>
+          <div class="table-scroll">
+            <table class="scorecard">
+              <thead>
+                <tr>
+                  <th>Check</th>
+                  <th>Question</th>
+                  <th>Evidence from the SaaS engagement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Seat tiers</td>
+                  <td>Who holds Premium, and is the seat used?</td>
+                  <td>39 of 148 users were on Premium seats. 84.3% of spend was automation traffic.</td>
+                </tr>
+                <tr>
+                  <td>Telemetry</td>
+                  <td>Can usage and spend be exported without an Enterprise upgrade?</td>
+                  <td>Team-plan OpenTelemetry worked. 24 developers reporting in 22 hours. Collector under $50/month.</td>
+                </tr>
+                <tr>
+                  <td>Build vs buy</td>
+                  <td>Does an in-tenant path already cover the KPI?</td>
+                  <td>Vendor research kept about 70% of measurement in-tenant first. A 19-tool bake-off avoided a $20/seat add-on.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -397,7 +465,7 @@
             <li><a href="/ai-enablement/">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/" aria-current="page">AI-readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
-            <li><a href="/work/health-tech-ai-enablement/">Health-tech case study</a></li>
+            <li><a href="/work/">Work</a></li>
             <li><a href="/writing/">Writing</a></li>
           </ul>
         </nav>

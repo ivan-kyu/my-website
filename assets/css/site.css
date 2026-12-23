@@ -859,13 +859,62 @@ a:hover {
 
 .case-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 1rem + 2vw, 3rem);
   margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
 }
 
+.case-metrics {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.work-index {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.case-study-body p + p,
+.case-study-body p + ul,
+.case-study-body ul + p,
+.case-study-body .ticks + p {
+  margin-top: 1rem;
+}
+
+.case-study-body p,
+.case-study-body li {
+  color: var(--ink-2);
+}
+
+.scorecard {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.25rem;
+  font-size: var(--text-sm);
+}
+
+.scorecard th,
+.scorecard td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--ink-2);
+}
+
+.scorecard th {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .case-grid .visual {
   margin-bottom: 1.25rem;
+}
+
+.case-grid .case-more {
+  margin-top: 0.85rem;
 }
 
 @media (max-width: 59.99rem) {

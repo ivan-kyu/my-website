@@ -8,23 +8,43 @@ layout: null
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{{ "/" | absolute_url }}</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>{{ "/ai-enablement/" | absolute_url }}</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>{{ "/ai-readiness-audit/" | absolute_url }}</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>{{ "/forward-deployed-engineer/" | absolute_url }}</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>{{ "/work/" | absolute_url }}</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>{{ "/work/health-tech-ai-enablement/" | absolute_url }}</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>{{ "/work/collector-concierge-agent/" | absolute_url }}</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>{{ "/work/brand-audit-platform/" | absolute_url }}</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>{{ "/work/voice-chat-crm-agents/" | absolute_url }}</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>{{ "/work/peppercoin/" | absolute_url }}</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>{{ "/privacy/" | absolute_url }}</loc>

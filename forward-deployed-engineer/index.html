@@ -81,7 +81,7 @@
             "about": { "@id": "https://ivankyu.com/forward-deployed-engineer/#service" },
             "author": { "@id": "https://ivankyu.com/#person" },
             "breadcrumb": { "@id": "https://ivankyu.com/forward-deployed-engineer/#breadcrumb" },
-            "dateModified": "2026-12-21",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "mainEntity": [
               {
@@ -107,7 +107,7 @@
               {
                 "@type": "Question",
                 "name": "What is your background?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Engineer first: 10 years of production backends and 2+ years building LLM systems for real users. Before going independent in 2025, I was a senior backend engineer at Chiliz, a backend engineer at LimeChain, and a full-stack .NET developer at Accedia." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Engineer first: 10+ years of full-stack experience and 2+ years building LLM systems. Before going independent in 2025, I was a senior backend engineer at Chiliz, a backend engineer at LimeChain, a full-stack .NET developer at Accedia, and a team lead at eDynamix." }
               },
               {
                 "@type": "Question",
@@ -185,7 +185,7 @@
             <li><a href="/ai-enablement/">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/">Readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/" aria-current="page">FDE roles</a></li>
-            <li><a href="/work/health-tech-ai-enablement/">Case study</a></li>
+            <li><a href="/work/">Work</a></li>
             <li><a href="/writing/">Blog</a></li>
           </ul>
         </nav>
@@ -248,8 +248,8 @@
           <h2 class="section-title" id="in-short-title">In short</h2>
           <p class="summary section-intro">
             I'm <strong>Ivan Kyuchukov</strong>, a Forward Deployed Engineer and AI engineer based in Oslo, Norway, with
-            10 years of production backends and 2+ years building LLM systems for real users. I lead AI enablement at
-            a regulated health-tech SaaS as a contractor, and I'm open to Forward Deployed Engineer, AI Engineer and AI Enablement roles from
+            10+ years of full-stack experience and 2+ years building LLM systems. I lead AI enablement at
+            a regulated health-tech SaaS, and I'm open to Forward Deployed Engineer, AI Engineer and AI Enablement roles from
             January 2027.
           </p>
 
@@ -272,7 +272,7 @@
             </div>
             <div>
               <dt>Background</dt>
-              <dd>10 years of production backends and 2+ years building LLM systems for real users.</dd>
+              <dd>10+ years of full-stack experience and 2+ years building LLM systems.</dd>
             </div>
             <div>
               <dt>Languages</dt>
@@ -307,22 +307,60 @@
             <article class="card">
               <p class="case-client">Regulated health-tech SaaS · May 2026 to present · remote</p>
               <h3>AI Enablement Engineer / FDE</h3>
-              <p>Lead AI enablement for about 100 people in R&amp;D and 150 Claude seats. Claude Code telemetry from none to 24 developers reporting in 22 hours, and 4 HubSpot support agents from research to production in 4 weeks.</p>
-              <a class="more" href="/work/health-tech-ai-enablement/">Read the case study</a>
+              <p>About 100 people in R&amp;D and 150 Claude seats. Telemetry to 24 developers in 22 hours. 4 HubSpot support agents in 4 weeks. 470+ tickets triaged. Architecture write-up for the HubSpot agents is on the case study.</p>
+              <a class="more" href="/work/health-tech-ai-enablement/#hubspot-architecture">Read the case study</a>
             </article>
             <article class="card">
               <p class="case-client">Stealth AI startup · Jun to Oct 2026 · Jakarta on-site</p>
               <h3>AI Engineer &amp; Solutions Architect</h3>
-              <p>A concierge agent that hunts rare, high-value items across dealers, marketplaces, Reddit and Facebook groups. I owned it from spec and architecture to delivery, with an evals harness to measure quality over time.</p>
+              <p>Collector concierge agent: about 40 tools, pgvector warehouse with provenance, 30-day watch, Langfuse evals. I owned it from spec and architecture to delivery.</p>
+              <a class="more" href="/work/collector-concierge-agent/#architecture">Architecture write-up</a>
             </article>
             <article class="card">
-              <p class="case-client">Agencies and service businesses</p>
-              <h3>Production agents for clients</h3>
-              <p>A brand audit and lead-gen platform for a Dutch creative agency, live since early 2026, and 5+ production voice and chat agents connected to CRMs.</p>
+              <p class="case-client">Client agents and earlier backend work</p>
+              <h3>Brand audit, voice agents, PepperCoin</h3>
+              <p>LangGraph brand-audit platform, live since early 2026. 5+ voice and chat CRM agents at sub-2s latency and 99%+ uptime. PepperCoin: $14M raised in 24 hours, sold out.</p>
+              <a class="more" href="/work/">All case studies</a>
             </article>
           </div>
 
-          <p class="page-note">Before going independent: Senior Backend Engineer at Chiliz, core engineer on PepperCoin, a community token with 2M+ users whose sale raised $14M in 24 hours. <a href="/#experience">Full experience</a></p>
+          <p class="page-note">Before going independent: Senior Backend Engineer at Chiliz on PepperCoin (2M+ users, $14M in 24 hours), then LimeChain, Accedia, and Team Lead at eDynamix. <a href="/#experience">Full experience</a></p>
+        </div>
+      </section>
+
+      <section class="section" id="evals" aria-labelledby="evals-title">
+        <div class="wrap split">
+          <div>
+            <h2 class="section-title" id="evals-title">Evals as release gates</h2>
+            <p class="section-intro">A change ships only after the eval set still passes.</p>
+          </div>
+          <div class="section-body case-study-body">
+            <ul class="ticks">
+              <li><strong>Eval datasets.</strong> Cases come from real tasks: tickets, listings, review comments, or retrieval queries. Each case has an expected check, not a vibe score.</li>
+              <li><strong>Multi-judge checks.</strong> Deterministic rules run first (required fields, citations, price or region checks). An LLM judge covers the rest. Disagreement is reviewed, not averaged away.</li>
+              <li><strong>Regression gates.</strong> A prompt, tool or retrieval change is compared with the last passing run. A drop on a gated case blocks the release.</li>
+              <li><strong>Where this ran.</strong> The collector agent uses Langfuse with rules plus an LLM judge. The HubSpot agents used simulated tests and read-back checks before automatic runs. A 128-session blind benchmark on code search disproved a reported 2.6x speedup that came from a cold disk cache.</li>
+            </ul>
+            <p class="page-note"><a class="more" href="/work/collector-concierge-agent/#architecture">Collector agent architecture</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="guardrails" aria-labelledby="guardrails-title">
+        <div class="wrap split">
+          <div>
+            <h2 class="section-title" id="guardrails-title">Production agent guardrails and running-cost checklist</h2>
+            <p class="section-intro">Write the boundaries and the cost model before automation is switched on.</p>
+          </div>
+          <div class="section-body case-study-body">
+            <ul class="ticks">
+              <li><strong>Data boundaries.</strong> List what the agent may read and write. Keep health data, credentials and personal data inside the agreed systems. On the HubSpot work, agents posted internal notes and skipped tickets that sync to an external system.</li>
+              <li><strong>Tool permissions.</strong> Give each tool the smallest scope that does the job. Read-back after a write. A tool that cannot confirm the write must not claim it succeeded.</li>
+              <li><strong>Cost modeling before automation.</strong> Estimate tokens or credits per task, then multiply by volume. HubSpot triage plus L1 drafts modelled at roughly 70 to 360 credits per ticket. Simulated triage tests later showed -48% cost (89 to 46 credits per ticket, 5 simulated tickets).</li>
+              <li><strong>Telemetry and fallback.</strong> Log traces, errors and spend. If the agent fails, times out, or hits a credit or rate limit, fall back to a human queue. Hold back an agent that truncates output under real volume.</li>
+            </ul>
+            <p class="page-note"><a class="more" href="/work/health-tech-ai-enablement/#hubspot-architecture">HubSpot agents architecture</a></p>
+          </div>
         </div>
       </section>
 
@@ -369,7 +407,7 @@
             </div>
             <div>
               <h3>What is your background?</h3>
-              <p>Engineer first: 10 years of production backends and 2+ years building LLM systems for real users. Before going independent in 2025, I was a senior backend engineer at Chiliz, a backend engineer at LimeChain, and a full-stack .NET developer at Accedia.</p>
+              <p>Engineer first: 10+ years of full-stack experience and 2+ years building LLM systems. Before going independent in 2025, I was a senior backend engineer at Chiliz, a backend engineer at LimeChain, a full-stack .NET developer at Accedia, and a team lead at eDynamix.</p>
             </div>
             <div>
               <h3>Which AI stack do you use?</h3>
@@ -418,7 +456,7 @@
             <li><a href="/ai-enablement/">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/">AI-readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/" aria-current="page">Forward Deployed Engineer</a></li>
-            <li><a href="/work/health-tech-ai-enablement/">Health-tech case study</a></li>
+            <li><a href="/work/">Work</a></li>
             <li><a href="/writing/">Writing</a></li>
           </ul>
         </nav>

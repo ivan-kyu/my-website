@@ -11,7 +11,7 @@ Writing extras (section links, "On this page", search).
 Every page, and every post, serves one of two ways to work with me. Each post should make it obvious which one it is for.
 
 1. **AI enablement consulting, for organizations.** Pages: `/ai-enablement/`, `/ai-readiness-audit/`, and the proof,
-   `/work/health-tech-ai-enablement/`.
+   `/work/` and `/work/health-tech-ai-enablement/`.
    - Readers: CTOs and engineering leads rolling out Claude Code and agentic coding; heads of support, sales and
      operations who want agents in their tools; leadership in regulated, GDPR-bound companies. In Norway, the Nordics
      and the EU, including organizations without engineers.
@@ -43,7 +43,12 @@ index.html                        home page
 ai-enablement/index.html          service page, also the Google Ads landing page
 ai-readiness-audit/index.html     service page: audit and 90-day roadmap
 forward-deployed-engineer/        hiring page for FDE / AI Engineer roles
-work/health-tech-ai-enablement/   case study (work/index.html only redirects to /#work)
+work/                             case study index
+work/health-tech-ai-enablement/   AI enablement case study
+work/collector-concierge-agent/   collector concierge agent
+work/brand-audit-platform/        brand-audit and lead-gen platform
+work/voice-chat-crm-agents/       voice and chat CRM agents
+work/peppercoin/                  PepperCoin token sale and platform
 writing/index.html                /writing/: its text; the list is built from _posts/ (noindex until the first post)
 writing/topics/                   one small stub per topic page, /writing/topics/KEY/
 _posts/                           the posts, in Markdown: YYYY-MM-DD-SLUG.md (see "Writing")

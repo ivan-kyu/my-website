@@ -25,7 +25,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ"></script>
 
     <title>AI Enablement Case Study: Regulated Health-Tech SaaS | Ivan Kyuchukov</title>
-    <meta name="description" content="AI enablement at a regulated health-tech SaaS: Claude Code telemetry in 22 hours, merge time from 5 to 3 days, 4 support agents in 4 weeks." />
+    <meta name="description" content="AI enablement at a regulated health-tech SaaS: telemetry in 22 hours, merge time from 5 to 3 days, 4 HubSpot agents in 4 weeks, and the audit findings behind the roadmap." />
     <meta name="author" content="Ivan Kyuchukov" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://ivankyu.com/work/health-tech-ai-enablement/" />
@@ -81,7 +81,7 @@
             "author": { "@id": "https://ivankyu.com/#person" },
             "publisher": { "@id": "https://ivankyu.com/#person" },
             "datePublished": "2026-12-21T12:00:00+01:00",
-            "dateModified": "2026-12-21T12:00:00+01:00",
+            "dateModified": "2026-12-23T12:00:00+01:00",
             "about": [
               { "@type": "Thing", "name": "Regulated health-tech SaaS" },
               { "@type": "Thing", "name": "AI enablement" }
@@ -116,7 +116,8 @@
             "@id": "https://ivankyu.com/work/health-tech-ai-enablement/#breadcrumb",
             "itemListElement": [
               { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ivankyu.com/" },
-              { "@type": "ListItem", "position": 2, "name": "Health-tech case study", "item": "https://ivankyu.com/work/health-tech-ai-enablement/" }
+              { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://ivankyu.com/work/" },
+              { "@type": "ListItem", "position": 3, "name": "Health-tech case study", "item": "https://ivankyu.com/work/health-tech-ai-enablement/" }
             ]
           }
         ]
@@ -135,7 +136,6 @@
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <!-- Menu button, phones only: opens the page links as a popover (assets/js/menu.js closes it after a tap) -->
         <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Menu">
           <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
@@ -145,7 +145,6 @@
           </svg>
         </button>
         <a class="brand" href="/">
-          <!-- Logo: IK in Young Serif (SIL OFL), as outlines -->
           <svg class="brand-mark" viewBox="0 0 1147 750" width="37" height="24" aria-hidden="true">
             <path d="M249 595Q249 635 264 662Q279 690 316 690H322Q337 690 337 705V735Q337 750 322 750H15Q0 750 0 735V705Q0 690 15 690H22Q60 690 74 662Q89 635 89 595V155Q89 115 74 88Q60 60 22 60H15Q0 60 0 45V15Q0 0 15 0H322Q337 0 337 15V45Q337 60 322 60H316Q279 60 264 88Q249 115 249 155ZM1132 690Q1147 690 1147 705V735Q1147 750 1132 750H825Q810 750 810 735V705Q810 690 825 690H831Q855 690 870 677Q885 664 885 643Q885 620 867 595L721 389L636 481V595Q636 690 703 690H709Q724 690 724 705V735Q724 750 709 750H402Q387 750 387 735V705Q387 690 402 690H409Q476 690 476 595V155Q476 60 410 60H402Q387 60 387 45V15Q387 0 402 0H710Q725 0 725 15V45Q725 60 710 60H703Q636 60 636 156V353L863 102Q869 96 871 90Q873 83 873 78Q873 60 853 60H832Q819 60 819 45V15Q819 0 834 0H1087Q1102 0 1102 15V45Q1102 60 1089 60H1077Q1047 60 1025 73Q1003 86 966 126L819 284L1027 595Q1050 630 1064 650Q1078 669 1087 678Q1096 686 1104 688Q1113 690 1126 690Z" />
           </svg>
@@ -157,7 +156,7 @@
             <li><a href="/ai-enablement/">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/">Readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/">FDE roles</a></li>
-            <li><a href="/work/health-tech-ai-enablement/" aria-current="page">Case study</a></li>
+            <li><a href="/work/" aria-current="page">Work</a></li>
             <li><a href="/writing/">Blog</a></li>
           </ul>
         </nav>
@@ -185,6 +184,7 @@
             <nav class="crumbs" aria-label="Breadcrumb">
               <ol>
                 <li><a href="/">Home</a></li>
+                <li><a href="/work/">Work</a></li>
                 <li><span aria-current="page">Health-tech case study</span></li>
               </ol>
             </nav>
@@ -195,7 +195,7 @@
                 <h1 class="page-title" id="page-title">AI enablement at a regulated health-tech SaaS</h1>
                 <p class="page-lead">
                   From software teams out to other departments. About 100 people in R&amp;D and 150 Claude seats. I lead AI
-                  enablement as a contractor, since May 2026.
+                  enablement here, since May 2026.
                 </p>
               </div>
 
@@ -226,10 +226,9 @@
           <div class="wrap">
             <h2 class="section-title" id="in-short-title">In short</h2>
             <p class="summary section-intro">
-              Since May 2026, I've led AI enablement at a regulated health-tech SaaS, as a
-              contractor. The work covers an AI-readiness audit and a 90-day roadmap, a Claude Code rollout in engineering
-              with telemetry and KPIs, and AI agents for the Support team in HubSpot: from software teams out to other
-              departments.
+              Since May 2026, I have led AI enablement at a regulated health-tech SaaS. The work covers an AI-readiness
+              audit and a 90-day roadmap, a Claude Code rollout in engineering with telemetry and KPIs, delivery work in
+              the repos, and AI agents for Support in HubSpot.
             </p>
 
             <dl class="facts facts-grid">
@@ -239,15 +238,15 @@
               </div>
               <div>
                 <dt>Role</dt>
-                <dd>AI Enablement Engineer / Forward Deployed Engineer. Client contract, remote. May 2026 to present.</dd>
+                <dd>AI Enablement Engineer / Forward Deployed Engineer. Remote. May 2026 to present.</dd>
               </div>
               <div>
                 <dt>Teams</dt>
-                <dd>Engineers, product owners, Support and leadership.</dd>
+                <dd>Engineers, product owners, Support, QA and leadership.</dd>
               </div>
               <div>
                 <dt>Tools</dt>
-                <dd>Claude, Claude Code, HubSpot AI agents.</dd>
+                <dd>Claude, Claude Code, HubSpot AI agents, OpenTelemetry, Azure.</dd>
               </div>
             </dl>
           </div>
@@ -256,71 +255,165 @@
         <section class="section" id="strategy" aria-labelledby="strategy-title">
           <div class="wrap split">
             <div>
-              <p class="eyebrow">1 · Strategy</p>
+              <p class="eyebrow">1 · Audit and strategy</p>
               <h2 class="section-title" id="strategy-title">Audit first, then a 90-day roadmap</h2>
             </div>
-            <div class="section-body">
+            <div class="section-body case-study-body">
               <p class="summary">
-                I audited AI readiness, then set the strategy, a 90-day roadmap and outcome metrics with leadership. That
-                set what to build first, and how to tell whether it worked.
+                I interviewed 8 R&amp;D leaders to map tools, power users and skeptics, then set a 90-day roadmap with the
+                Chief Architect. Metrics moved from activity counts to outcomes: cycle time, hours saved, and a new
+                joiner's first PR in one week or less.
               </p>
+              <ul class="ticks">
+                <li><strong>Internal architecture advisor.</strong> The tool was described as RAG, but no retrieval was wired to a 100M+ document index.</li>
+                <li><strong>8 front-end repos audited.</strong> 9 behavioral bugs, 28 orphan symbols, 30+ duplicated format swaps, and 0 of 8 repos with CI lint or typecheck.</li>
+                <li><strong>13-repo package-management survey.</strong> 83 projects, 761 references, 27 version conflicts, a committed plaintext feed credential, and a hidden high-severity advisory. A later package-management migration stayed a proof run: 0 of 1,000+ versions changed, with 144/144 and 117/117 tests passing. Another developer completed the ticket.</li>
+                <li><strong>19-tool code-indexer bake-off.</strong> The comparison avoided a $20/seat add-on.</li>
+                <li>Build-vs-buy research covered DX, Swarmia, LinearB, Jellyfish and Faros. About 70% of the needed measurement could stay in-tenant first. 25 of 25 claims survived a refutation pass.</li>
+              </ul>
               <p class="page-note"><a class="more" href="/ai-readiness-audit/">How the AI-readiness audit works</a></p>
             </div>
           </div>
         </section>
 
-        <section class="section section-alt" id="engineering" aria-labelledby="engineering-title">
+        <section class="section section-alt" id="telemetry" aria-labelledby="telemetry-title">
           <div class="wrap split">
             <div>
-              <p class="eyebrow">2 · Engineering</p>
-              <h2 class="section-title" id="engineering-title">Claude Code, with telemetry and a KPI</h2>
+              <p class="eyebrow">2 · Telemetry and spend</p>
+              <h2 class="section-title" id="telemetry-title">Usage telemetry, then a spend audit</h2>
             </div>
-            <ul class="section-body ticks">
-              <li><strong>22 hours</strong> to take Claude Code usage telemetry from none to 24 developers reporting.</li>
-              <li><strong>Time to merge from 5 to 3 days</strong> for the pilot team. It was the first AI KPI.</li>
-              <li><strong>Rules for AI-written code.</strong> I co-authored the AI-assisted development decision record, with GDPR rules for health data.</li>
-            </ul>
+            <div class="section-body case-study-body">
+              <ul class="ticks">
+                <li><strong>150 seats</strong> on the Claude Team plan. OpenTelemetry export worked without an Enterprise upgrade.</li>
+                <li><strong>Collector estimated under $50/month</strong> on Azure Container Apps, Log Analytics and Power BI.</li>
+                <li><strong>24 developers reporting in 22 hours</strong> after the pipeline went live. A test rig caught a config bug: an endpoint without a scheme exported nothing.</li>
+                <li><strong>Dashboard audit:</strong> 12 queries, 3,068 rows, 12 defects, 6 fixes. 84.3% of spend was automation traffic. The top 3 users accounted for 51.2%. 39 of 148 users were on Premium seats.</li>
+                <li>Org-wide rule: <strong>no telemetry, no Claude</strong>.</li>
+                <li>GDPR/PHI decision record for AI-assisted development, plus an 11-step verification ladder (frozen tests, mutation testing, SAST).</li>
+              </ul>
+              <p class="page-note"><a class="more" href="/writing/claude-code-telemetry-team-plan/">How the telemetry pipeline was built</a></p>
+            </div>
           </div>
         </section>
 
-        <section class="section" id="support" aria-labelledby="support-title">
+        <section class="section" id="engineering" aria-labelledby="engineering-title">
           <div class="wrap split">
             <div>
-              <p class="eyebrow">3 · Support</p>
-              <h2 class="section-title" id="support-title">4 support agents in HubSpot, in 4 weeks</h2>
+              <p class="eyebrow">3 · Code review, repo context and delivery</p>
+              <h2 class="section-title" id="engineering-title">Review bots, repo rules, and a .NET 10 migration</h2>
             </div>
-            <div class="section-body">
-              <p class="summary">
-                Four HubSpot support agents went from research to production in 4 weeks. A new ticket is triaged, then
-                agents prepare a first-line reply, a ticket review or a knowledge-base draft for the Support team.
-              </p>
+            <div class="section-body case-study-body">
               <ul class="ticks">
-                <li>Triage of new tickets</li>
-                <li>First-line replies</li>
-                <li>Ticket review</li>
-                <li>Knowledge-base drafting</li>
-                <li><strong>Running cost modelled before the build</strong></li>
+                <li><strong>5-week silent review-bot outage</strong> found across 329 merged PRs in 35 repos. The cause was an expired 60-day token. 1,683 review comments, 283 accepted (16.8%). Back-end acceptance was 21.1%, front-end 5.5%.</li>
+                <li><strong>Time to merge from 5 to 3 days</strong> for the pilot team, reported by the Chief Architect. It was the first AI KPI.</li>
+                <li><strong><code>CLAUDE.md</code> in 14 repos</strong>, with about 285 generated claims checked and 13 wrong ones caught before merge. The first 7 landed in 2 days. Matching <code>.coderabbit.yaml</code> files went in with them.</li>
+                <li><strong>11 services migrated to .NET 10</strong> in about 1.5 hours, with 25 PRs opened across 5 teams (in review). The work caught runtime-breaking ExecuteUpdate and ExecuteDelete moves.</li>
+                <li><strong>3 merged security fixes:</strong> High webhook auth, Medium cross-tenant file download, and an empty admin key at login. Mutation tests on the admin-key fix: 11/11.</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section class="section section-alt" id="people" aria-labelledby="people-title">
+        <section class="section section-alt" id="support" aria-labelledby="support-title">
           <div class="wrap split">
             <div>
-              <p class="eyebrow">4 · People</p>
-              <h2 class="section-title" id="people-title">Workshops and coaching</h2>
+              <p class="eyebrow">4 · Support AI and internal tools</p>
+              <h2 class="section-title" id="support-title">4 HubSpot agents in 4 weeks, plus internal tools</h2>
             </div>
-            <div class="section-body">
+            <div class="section-body case-study-body">
               <p class="summary">
-                Workshops and coaching sessions for engineers, product owners and Support, alongside the rollout.
+                Four HubSpot support agents went from research to production in 4 weeks: triage, first-line draft replies,
+                ticket review and knowledge-base drafting. Running cost was modelled before the build.
               </p>
+              <ul class="ticks">
+                <li><strong>470+ tickets triaged.</strong></li>
+                <li><strong>15 of 17 QA defects fixed.</strong> On retest, 6 of 6 failed tickets matched the reviewer's corrections.</li>
+                <li><strong>1,392-entry knowledge base</strong> built from 3,361 closed tickets across 13 product files. 19 tickets with plaintext credentials were flagged.</li>
+                <li><strong>-48% triage cost in simulated tests</strong> (89 to 46 credits per ticket, 5 simulated tickets). This is not a live spend figure.</li>
+              </ul>
+              <p class="page-note"><a class="more" href="/writing/hubspot-ai-support-agents-production/">Production bugs from the HubSpot rollout</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="hubspot-architecture" aria-labelledby="hubspot-architecture-title">
+          <div class="wrap">
+            <p class="eyebrow">Architecture write-up</p>
+            <h2 class="section-title" id="hubspot-architecture-title">HubSpot agents: data flow and failure modes</h2>
+            <div class="section-body case-study-body">
+              <p>
+                The four agents run inside HubSpot, on the tickets Support already works. A new ticket is classified by
+                product, module and impact priority. Triage fills empty fields and posts an internal note. The L1 agent
+                drafts a reply with cited sources for a human to send. The weekly reviewer turns ticket trends into a topic
+                register. The knowledge-base drafter turns confirmed resolutions into article drafts.
+              </p>
+              <p>
+                Data stays in HubSpot. Agents write internal notes and ticket properties. Customer-facing auto-replies were
+                held back. Urgent tickets skip the L1 draft and alert Support leads. Tickets that sync with an external
+                system are excluded so an internal note cannot leak across the integration.
+              </p>
+              <ul class="ticks">
+                <li><strong>Workflow races.</strong> Default HubSpot workflows fired 45 to 100 seconds after ticket creation and could overwrite triage. Agents were chained and delayed so the last write was the intended one.</li>
+                <li><strong>Silent write drops.</strong> Live field rules differed from Support's documentation for almost every product. Knowledge was regenerated from HubSpot's live rules, and notes report only values that persist on read-back.</li>
+                <li><strong>Volume limits.</strong> The weekly reviewer hit HubSpot's response limit at a few hundred tickets a week. It was held out of automatic production use rather than store partial counts.</li>
+                <li><strong>Cost.</strong> Triage plus L1 drafts on every ticket modelled at roughly 70 to 360 HubSpot credits per ticket. Automation stayed off until that range was in front of leadership.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="internal-tools" aria-labelledby="internal-tools-title">
+          <div class="wrap split">
+            <div>
+              <p class="eyebrow">Internal tools</p>
+              <h2 class="section-title" id="internal-tools-title">MCP servers, a gateway proof of concept, QA and PO workflows</h2>
+            </div>
+            <div class="section-body case-study-body">
+              <ul class="ticks">
+                <li><strong>Test and pre-prod database MCP</strong>, used by Infra.</li>
+                <li><strong>Two-lane LLM gateway proof of concept.</strong> It caught a credential-leak bug and a global-throttling bug.</li>
+                <li><strong>Code-search MCP</strong> over 5,454 files, with queries in 2 to 57 ms. A 128-session blind benchmark disproved a reported 2.6x speedup that came from a cold disk cache.</li>
+                <li><strong>QA:</strong> about 7,500 test cases indexed. 31 of 71 existing cases were flagged on a live feature. Index refresh went from 18 minutes to about 30 seconds (PR approved, not merged).</li>
+                <li><strong>Product owners:</strong> a staged requirements-check workflow caught a skipped acceptance criterion on a live epic. Drafting was not yet faster than the baseline, and that was reported as such.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="people" aria-labelledby="people-title">
+          <div class="wrap split">
+            <div>
+              <p class="eyebrow">5 · Workshops and adoption</p>
+              <h2 class="section-title" id="people-title">12 developer workshops and 9 small-group sessions</h2>
+            </div>
+            <div class="section-body case-study-body">
+              <p class="summary">
+                Workshops and coaching ran for engineers, product owners and Support, alongside the rollout. A later pulse
+                survey had 23 responses: 14 of 23 developers reported saving 3 or more hours per 2 weeks, and 6 reported
+                saving 8 or more. The top blocker was distrust of output, named by 12 of 23.
+              </p>
+              <p class="page-note"><a class="more" href="/ai-enablement/#workshops">Workshop outlines</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="did-not-work" aria-labelledby="did-not-work-title">
+          <div class="wrap split">
+            <div>
+              <p class="eyebrow">Limits</p>
+              <h2 class="section-title" id="did-not-work-title">What did not work</h2>
+            </div>
+            <div class="section-body case-study-body">
+              <ul class="ticks">
+                <li><strong>A quiet 40-dev chat.</strong> A large all-hands channel stayed quiet. The work moved to small sessions on real backlog tasks.</li>
+                <li><strong>Internal plugin marketplace.</strong> Built (5 plugins, 11 skills). Not adopted.</li>
+                <li><strong>QA skill drafting.</strong> The skill was not yet faster than the baseline.</li>
+              </ul>
             </div>
           </div>
         </section>
       </article>
 
-      <!-- Writing: the newest posts on these topics, built by Jekyll (_includes/latest-posts.html). Empty until there is one. -->
       {% include latest-posts.html topics="agentic-coding,ai-agents,ai-enablement" title="Writing from this work" section="section-alt" %}
 
       <section class="section" id="contact" aria-labelledby="contact-title">
@@ -328,7 +421,7 @@
           <h2 class="contact-title" id="contact-title">Want the same for your organization?</h2>
           <p class="section-intro">
             It starts with an <a href="/ai-readiness-audit/">AI-readiness audit</a>. Read how
-            <a href="/ai-enablement/">AI enablement</a> works, or email me.
+            <a href="/ai-enablement/">AI enablement</a> works, or see <a href="/work/">all case studies</a>.
           </p>
 
           <div class="paths">
@@ -359,7 +452,7 @@
             <li><a href="/ai-enablement/">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/">AI-readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
-            <li><a href="/work/health-tech-ai-enablement/" aria-current="page">Health-tech case study</a></li>
+            <li><a href="/work/">Work</a></li>
             <li><a href="/writing/">Writing</a></li>
           </ul>
         </nav>
