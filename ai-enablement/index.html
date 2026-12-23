@@ -80,7 +80,7 @@
             "about": { "@id": "https://ivankyu.com/ai-enablement/#service" },
             "author": { "@id": "https://ivankyu.com/#person" },
             "breadcrumb": { "@id": "https://ivankyu.com/ai-enablement/#breadcrumb" },
-            "dateModified": "2026-12-21",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "mainEntity": [
               {
@@ -200,7 +200,7 @@
             <li><a href="/ai-enablement/" aria-current="page">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/">Readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/">FDE roles</a></li>
-            <li><a href="/work/health-tech-ai-enablement/">Case study</a></li>
+            <li><a href="/work/">Work</a></li>
             <li><a href="/writing/">Blog</a></li>
           </ul>
         </nav>
@@ -307,7 +307,7 @@
             </div>
             <div>
               <dt>Background</dt>
-              <dd>10 years of production backends and 2+ years building LLM systems for real users.</dd>
+              <dd>10+ years of full-stack experience and 2+ years building LLM systems.</dd>
             </div>
           </dl>
         </div>
@@ -364,6 +364,7 @@
               <h3>AI-readiness audit</h3>
               <p>We look at how your team works today and where AI can actually help. You get priorities and a plan.</p>
               <a class="more" href="/ai-readiness-audit/">What the audit covers</a>
+              <a class="more" href="/ai-readiness-audit/#sample">Redacted sample audit</a>
             </li>
             <li class="card">
               <p class="card-num" aria-hidden="true">2</p>
@@ -379,8 +380,102 @@
         </div>
       </section>
 
+      <section class="section" id="outcomes" aria-labelledby="outcomes-title">
+        <div class="wrap">
+          <h2 class="section-title" id="outcomes-title">Outcomes from a current SaaS enablement engagement</h2>
+          <p class="section-intro">Numbers from the regulated health-tech SaaS case study, not a generic benchmark.</p>
+          <ul class="section-body ticks">
+            <li><strong>8 R&amp;D leader interviews</strong>, then a 90-day roadmap with the Chief Architect.</li>
+            <li><strong>24 developers reporting in 22 hours</strong> after Claude Code telemetry went live. Collector estimated under $50/month for 150 seats.</li>
+            <li><strong>Dashboard audit:</strong> 84.3% of spend was automation traffic. 39 of 148 users were on Premium seats. Org-wide rule: no telemetry, no Claude.</li>
+            <li><strong>Time to merge from 5 to 3 days</strong> for the pilot team.</li>
+            <li><strong>4 HubSpot support agents in 4 weeks.</strong> 470+ tickets triaged. 15 of 17 QA defects fixed.</li>
+            <li><strong>12 developer workshops and 9 small-group sessions.</strong> In a later pulse survey, 14 of 23 developers reported saving 3 or more hours per 2 weeks.</li>
+          </ul>
+          <p class="page-note"><a class="more" href="/work/health-tech-ai-enablement/">Read the case study</a></p>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="scorecard" aria-labelledby="scorecard-title">
+        <div class="wrap">
+          <h2 class="section-title" id="scorecard-title">Tool and license governance scorecard</h2>
+          <p class="section-intro">Use this before seats, add-ons or a new vendor are approved.</p>
+          <div class="table-scroll">
+            <table class="scorecard">
+              <thead>
+                <tr>
+                  <th>Check</th>
+                  <th>What to record</th>
+                  <th>Pass condition</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Seat tiers</td>
+                  <td>Who is on Standard vs Premium, and why</td>
+                  <td>Premium seats match measured need, not default assignment</td>
+                </tr>
+                <tr>
+                  <td>Telemetry</td>
+                  <td>Whether usage, errors and spend can be exported</td>
+                  <td>No telemetry, no rollout. Team aggregates, not individual leaderboards</td>
+                </tr>
+                <tr>
+                  <td>Build vs buy</td>
+                  <td>In-tenant option, vendor option, and the claims each vendor makes</td>
+                  <td>Buy only if the in-tenant path cannot meet the KPI. Refute vendor claims before purchase</td>
+                </tr>
+                <tr>
+                  <td>Data boundary</td>
+                  <td>What the tool may see, including GDPR and health data</td>
+                  <td>Written decision record before production use</td>
+                </tr>
+                <tr>
+                  <td>Running cost</td>
+                  <td>Seat cost plus automation cost at expected volume</td>
+                  <td>Cost modelled before automatic triggers are turned on</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workshops" aria-labelledby="workshops-title">
+        <div class="wrap">
+          <h2 class="section-title" id="workshops-title">Workshop outlines</h2>
+          <p class="section-intro">Each session uses the team's own work. People leave with a workflow they can run the next day.</p>
+          <div class="section-body cards">
+            <article class="card">
+              <h3>Engineers</h3>
+              <p>Half day, or a 90-minute small-group session on a live repo.</p>
+              <ul class="ticks">
+                <li>Exercise: take one real ticket through Claude Code, with repo rules and a review checklist.</li>
+                <li>Leave with: a working prompt and rule file for that repo, and a list of checks before merge.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Product Owners</h3>
+              <p>90 minutes, on a live epic.</p>
+              <ul class="ticks">
+                <li>Exercise: run a staged requirements check against acceptance criteria.</li>
+                <li>Leave with: a gap list (missing criteria, stale context, conflicting terms) and a rewrite of one story.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Customer Support</h3>
+              <p>Half day, in the helpdesk the team already uses.</p>
+              <ul class="ticks">
+                <li>Exercise: triage a batch of real tickets, then review an L1 draft against the source docs.</li>
+                <li>Leave with: when to trust a draft, when to reject it, and how to send a correction back into the agent.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- Regulated work and GDPR -->
-      <section class="section" id="gdpr" aria-labelledby="gdpr-title">
+      <section class="section section-alt" id="gdpr" aria-labelledby="gdpr-title">
         <div class="wrap split">
           <div>
             <h2 class="section-title" id="gdpr-title">Regulated teams and GDPR</h2>
@@ -435,7 +530,7 @@
       </section>
 
       <!-- Writing: the newest posts on these topics, built by Jekyll (_includes/latest-posts.html). Empty until there is one. -->
-      {% include latest-posts.html topics="ai-enablement,agentic-coding,ai-agents" title="Writing on AI enablement" section="section-alt" %}
+      {% include latest-posts.html topics="ai-enablement,agentic-coding,ai-agents" title="Writing on AI enablement" section="section" %}
 
       <!-- Contact -->
       <section class="section" id="contact" aria-labelledby="contact-title">
@@ -470,7 +565,7 @@
             <li><a href="/ai-enablement/" aria-current="page">AI enablement</a></li>
             <li><a href="/ai-readiness-audit/">AI-readiness audit</a></li>
             <li><a href="/forward-deployed-engineer/">Forward Deployed Engineer</a></li>
-            <li><a href="/work/health-tech-ai-enablement/">Health-tech case study</a></li>
+            <li><a href="/work/">Work</a></li>
             <li><a href="/writing/">Writing</a></li>
           </ul>
         </nav>
