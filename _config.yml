@@ -60,7 +60,7 @@ defaults:
       author: ivan
 
 # Repo-only files stay off the live site. Setting this list replaces Jekyll's own defaults, so the
-# Ruby and Node files are listed too.
+# Ruby and Node files are listed too. Agent skills and their lockfile must never be published.
 exclude:
   - docs
   - README.md
@@ -69,3 +69,8 @@ exclude:
   - Gemfile.lock
   - vendor
   - node_modules
+  - .agents
+  - .cursor
+  - .claude
+  - skills-lock.json
+  - .gitignore

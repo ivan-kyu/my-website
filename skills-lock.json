@@ -1,0 +1,269 @@
+{
+  "skills": {
+    "ai-fanout-content-plan": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "95ed3b185712113d524a0ffb6a3683fa2209038c6d6ce0c297ac3804500ea269",
+      "installMode": "copy",
+      "skillPath": "skills/ai-fanout-content-plan/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "ai-search-share": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "208ef0e55bc65e1b7fa992823c4649d206056adf836afab194527055da9e5cd9",
+      "installMode": "copy",
+      "skillPath": "skills/ai-search-share/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "baseline-snapshot": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "1c700b645a98bd16c8560b3d57157cd9d87e9d5ab08afe87d067221652059299",
+      "installMode": "copy",
+      "skillPath": "skills/baseline-snapshot/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "branded-vs-nonbranded-split": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "30deb5cc52a9602907f0bd564effc9e0aba1e9ea7aa842e7b7198e4938c79f2f",
+      "installMode": "copy",
+      "skillPath": "skills/branded-vs-nonbranded-split/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "content-decay-and-refresh": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "d2f3c68007a98f31a2deaffe323ae46c2bcab763916c2ea5e60bfcd11943abb6",
+      "installMode": "copy",
+      "skillPath": "skills/content-decay-and-refresh/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "data-export-and-archive": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "2dc71a857be483211ea50d1c769be4cb5d51c9d185da133f9a2eac0fa47164ee",
+      "installMode": "copy",
+      "skillPath": "skills/data-export-and-archive/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "geo-and-device-seo-split": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "3b7412a539f534f969d4f824799ae66d55bfab009e9aa52729e8a1953e7ad5d3",
+      "installMode": "copy",
+      "skillPath": "skills/geo-and-device-seo-split/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "gsc-property-resolution": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "1ab6954b050f287c08e764211b23160f8ec21fa2ede6175834614df9b0ce45d9",
+      "installMode": "copy",
+      "skillPath": "skills/gsc-property-resolution/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "gsc-setup-check": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "2fd69570cbfa358751fb51613ad5c99e91dd964829f3275b73b38d4864b64d11",
+      "installMode": "copy",
+      "skillPath": "skills/gsc-setup-check/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "index-coverage-audit": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "fe762073982be7e5f0a574265fd28214bc49ed0809d4baeea1461068c9e3a393",
+      "installMode": "copy",
+      "skillPath": "skills/index-coverage-audit/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "internal-link-opportunities": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "6587a0b2c216aa95c1167b044e4c1d72c4ef1bc23fac08ceb2a786f77f4e9bf2",
+      "installMode": "copy",
+      "skillPath": "skills/internal-link-opportunities/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "international-and-hreflang": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "d48601e5d62dd72dff7c1468428ffaf01f2718f5e452bc2ce7af1586defafba7",
+      "installMode": "copy",
+      "skillPath": "skills/international-and-hreflang/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "keyword-cannibalization-audit": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "1ab8f5444482a5e24d896ce3f6c7d030a7e5049a456ce24fac3221af015651b9",
+      "installMode": "copy",
+      "skillPath": "skills/keyword-cannibalization-audit/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "keyword-discovery-from-gsc": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "6d3c3e585018d9523b88fecc80633a56c5dd4df6f2a18895fad6bf439a78da61",
+      "installMode": "copy",
+      "skillPath": "skills/keyword-discovery-from-gsc/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "keyword-list-export": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "8617c4dcad333ef9c53e0ae8530b1fd66bafe4e2edb8191ae79d04ab4ea76235",
+      "installMode": "copy",
+      "skillPath": "skills/keyword-list-export/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "landing-page-value": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "7073314c9a751a732e1e04583e02bb5b9d7a2eeb32407af2822c430eb81e10d6",
+      "installMode": "copy",
+      "skillPath": "skills/landing-page-value/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "migration-outage-and-decay": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "482c94dfcb5576eaf273949fdc974450ce455b0258b3c9158950f870faa4896d",
+      "installMode": "copy",
+      "skillPath": "skills/migration-outage-and-decay/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "new-site-launch-tracking": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "5484ab54d0d52410fe9ef13882adaf342af85319ada821ee4b7819781396271f",
+      "installMode": "copy",
+      "skillPath": "skills/new-site-launch-tracking/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "page-copy-and-h1-alignment": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "14e538ac8a5764e3e8066cc30c4e5b3bfc98e0ac3e872df1e4d344eb22e754ae",
+      "installMode": "copy",
+      "skillPath": "skills/page-copy-and-h1-alignment/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "page-deep-dive": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "d9edad7c3b67f27630372a538834a5e12e06968067b7810d65a522065eafb70e",
+      "installMode": "copy",
+      "skillPath": "skills/page-deep-dive/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "page-type-url-segmentation": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "cdf0b1fea9305edec3818f89e9289396a1f3b75a55f5e53e1cfb1a4a75557861",
+      "installMode": "copy",
+      "skillPath": "skills/page-type-url-segmentation/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "query-intent-classification": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "9a89132ec3056b14d5f7fb87d1bd7a0921ceb12fbf61e2b1b64d0169fcf5dac4",
+      "installMode": "copy",
+      "skillPath": "skills/query-intent-classification/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "rich-results-and-search-appearance": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "18558a7b93491ca16a868f91ea04ef6683d6c1baf0ca737a43655e281a3cf00b",
+      "installMode": "copy",
+      "skillPath": "skills/rich-results-and-search-appearance/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "seo-ppc-overlap": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "0eb964c96ad895aaefc8811681b9de2ea67ba16cf1596799e209181c298827c3",
+      "installMode": "copy",
+      "skillPath": "skills/seo-ppc-overlap/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "settled-window-and-deltas": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "628286e0365e137e59411a267090b0cd12d7c8e154ca23566d4452d5c9c15d7d",
+      "installMode": "copy",
+      "skillPath": "skills/settled-window-and-deltas/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "sitemap-hygiene": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "9f4c419e6fcda0cd4c7d935b6a412e44a4d14581156873b94d2339a2ad84ed57",
+      "installMode": "copy",
+      "skillPath": "skills/sitemap-hygiene/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "stakeholder-seo-report": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "ffefb7db1e0d7da5193145762bf69ddf2c6734f928b18d4edba748a22002f276",
+      "installMode": "copy",
+      "skillPath": "skills/stakeholder-seo-report/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "striking-distance-and-ctr-bleed": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "e0aecf4d6636a111eb2d709324565e2e769b207bced816df608fb327a9b06e2d",
+      "installMode": "copy",
+      "skillPath": "skills/striking-distance-and-ctr-bleed/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "title-meta-rewrite": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "4f3a6c2ae90793f1d732bc46702f588418458dc986bd424d61316b85de85bf12",
+      "installMode": "copy",
+      "skillPath": "skills/title-meta-rewrite/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "totals-vs-top-n-integrity": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "1edafcc2a8bf256e424b9468d077eb54e0b08abd77a7180647e240a809a060b1",
+      "installMode": "copy",
+      "skillPath": "skills/totals-vs-top-n-integrity/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "traffic-drop-triage": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "ce6a3ea5f584868f2b8a3c4c783fb003a5c14c3fbfc9b86c23906c6221f5c7b3",
+      "installMode": "copy",
+      "skillPath": "skills/traffic-drop-triage/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "url-inspection-triage": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "6061f049d03e6670a694211cde1f57771d062210681b3bf6bd112187b338d1f3",
+      "installMode": "copy",
+      "skillPath": "skills/url-inspection-triage/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    },
+    "year-over-year-and-seasonality": {
+      "commit": "5a1f0842daca66390883a5b9d944ed21b3c8d0e5",
+      "computedHash": "a88f4ed97174022340dceecd0d05909b9721f9b6799d6b2a8d24c02ec86d5159",
+      "installMode": "copy",
+      "skillPath": "skills/year-over-year-and-seasonality/SKILL.md",
+      "source": "atlan-oss/search-seo-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
