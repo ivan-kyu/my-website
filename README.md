@@ -86,7 +86,8 @@ The static pages don't use templates, so these are copied into each page. The Wr
 `_includes/` (google-tag.html, theme-init.html, header.html, footer.html). Change them everywhere at once:
 
 - **Google tag**, at the top of `<head>` (the comment starts with `Google tag (GA4)`). It sets Consent Mode v2
-  defaults to denied, re-applies a stored "granted" choice, then loads gtag.js for `G-0CM47J2MBZ`.
+  defaults to denied, re-applies a stored "granted" choice, then loads gtag.js for `G-0CM47J2MBZ` only when
+  `window.location.hostname` is `ivankyu.com` or `www.ivankyu.com`.
 - **Theme** block in `<head>`, right after the `color-scheme` and `theme-color` meta tags (see "Theme").
 - The stylesheets and scripts in `<head>` (`theme.js`, `menu.js`, `analytics.js`), each with
   `?v={{ site.time | date: '%Y%m%d%H%M' }}` after the file name (see "Asset versions").
@@ -126,9 +127,10 @@ new pages unstyled. A new page needs the same `?v=` on its stylesheet and script
 
 ## Analytics and consent
 
-- Consent Mode v2, advanced mode: gtag.js loads on every page with all four consent types denied. Until the visitor
-  accepts, Google gets cookieless pings only. Accept grants all four; Decline denies them, deletes `_ga`/`_gcl`
-  cookies and drops stored campaign tags. The choice is kept in `localStorage` (`ik-consent`).
+- Consent Mode v2, advanced mode: gtag.js loads on every production page (`ivankyu.com` and `www.ivankyu.com`) with
+  all four consent types denied. Local, preview, and other hostnames skip the tag. Until the visitor accepts, Google
+  gets cookieless pings only. Accept grants all four; Decline denies them, deletes `_ga`/`_gcl` cookies and drops
+  stored campaign tags. The choice is kept in `localStorage` (`ik-consent`).
 - **Leads:** every email link carries `data-track="lead-email"`, plus `data-lead` (`company` or `role`) and
   `data-cta` (where on the site it is). A click sends `generate_lead` with `method`, `lead_type`, `cta_location`,
   `page_path` and the campaign tags. Cloudflare email obfuscation rewrites `mailto:` hrefs at the edge, so the

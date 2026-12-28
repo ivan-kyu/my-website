@@ -8,7 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Google tag (GA4) with Consent Mode v2. Same block at the top of every page: everything is
-         denied until the visitor accepts in the cookie banner (assets/js/analytics.js). -->
+         denied until the visitor accepts in the cookie banner (assets/js/analytics.js).
+         gtag.js loads only on ivankyu.com and www.ivankyu.com. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -19,10 +20,15 @@
         }
       } catch (e) {}
       gtag('set', 'ads_data_redaction', true);
-      gtag('js', new Date());
-      gtag('config', 'G-0CM47J2MBZ');
+      if (window.location.hostname === 'ivankyu.com' || window.location.hostname === 'www.ivankyu.com') {
+        gtag('js', new Date());
+        gtag('config', 'G-0CM47J2MBZ');
+        var gtagScript = document.createElement('script');
+        gtagScript.async = true;
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ';
+        document.head.appendChild(gtagScript);
+      }
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CM47J2MBZ"></script>
 
     <title>PepperCoin Token Sale and Platform Case Study | Ivan Kyuchukov</title>
     <meta name="description" content="Core backend engineer at Chiliz on PepperCoin: sale, staking, Web3 auth and a self-custodial wallet. $14M raised in 24 hours and sold out." />
