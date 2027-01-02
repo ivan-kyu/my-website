@@ -16,7 +16,7 @@ layout: null
   </url>
   <url>
     <loc>{{ "/ai-readiness-audit/" | absolute_url }}</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>{{ "/forward-deployed-engineer/" | absolute_url }}</loc>
@@ -32,7 +32,7 @@ layout: null
   </url>
   <url>
     <loc>{{ "/work/collector-concierge-agent/" | absolute_url }}</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>{{ "/work/brand-audit-platform/" | absolute_url }}</loc>
@@ -40,7 +40,7 @@ layout: null
   </url>
   <url>
     <loc>{{ "/work/voice-chat-crm-agents/" | absolute_url }}</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>{{ "/work/peppercoin/" | absolute_url }}</loc>
