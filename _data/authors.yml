@@ -8,7 +8,7 @@ ivan:
   # The full Person node is on the home page; posts refer to it by this @id
   person_id: /#person
   image: /assets/img/ivan-kyuchukov-192.jpg
-  role: AI enablement consultant and Forward Deployed Engineer, Oslo
+  role: AI enablement consultant and Forward Deployed Engineer, Sofia and Oslo
   # For structured data
   job_titles: [AI Enablement Consultant, Forward Deployed Engineer]
   same_as:

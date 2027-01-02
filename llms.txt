@@ -4,11 +4,11 @@ layout: null
 ---
 # Ivan Kyuchukov
 
-> Ivan Kyuchukov is an AI enablement consultant and Forward Deployed Engineer (FDE) based in Oslo, Norway. He finds where AI helps an organization, builds AI agents and automations into the tools its teams already use, trains the people who use them, technical or not, and keeps it running. He works on-site in Norway and remotely across the Nordics and the EU.
+> Ivan Kyuchukov is an AI enablement consultant and Forward Deployed Engineer (FDE) based in Sofia, working between Sofia and Oslo. He finds where AI helps an organization, builds AI agents and automations into the tools its teams already use, trains the people who use them, technical or not, and keeps it running. He works on-site in Bulgaria and Norway and remotely across the Nordics and the EU.
 
 Key facts:
 
-- Based in the Oslo area, Norway. Works on-site and remotely, for organizations in Norway, the Nordics and the EU.
+- Based in Sofia, working between Sofia and Oslo. Works on-site and remotely, for organizations in Bulgaria, Norway, the Nordics and the EU.
 - Background: 10+ years of full-stack experience and 2+ years building LLM systems.
 - From May 2026 to Dec 2026: led AI enablement at a regulated health-tech SaaS. Available for new AI enablement and FDE engagements.
 - Open to consulting clients now. Available for full-time roles and new contracts from January 2027.
@@ -21,7 +21,7 @@ Key facts:
 
 - [AI enablement for organizations](https://ivankyu.com/ai-enablement/): For organizations of any kind, including businesses without an engineering team. Workshops and hands-on coaching; support agents for ticket triage, first replies, ticket review and knowledge-base drafts; voice and chat agents for lead qualification, booking and sales roleplay, connected to the CRM; lead research for sales. For engineering teams: Claude Code and agentic coding rollouts, usage telemetry, AI KPIs, and governance for AI-written code, including in regulated, GDPR-bound environments. Runs as an AI-readiness audit, then a 30-day or 90-day implementation and enablement program, then an optional ongoing retainer.
 - [AI-readiness audit and 90-day roadmap](https://ivankyu.com/ai-readiness-audit/): The first step. A look at how a team works today and where AI can actually help, ending with priorities, outcome metrics agreed with leadership, and a 90-day roadmap (or a 30-day one for a smaller scope). Includes a redacted sample audit and 90-day KPI roadmap, plus a tool and license governance scorecard.
-- [Forward Deployed Engineer, hire for a role](https://ivankyu.com/forward-deployed-engineer/): Forward Deployed Engineer, AI Engineer or AI Enablement roles, full-time or contract, in Oslo, the Nordics, the EU or remote. Embeds with customer or internal teams and takes AI agents from discovery to production: retrieval, tool use, evals, cost and access guardrails, integrations and adoption.
+- [Forward Deployed Engineer, hire for a role](https://ivankyu.com/forward-deployed-engineer/): Forward Deployed Engineer, AI Engineer or AI Enablement roles, full-time or contract, in Sofia, Oslo, the Nordics, the EU or remote. Embeds with customer or internal teams and takes AI agents from discovery to production: retrieval, tool use, evals, cost and access guardrails, integrations and adoption.
 
 ## Case studies
 
