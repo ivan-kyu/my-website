@@ -301,9 +301,9 @@ sitemap. Better: publish here first.
 
 - January 2027 availability: home (role card, Contact), `forward-deployed-engineer/` (hero note, In short, facts,
   FAQ), `llms.txt`, and "What the site sells" in this README.
-- "Since May 2026" / "May 2026 – Present" for the health-tech client: home Experience, `ai-enablement/`,
+- "May 2026 – Dec 2026" for the health-tech SaaS engagement: home Experience, `ai-enablement/`,
   `work/health-tech-ai-enablement/`, `forward-deployed-engineer/`, `llms.txt`, the author bio in `_data/authors.yml`.
-  When it ends, change all of them.
+  The parent self-employed block stays "Sep 2025 – Present" while Ivan is available for new engagements.
 - `sitemap.xml` lastmod for the static pages, JSON-LD `dateModified`, and the "Last updated" date on `/privacy/`.
   Posts: `last_modified_at` when one changes; their sitemap and feed dates follow.
 

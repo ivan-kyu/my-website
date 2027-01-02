@@ -1,6 +1,9 @@
 ---
-title: "AI Enablement Consultant vs. Forward Deployed Engineer: Which One Does Your Team Actually Need?"
-seo_title: "AI Enablement Consultant vs. Forward Deployed Engineer"
+title: "AI Consultant vs Forward Deployed Engineer: Which to Hire"
+seo_title: "AI Consultant vs Forward Deployed Engineer: Which to Hire"
+og_title: "AI Consultant vs Forward Deployed Engineer: Which to Hire"
+title_suffix: false
+last_modified_at: 2027-01-02
 description: "When to hire an AI Enablement Consultant vs. a Forward Deployed Engineer: scope, outputs, timelines, red flags, and how 30-150 person orgs sequence both."
 topic: forward-deployed-engineering
 tags: [fde, ai-engineer, hiring, ai-adoption, ai-readiness-audit]

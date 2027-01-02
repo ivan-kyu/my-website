@@ -33,6 +33,11 @@ permalink: /writing/:title/
 
 plugins:
   - jekyll-feed
+  - jekyll-redirect-from
+
+# Keep the generated redirects.json off the site. Redirect stubs are still built.
+redirect_from:
+  json: false
 
 # The feed: /feed.xml (Atom), the latest 20 posts, full text
 feed:

@@ -1,6 +1,9 @@
 ---
-title: "How to Measure Claude Code Usage on the Team Plan for Under $50/Month"
-seo_title: "Claude Code Telemetry on the Team Plan for Under $50/Month"
+title: "Claude Code Telemetry on the Team Plan for Under $50/Month"
+seo_title: "Claude Code Telemetry on the Team Plan (Under $50/mo)"
+og_title: "Claude Code Telemetry on the Team Plan (Under $50/mo)"
+title_suffix: false
+last_modified_at: 2027-01-02
 description: "Measure Claude Code usage on the Team plan without Enterprise: a sub-$50/month OpenTelemetry pipeline, the settings to deploy, and a dashboard audit."
 topic: agentic-coding
 tags: [claude-code, telemetry, ai-kpis, ai-adoption, developer-productivity]

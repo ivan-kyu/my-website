@@ -26,6 +26,9 @@ tags: [claude-code, telemetry, ai-kpis]
 #   related posts, the feed and article:tag. There are no tag pages.
 #   Before writing: README, "Writing", "How to publish a post" (the reader, the question, SEO and reach).
 # seo_title: "A longer or different title for the browser tab and search results"
+# og_title: "Title for link previews. Defaults to title."
+# title_suffix: false
+#   Skip the " | Ivan Kyuchukov" suffix on the browser tab when the title is already long.
 # last_modified_at: 2027-02-01
 #   When you change the post in a way that matters. Shows "Updated", and goes to the sitemap and feed.
 # featured: true

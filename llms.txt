@@ -10,7 +10,7 @@ Key facts:
 
 - Based in the Oslo area, Norway. Works on-site and remotely, for organizations in Norway, the Nordics and the EU.
 - Background: 10+ years of full-stack experience and 2+ years building LLM systems.
-- Since May 2026: leads AI enablement at a regulated health-tech SaaS.
+- From May 2026 to Dec 2026: led AI enablement at a regulated health-tech SaaS. Available for new AI enablement and FDE engagements.
 - Open to consulting clients now. Available for full-time roles and new contracts from January 2027.
 - EU citizen, eligible to work in Norway and the EU, no sponsorship needed.
 - Languages: English (professional working), Bulgarian (native), Norwegian (elementary).
@@ -27,7 +27,7 @@ Key facts:
 
 All case studies: [Work](https://ivankyu.com/work/).
 
-- [AI enablement at a regulated health-tech SaaS](https://ivankyu.com/work/health-tech-ai-enablement/): About 100 people in R&D and 150 Claude seats; Ivan leads AI enablement since May 2026. Results: Claude Code usage telemetry from none to 24 developers reporting in 22 hours; time to merge for the pilot team from 5 to 3 days; 4 HubSpot support agents from research to production in 4 weeks. Also: 8 R&D leader interviews and a 90-day roadmap with the Chief Architect; a dashboard audit showing 84.3% of spend from automation traffic; CLAUDE.md in 14 repos with about 285 generated claims checked and 13 wrong ones caught; 11 services migrated to .NET 10 in about 1.5 hours, with 25 PRs opened across 5 teams (in review); 12 developer workshops and 9 small-group sessions.
+- [AI enablement at a regulated health-tech SaaS](https://ivankyu.com/work/health-tech-ai-enablement/): About 100 people in R&D and 150 Claude seats; Ivan led AI enablement from May 2026 to Dec 2026. Results: Claude Code usage telemetry from none to 24 developers reporting in 22 hours; time to merge for the pilot team from 5 to 3 days; 4 HubSpot support agents from research to production in 4 weeks. Also: 8 R&D leader interviews and a 90-day roadmap with the Chief Architect; a dashboard audit showing 84.3% of spend from automation traffic; CLAUDE.md in 14 repos with about 285 generated claims checked and 13 wrong ones caught; 11 services migrated to .NET 10 in about 1.5 hours, with 25 PRs opened across 5 teams (in review); 12 developer workshops and 9 small-group sessions.
 - [Collector concierge agent](https://ivankyu.com/work/collector-concierge-agent/): Personal concierge agent for niche collectibles. About 40 tools, a pgvector warehouse with provenance, a 30-day watch, and Langfuse evals. Includes a system architecture write-up.
 - [Brand-audit and lead-gen platform](https://ivankyu.com/work/brand-audit-platform/): LangGraph multi-agent website, brand and marketing audit for a Dutch creative agency, evaluated in Langfuse. Live at https://www.ose-studio.com/audit-tool.
 - [Voice and chat CRM agents](https://ivankyu.com/work/voice-chat-crm-agents/): 5+ production voice and chat agents wired into CRMs for lead qualification, booking and sales roleplay (Vapi.ai, Whisper STT, TTS), at sub-2s latency and 99%+ uptime. AI Engineer at Augmentica Labs, through Oct 2026.
@@ -43,7 +43,7 @@ Notes from deploying AI in real organizations. All posts: [Writing](https://ivan
 
 ## Experience
 
-- Independent AI Engineer / Consultant, Sep 2025 to present. Includes AI enablement at a regulated health-tech SaaS (May 2026 to present), a collector concierge agent for a stealth AI startup in Jakarta (Jun to Oct 2026), and AI Engineer at Augmentica Labs (Sep 2025 to Oct 2026).
+- Independent AI Engineer / Consultant, Sep 2025 to present. Available for new AI enablement and FDE engagements. Includes AI enablement at a regulated health-tech SaaS (May 2026 to Dec 2026), a collector concierge agent for a stealth AI startup in Jakarta (Jun to Oct 2026), and AI Engineer at Augmentica Labs (Sep 2025 to Oct 2026).
 - Senior Backend Engineer at Chiliz (May 2024 to Sep 2025): core engineer on PepperCoin.
 - Backend Engineer at LimeChain (Nov 2022 to May 2024).
 - Full-stack .NET Developer at Accedia (Oct 2019 to Nov 2022).
