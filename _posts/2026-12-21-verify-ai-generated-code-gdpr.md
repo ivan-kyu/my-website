@@ -5,6 +5,7 @@ description: "How to verify AI-generated code under GDPR: an SDLC decision recor
 topic: ai-enablement
 tags: [ai-governance, gdpr, code-review, regulated-industries, health-tech, claude-code]
 cta: company
+last_modified_at: 2027-01-02
 image: /assets/img/og/writing/verify-ai-generated-code-gdpr.png
 image_alt: "Writing: Verify AI-generated code under GDPR, 4 layers of checks. Ivan Kyuchukov."
 takeaways:
@@ -23,7 +24,7 @@ faq:
     a: Vendor defaults and shadow integrations. AI features in SaaS tools that can train on your data until someone switches them off, internal workers that send code to a model vendor with no DPA, and untrusted text (design files, tickets, web pages) that reaches a coding agent as instructions.
 ---
 
-Most AI coding policies in regulated companies fail for the same reason: they are written as 30-page legal memos that forbid everything in theory and verify nothing in CI. In a regulated European health-tech SaaS company handling health data under GDPR, you do not need another vague acceptable-use PDF. You need one standard coding agent, a hard data boundary, 4 layers of pre-merge checks for AI-generated code, and hands-on reviews that catch vendor leaks before they ship.
+Most AI coding policies in regulated companies fail for the same reason: they are written as 30-page legal memos that forbid everything in theory and verify nothing in CI. In a health-tech SaaS company handling health data under GDPR, you do not need another vague acceptable-use PDF. You need one standard coding agent, a hard data boundary, 4 layers of pre-merge checks for AI-generated code, and hands-on reviews that catch vendor leaks before they ship.
 
 This matters to engineers as much as to the DPO. In our internal pulse survey, the **most common blocker to AI adoption was distrust of AI output**, named by more than half of respondents. Senior engineers are right to be skeptical of plausible-looking diffs. Layered verification is not compliance theatre: it is what makes AI-generated code safe to merge. (How we [measured Claude Code adoption](/writing/claude-code-telemetry-team-plan/) alongside that survey is a separate post.)
 

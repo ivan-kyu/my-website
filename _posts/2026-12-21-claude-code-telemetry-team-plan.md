@@ -29,7 +29,7 @@ faq:
 
 You do not need a Claude Enterprise contract to measure Claude Code usage across an engineering organization. On the Claude Team plan, you can export OpenTelemetry metrics and events directly from the CLI into your own collector, store them in a log workspace, and report team-level adoption in Power BI for under $50/month.
 
-When I started leading AI enablement at a regulated European health-tech SaaS company, with about 100 people in R&D and a Claude rollout of about 150 seats, leadership had no visibility into how Claude Code was being used. The assumption was simple: we are on the Team plan, so we cannot get usage telemetry until we upgrade to Enterprise. That assumption was wrong, and proving it wrong changed the whole measurement program.
+When I started leading AI enablement at a health-tech SaaS company, with about 100 people in R&D and a Claude rollout of about 150 seats, leadership had no visibility into how Claude Code was being used. The assumption was simple: we are on the Team plan, so we cannot get usage telemetry until we upgrade to Enterprise. That assumption was wrong, and proving it wrong changed the whole measurement program.
 
 ## What does the Team plan give you, and what is missing?
 

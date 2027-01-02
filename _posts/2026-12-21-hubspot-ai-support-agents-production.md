@@ -27,7 +27,7 @@ faq:
 
 AI support demos always end at the same frame: a clean ticket arrives, an agent writes a polite answer, and everyone claps. In a real CRM, the hard work starts when you wire that agent into production workflows, conditional field rules, tickets synced with other systems, and credit budgets.
 
-While embedded with Customer Support at a regulated European health-tech SaaS company in 2026, I took four HubSpot AI support agents from research to production. Most of the bugs that nearly broke the rollout had nothing to do with prompts. They were race conditions, silent CRM write drops, response limits and documentation drift, and they only show up when you test end to end against real data.
+While embedded with Customer Support at a health-tech SaaS company in 2026, I took four HubSpot AI support agents from research to production. Most of the bugs that nearly broke the rollout had nothing to do with prompts. They were race conditions, silent CRM write drops, response limits and documentation drift, and they only show up when you test end to end against real data.
 
 ## Research first, then rescope around the team's real plan
 
