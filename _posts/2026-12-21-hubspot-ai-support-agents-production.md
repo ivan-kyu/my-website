@@ -1,12 +1,14 @@
 ---
-title: "4 HubSpot Support Agents in 4 Weeks: The Production Bugs Demos Hide"
-seo_title: "4 HubSpot AI Support Agents in 4 Weeks: Production Bugs"
-description: "What breaks when you deploy 4 HubSpot AI support agents in 4 weeks: workflow races, silent write drops, response limits, and credit cost modelling."
+title: "4 HubSpot Support Agents in Production: The Bugs Demos Hide"
+seo_title: "4 HubSpot AI Support Agents in Production: Bugs Demos Hide"
+title_suffix: false
+last_modified_at: 2027-01-02
+description: "What breaks when you deploy 4 HubSpot AI support agents: workflow races, silent write drops, response limits, and credit cost modelling."
 topic: ai-agents
 tags: [hubspot, support-agents, crm, llm-costs, fde, ai-engineer]
 featured: true
 image: /assets/img/og/writing/hubspot-ai-support-agents-production.png
-image_alt: "Writing: 4 HubSpot support agents in 4 weeks, the bugs demos hide. Ivan Kyuchukov."
+image_alt: "Writing: 4 HubSpot support agents in production, the bugs demos hide. Ivan Kyuchukov."
 takeaways:
   - Start HubSpot-native and ship internal drafts before customer-facing auto-replies, and rescope around the Support team's real bottleneck (triage first, not L1 replies first).
   - "Real CRM deployments fail on plumbing, not prompts: default HubSpot workflows overwrote our agent output 45 to 100 seconds after ticket creation, and CRM field rules silently dropped writes for almost every product."
@@ -25,7 +27,7 @@ faq:
 
 AI support demos always end at the same frame: a clean ticket arrives, an agent writes a polite answer, and everyone claps. In a real CRM, the hard work starts when you wire that agent into production workflows, conditional field rules, tickets synced with other systems, and credit budgets.
 
-Over four weeks embedded with Customer Support at a regulated European health-tech SaaS company, I took four HubSpot AI support agents from research to production. Most of the bugs that nearly broke the rollout had nothing to do with prompts. They were race conditions, silent CRM write drops, response limits and documentation drift, and they only show up when you test end to end against real data.
+While embedded with Customer Support at a health-tech SaaS company in 2026, I took four HubSpot AI support agents from research to production. Most of the bugs that nearly broke the rollout had nothing to do with prompts. They were race conditions, silent CRM write drops, response limits and documentation drift, and they only show up when you test end to end against real data.
 
 ## Research first, then rescope around the team's real plan
 
@@ -90,6 +92,8 @@ It is easy to burn through a CRM's AI credit pool in a week if you attach agents
 
 Putting that range in front of leadership *before* switching automation on turned a potential billing surprise into a clear decision: keep manual runs while calibrating, apply exclusion rules, skip L1 on urgent tickets, and automate only the highest-value ticket paths once the unit economics make sense.
 
+Triage and L1 draft replies ran live from Dec 1 to 21, 2026 across 470+ tickets, then were paused when HubSpot hit its credit cap.
+
 ## Onboarding is part of the engineering deliverable
 
 An agent that only its builder knows how to operate dies two weeks after handoff. Once the agents were published, I rewrote the production agent guides at **half their original length**, so busy support staff would actually read them. The Support team adopted those guides as its onboarding material. Alongside the agents, I coached Support to turn a recurring weekly SLA report into a shared Claude skill, so the team can build the next one itself.
@@ -98,4 +102,4 @@ An agent that only its builder knows how to operate dies two weeks after handoff
 
 Taking AI from discovery to production inside a messy enterprise tool is the core of [forward deployed engineering](/forward-deployed-engineer/): sitting with operators, finding the silent CRM bugs that never show up in a benchmark, modelling running cost before automating, and staying through QA and onboarding until the team actually uses what you shipped. The [case study](/work/health-tech-ai-enablement/) shows where these agents fit in the wider rollout, and [AI Enablement Consultant vs. Forward Deployed Engineer](/writing/ai-enablement-vs-forward-deployed-engineer/) explains when a company needs which.
 
-If you are hiring a Forward Deployed Engineer or AI Engineer, full-time or contract, in Oslo, the Nordics, the EU or remote, see my background and availability on my [Forward Deployed Engineer page](/forward-deployed-engineer/). If you want support agents built into your own CRM or helpdesk, see [AI enablement](/ai-enablement/).
+If you are hiring a Forward Deployed Engineer or AI Engineer, full-time or contract, in Sofia, Oslo, the Nordics, the EU or remote, see my background and availability on my [Forward Deployed Engineer page](/forward-deployed-engineer/). If you want support agents built into your own CRM or helpdesk, see [AI enablement](/ai-enablement/).

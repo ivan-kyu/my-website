@@ -10,7 +10,7 @@
           {
             "@type": "BlogPosting",
             "@id": {{ url | append: "#article" | jsonify }},
-            "headline": {{ page.title | jsonify }},
+            "headline": {{ page.seo_title | default: page.title | jsonify }},
             "description": {{ description | jsonify }},
             "url": {{ url | jsonify }},
             "mainEntityOfPage": { "@id": {{ url | append: "#webpage" | jsonify }} },

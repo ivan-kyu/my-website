@@ -20,7 +20,10 @@
   {%- assign description = topic.description | strip -%}
 {%- else -%}
   {%- assign title = page.title -%}
-  {%- assign doc_title = page.seo_title | default: page.title | append: " | Ivan Kyuchukov" -%}
+  {%- assign doc_title = page.seo_title | default: page.title -%}
+  {%- unless page.title_suffix == false -%}
+    {%- assign doc_title = doc_title | append: " | Ivan Kyuchukov" -%}
+  {%- endunless -%}
   {%- assign description = page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 155 -%}
 {%- endif -%}
 {%- assign og_title = page.og_title | default: title -%}

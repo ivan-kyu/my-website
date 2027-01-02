@@ -25,7 +25,7 @@ Every page, and every post, serves one of two ways to work with me. Each post sh
      `ai-agents` double as proof of building.
 
 What makes the writing worth finding: first-hand work with real numbers, in a regulated company. Claude Code telemetry
-from none to 24 developers in 22 hours, time to merge from 5 to 3 days, 4 support agents in 4 weeks. Generic AI
+from none to 24 developers in 22 hours, time to merge from 5 to 3 days, 4 support agents from discovery to live rollout. Generic AI
 explainers are everywhere; what a buyer or a hiring manager can't find elsewhere is what happened when someone did the
 work.
 
@@ -257,7 +257,7 @@ generic: `claude-code`, not `ai`. Tags don't get pages; they pick related posts,
 - Company path: how to roll out Claude Code to an engineering team (`agentic-coding`); Claude Code usage telemetry,
   from none to 24 developers in 22 hours (`agentic-coding`); time to merge as a first AI KPI (`agentic-coding`);
   rules for AI-written code in a GDPR-bound company (`agentic-coding`); what an AI-readiness audit covers and what
-  you get (`ai-enablement`); 4 HubSpot support agents in 4 weeks (`ai-agents`); modelling what agents will cost
+  you get (`ai-enablement`); 4 HubSpot support agents in production (`ai-agents`); modelling what agents will cost
   before building them (`ai-agents`).
 - Role path: what a Forward Deployed Engineer does (`forward-deployed-engineering`); a concierge agent with an evals
   harness, from spec to delivery (`forward-deployed-engineering`); from backend engineer to Forward Deployed Engineer
@@ -301,9 +301,9 @@ sitemap. Better: publish here first.
 
 - January 2027 availability: home (role card, Contact), `forward-deployed-engineer/` (hero note, In short, facts,
   FAQ), `llms.txt`, and "What the site sells" in this README.
-- "Since May 2026" / "May 2026 – Present" for the health-tech client: home Experience, `ai-enablement/`,
+- "May 2026 – Dec 2026" for the health-tech SaaS engagement: home Experience, `ai-enablement/`,
   `work/health-tech-ai-enablement/`, `forward-deployed-engineer/`, `llms.txt`, the author bio in `_data/authors.yml`.
-  When it ends, change all of them.
+  The parent self-employed block stays "Sep 2025 – Present" while Ivan is available for new engagements.
 - `sitemap.xml` lastmod for the static pages, JSON-LD `dateModified`, and the "Last updated" date on `/privacy/`.
   Posts: `last_modified_at` when one changes; their sitemap and feed dates follow.
 

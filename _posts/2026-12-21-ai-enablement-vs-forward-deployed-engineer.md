@@ -1,6 +1,9 @@
 ---
-title: "AI Enablement Consultant vs. Forward Deployed Engineer: Which One Does Your Team Actually Need?"
-seo_title: "AI Enablement Consultant vs. Forward Deployed Engineer"
+title: "AI Consultant vs Forward Deployed Engineer: Which to Hire"
+seo_title: "AI Consultant vs Forward Deployed Engineer: Which to Hire"
+og_title: "AI Consultant vs Forward Deployed Engineer: Which to Hire"
+title_suffix: false
+last_modified_at: 2027-01-02
 description: "When to hire an AI Enablement Consultant vs. a Forward Deployed Engineer: scope, outputs, timelines, red flags, and how 30-150 person orgs sequence both."
 topic: forward-deployed-engineering
 tags: [fde, ai-engineer, hiring, ai-adoption, ai-readiness-audit]
@@ -50,7 +53,7 @@ You need [AI enablement](/ai-enablement/) when your symptoms look like this:
 - **Regulated data paralysis.** Legal and security are nervous about GDPR, health data or customer confidentiality, so teams either freeze or build shadow workflows without Data Processing Agreements.
 - **Non-engineering teams left behind.** Support, product owners, sales and operations want help turning repetitive work into agents or skills, but engineering has no spare time to coach them.
 
-In that situation, an AI Enablement Consultant does more than run a generic "prompt engineering 101" workshop. Done properly, the work looks like what I do at a regulated European health-tech SaaS company ([case study](/work/health-tech-ai-enablement/)): a [sub-$50/month OpenTelemetry pipeline](/writing/claude-code-telemetry-team-plan/) so usage is measured, an enforceable SDLC decision record with [GDPR data boundaries and pre-merge checks](/writing/verify-ai-generated-code-gdpr/), small-group coaching on real backlog tasks, and concrete KPIs agreed with leadership before spend grows.
+In that situation, an AI Enablement Consultant does more than run a generic "prompt engineering 101" workshop. Done properly, the work looks like what I did at a health-tech SaaS company ([case study](/work/health-tech-ai-enablement/)): a [sub-$50/month OpenTelemetry pipeline](/writing/claude-code-telemetry-team-plan/) so usage is measured, an enforceable SDLC decision record with [GDPR data boundaries and pre-merge checks](/writing/verify-ai-generated-code-gdpr/), small-group coaching on real backlog tasks, and concrete KPIs agreed with leadership before spend grows.
 
 If you are not sure where to begin, that is what an [AI-readiness audit](/ai-readiness-audit/) is for: mapping how the work actually flows today, picking the two or three use cases worth funding, modelling running costs, and laying out a 90-day plan before you commit to headcount or vendor contracts.
 
@@ -65,7 +68,7 @@ You need a [Forward Deployed Engineer](/forward-deployed-engineer/) when your sy
 - **Unit economics must be modelled before launch.** Automating a workflow without modelling the token or credit burn per day is how teams end up with a five-figure monthly surprise.
 - **Discovery and engineering cannot be split.** Handing a 40-page requirements document from a business analyst to an isolated backend team fails for AI systems, because edge cases only appear once real users test real outputs. An FDE sits with operators, runs QA loops with domain experts, fixes defects the same day, and writes the handoff guides.
 
-That is the core of forward deployed work, whether it is [four production HubSpot support agents in four weeks](/writing/hubspot-ai-support-agents-production/) for an internal support team, or a multi-source concierge agent with an eval harness, owned from architecture to delivery, for an AI startup.
+That is the core of forward deployed work, whether it is [four production HubSpot support agents](/writing/hubspot-ai-support-agents-production/) for an internal support team, or a multi-source concierge agent with an eval harness, owned from architecture to delivery, for an AI startup.
 
 ## When you need both, and in what order
 
