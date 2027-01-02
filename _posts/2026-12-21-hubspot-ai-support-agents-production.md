@@ -1,12 +1,14 @@
 ---
-title: "4 HubSpot Support Agents in 4 Weeks: The Production Bugs Demos Hide"
-seo_title: "4 HubSpot AI Support Agents in 4 Weeks: Production Bugs"
-description: "What breaks when you deploy 4 HubSpot AI support agents in 4 weeks: workflow races, silent write drops, response limits, and credit cost modelling."
+title: "4 HubSpot Support Agents in Production: The Bugs Demos Hide"
+seo_title: "4 HubSpot AI Support Agents in Production: Bugs Demos Hide"
+title_suffix: false
+last_modified_at: 2027-01-02
+description: "What breaks when you deploy 4 HubSpot AI support agents: workflow races, silent write drops, response limits, and credit cost modelling."
 topic: ai-agents
 tags: [hubspot, support-agents, crm, llm-costs, fde, ai-engineer]
 featured: true
 image: /assets/img/og/writing/hubspot-ai-support-agents-production.png
-image_alt: "Writing: 4 HubSpot support agents in 4 weeks, the bugs demos hide. Ivan Kyuchukov."
+image_alt: "Writing: 4 HubSpot support agents in production, the bugs demos hide. Ivan Kyuchukov."
 takeaways:
   - Start HubSpot-native and ship internal drafts before customer-facing auto-replies, and rescope around the Support team's real bottleneck (triage first, not L1 replies first).
   - "Real CRM deployments fail on plumbing, not prompts: default HubSpot workflows overwrote our agent output 45 to 100 seconds after ticket creation, and CRM field rules silently dropped writes for almost every product."
@@ -25,7 +27,7 @@ faq:
 
 AI support demos always end at the same frame: a clean ticket arrives, an agent writes a polite answer, and everyone claps. In a real CRM, the hard work starts when you wire that agent into production workflows, conditional field rules, tickets synced with other systems, and credit budgets.
 
-Over four weeks embedded with Customer Support at a regulated European health-tech SaaS company, I took four HubSpot AI support agents from research to production. Most of the bugs that nearly broke the rollout had nothing to do with prompts. They were race conditions, silent CRM write drops, response limits and documentation drift, and they only show up when you test end to end against real data.
+While embedded with Customer Support at a regulated European health-tech SaaS company in 2026, I took four HubSpot AI support agents from research to production. Most of the bugs that nearly broke the rollout had nothing to do with prompts. They were race conditions, silent CRM write drops, response limits and documentation drift, and they only show up when you test end to end against real data.
 
 ## Research first, then rescope around the team's real plan
 
@@ -89,6 +91,8 @@ We also queued **8 real support topics** into the KB Article Drafter, with the s
 It is easy to burn through a CRM's AI credit pool in a week if you attach agents to every incoming ticket without doing the math. Before automating triggers, I modelled the credit burn against actual ticket volume. With triage and L1 draft replies running automatically on every ticket, the model came to **roughly 70 to 360 HubSpot credits per ticket**. At 50 tickets a day, that is 3,500 to 18,000 credits a day.
 
 Putting that range in front of leadership *before* switching automation on turned a potential billing surprise into a clear decision: keep manual runs while calibrating, apply exclusion rules, skip L1 on urgent tickets, and automate only the highest-value ticket paths once the unit economics make sense.
+
+Triage and L1 draft replies ran live from Dec 1 to 21, 2026 across 470+ tickets, then were paused when HubSpot hit its credit cap.
 
 ## Onboarding is part of the engineering deliverable
 

@@ -68,7 +68,7 @@ You need a [Forward Deployed Engineer](/forward-deployed-engineer/) when your sy
 - **Unit economics must be modelled before launch.** Automating a workflow without modelling the token or credit burn per day is how teams end up with a five-figure monthly surprise.
 - **Discovery and engineering cannot be split.** Handing a 40-page requirements document from a business analyst to an isolated backend team fails for AI systems, because edge cases only appear once real users test real outputs. An FDE sits with operators, runs QA loops with domain experts, fixes defects the same day, and writes the handoff guides.
 
-That is the core of forward deployed work, whether it is [four production HubSpot support agents in four weeks](/writing/hubspot-ai-support-agents-production/) for an internal support team, or a multi-source concierge agent with an eval harness, owned from architecture to delivery, for an AI startup.
+That is the core of forward deployed work, whether it is [four production HubSpot support agents](/writing/hubspot-ai-support-agents-production/) for an internal support team, or a multi-source concierge agent with an eval harness, owned from architecture to delivery, for an AI startup.
 
 ## When you need both, and in what order
 
