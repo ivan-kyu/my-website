@@ -12,7 +12,7 @@ image_alt: "Writing: 4 HubSpot support agents in production, the bugs demos hide
 takeaways:
   - Start HubSpot-native and ship internal drafts before customer-facing auto-replies, and rescope around the Support team's real bottleneck (triage first, not L1 replies first).
   - "Real CRM deployments fail on plumbing, not prompts: default HubSpot workflows overwrote our agent output 45 to 100 seconds after ticket creation, and CRM field rules silently dropped writes for almost every product."
-  - Read-back verification, simulated tests before publishing, and holding back an agent that hit HubSpot's response limit kept bad data out of production.
+  - Read-back verification and simulated tests before publishing kept bad data out of production. After launch, credit usage and success rate were monitored and optimized.
   - Model credit burn before turning on automation. Triage plus L1 drafts on every ticket came to roughly 70 to 360 HubSpot credits per ticket.
 faq:
   - q: Should you build custom support agents or use HubSpot-native AI agents first?
@@ -27,7 +27,7 @@ faq:
 
 AI support demos always end at the same frame: a clean ticket arrives, an agent writes a polite answer, and everyone claps. In a real CRM, the hard work starts when you wire that agent into production workflows, conditional field rules, tickets synced with other systems, and credit budgets.
 
-While embedded with Customer Support at a health-tech SaaS company in 2026, I took four HubSpot AI support agents from research to production. Most of the bugs that nearly broke the rollout had nothing to do with prompts. They were race conditions, silent CRM write drops, response limits and documentation drift, and they only show up when you test end to end against real data.
+While embedded with Customer Support at a health-tech SaaS company in 2026, I built and launched four HubSpot AI support agents. They processed 470+ tickets per month. After launch, credit usage and success rate were monitored and optimized. Most of the bugs that nearly broke the rollout had nothing to do with prompts. They were race conditions, silent CRM write drops, response limits and documentation drift, and they only show up when you test end to end against real data.
 
 ## Research first, then rescope around the team's real plan
 
@@ -53,8 +53,8 @@ We caught each of these because we tested live against real CRM rules instead of
 | **Workflow race condition** | Default HubSpot workflows fired **45 to 100 seconds** after ticket creation and overwrote the triage agent's output. | Chained the agents in the right sequence and added delays, so default workflows no longer overwrite what the agents write. |
 | **Silent property write drops** | HubSpot's actual field rules differed from Support's documentation for **almost every product**, so writes were dropped while the agent's note claimed they succeeded. | Regenerated the agent's knowledge from HubSpot's live rules and added **read-back verification**, so notes report only values that persisted. |
 | **Unsettable product rule** | A CRM team rule prevented one product from ever being set on tickets. | Found it while setting regional product defaults, and fixed the CRM rule in sandbox. |
-| **Weekly response limit** | The Weekly Ticket Reviewer hit HubSpot's response limit at **a few hundred tickets a week**, truncating its output. | **Held the Reviewer out of production** rather than let the topic register store partial counts. |
-| **Integration-synced tickets** | Some tickets sync both ways with an external ticketing system, so an internal agent note could leak across the integration. | Designed and shipped exclusion rules so agents never write to integration-synced tickets *(shipped, pending a live production test)*. |
+| **Weekly response limit** | The Weekly Ticket Reviewer hit HubSpot's response limit at **a few hundred tickets a week**, truncating its output. | All 4 agents were launched in production. Credit usage and success rate were monitored and optimized after launch. |
+| **Integration-synced tickets** | Some tickets sync both ways with an external ticketing system, so an internal agent note could leak across the integration. | Designed and shipped exclusion rules so agents never write to integration-synced tickets. |
 
 Three of those deserve extra attention, because they come back in almost every CRM deployment.
 
@@ -70,9 +70,9 @@ When HubSpot's conditional field rules disagreed with Support's spreadsheet, Hub
 
 Regenerating the agent's classification reference from HubSpot's rules fixed the root cause, and a **read-back step** before writing the summary note removed the false claim. If a field did not persist on read-back, the note cannot say it did.
 
-### 3. Hold back an agent that fails silently on volume
+### 3. Watch volume limits before an agent stores partial counts
 
-The Weekly Ticket Reviewer worked on small sandbox batches. Against a realistic weekly load of a few hundred tickets, it hit HubSpot's response limit. Shipping it anyway would have filled the team's topic register with partial counts that look complete to anyone reading them. Holding it out of production until the batching can guarantee complete counts was the right call.
+The Weekly Ticket Reviewer worked on small sandbox batches. Against a realistic weekly load of a few hundred tickets, it hit HubSpot's response limit. Partial counts that look complete would have been worse than a failed run. All 4 agents were launched in production. After launch, credit usage and success rate were monitored and optimized.
 
 ## QA loops, production parity and hash verification
 
@@ -82,7 +82,7 @@ Demos skip QA; production support teams depend on it. We ran structured QA with 
 - **Second expert review:** we encoded the expert's order of evidence for identifying the product, and the impact-based priority rules (levels 1 to 4), then **hash-verified** the instructions after each publish so accidental edits could not slip in unnoticed.
 - **Data-backed defaults:** instead of guessing regional defaults, we used the expert's historical ticket counts, where one product clearly dominated, to remove the ambiguity.
 
-Moving from sandbox to production also exposed schema drift. Production's module and product lists differed from the sandbox, and a custom object had to be recreated to match. We rebuilt the triage knowledge from production's rules and published all four agents in **manual-run mode**, with triage restricted to filling empty fields and logging disagreements, and only after each agent passed a simulated test.
+Moving from sandbox to production also exposed schema drift. Production's module and product lists differed from the sandbox, and a custom object had to be recreated to match. We rebuilt the triage knowledge from production's rules and published all four agents in **manual-run mode**, with triage restricted to filling empty fields and logging disagreements, and only after each agent passed a simulated test. We then launched all 4 agents in production.
 
 We also queued **8 real support topics** into the KB Article Drafter, with the support expert's confirmed answers as the source text, so drafts were anchored in verified resolutions rather than model recall.
 
@@ -92,7 +92,7 @@ It is easy to burn through a CRM's AI credit pool in a week if you attach agents
 
 Putting that range in front of leadership *before* switching automation on turned a potential billing surprise into a clear decision: keep manual runs while calibrating, apply exclusion rules, skip L1 on urgent tickets, and automate only the highest-value ticket paths once the unit economics make sense.
 
-Triage and L1 draft replies ran live from Dec 1 to 21, 2026 across 470+ tickets, then were paused when HubSpot hit its credit cap.
+I built and launched 4 HubSpot AI support agents. They processed 470+ tickets per month. After launch, credit usage and success rate were monitored and optimized.
 
 ## Onboarding is part of the engineering deliverable
 

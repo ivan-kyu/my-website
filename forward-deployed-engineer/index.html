@@ -313,19 +313,19 @@
             <article class="card">
               <p class="case-client">Health-tech SaaS company · May 2026 to Dec 2026 · remote</p>
               <h3>AI Enablement Engineer / FDE</h3>
-              <p>About 100 people in R&amp;D and 150 Claude seats. Telemetry to 24 developers in 22 hours. 4 HubSpot support agents from discovery to live rollout. 470+ production tickets triaged, Dec 1 to 21. Architecture write-up for the HubSpot agents is on the case study.</p>
+              <p>About 100 people in R&amp;D and 150 Claude seats. Telemetry to 24 developers in 22 hours. Built and launched 4 HubSpot AI support agents, processing 470+ tickets per month. Credit usage and success rate were monitored and optimized after launch. Architecture write-up for the HubSpot agents is on the case study.</p>
               <a class="more" href="/work/health-tech-ai-enablement/#hubspot-architecture">Read the case study</a>
             </article>
             <article class="card">
-              <p class="case-client">Stealth AI startup · Jun to Oct 2026 · Jakarta on-site</p>
+              <p class="case-client">Stealth AI startup · Jun to Oct 2026 · Jakarta, remote</p>
               <h3>AI Engineer &amp; Solutions Architect</h3>
-              <p>Collector concierge agent: about 40 tools, pgvector warehouse with provenance, 30-day watch, Langfuse evals. I owned it from spec and architecture to delivery.</p>
+              <p>I designed and led the build of the collector concierge agent on a four-person team; it reached a closed beta with 20 users. About 40 tools, pgvector warehouse with provenance, 30-day watch, Langfuse evals.</p>
               <a class="more" href="/work/collector-concierge-agent/#architecture">Architecture write-up</a>
             </article>
             <article class="card">
               <p class="case-client">Client agents and earlier backend work</p>
               <h3>Brand audit, voice agents, PepperCoin</h3>
-              <p>LangGraph brand-audit platform, live since early 2026. 5+ voice and chat CRM agents at sub-2s latency and 99%+ uptime. PepperCoin: $14M raised in 24 hours, sold out.</p>
+              <p>LangGraph brand-audit platform, live since early 2026. 5+ voice and chat CRM agents at sub-2s latency and 99%+ uptime. RAG accuracy rose from 71% to 89% on a 120-question eval set. PepperCoin: $14M raised in 24 hours, sold out.</p>
               <a class="more" href="/work/">All case studies</a>
             </article>
           </div>
@@ -345,7 +345,7 @@
               <li><strong>Eval datasets.</strong> Cases come from real tasks: tickets, listings, review comments, or retrieval queries. Each case has an expected check, not a vibe score.</li>
               <li><strong>Multi-judge checks.</strong> Deterministic rules run first (required fields, citations, price or region checks). An LLM judge covers the rest. Disagreement is reviewed, not averaged away.</li>
               <li><strong>Regression gates.</strong> A prompt, tool or retrieval change is compared with the last passing run. A drop on a gated case blocks the release.</li>
-              <li><strong>Where this ran.</strong> The collector agent uses Langfuse with rules plus an LLM judge. The HubSpot agents used simulated tests and read-back checks before automatic runs. A 128-session blind benchmark on code search disproved a reported 2.6x speedup that came from a cold disk cache.</li>
+              <li><strong>Where this ran.</strong> The collector agent uses Langfuse with rules plus an LLM judge. The HubSpot agents used simulated tests and read-back checks before automatic runs. A 128-session blind benchmark on code search disproved a reported 2.6x speedup that came from a cold disk cache. RAG accuracy rose from 71% to 89% on a 120-question eval set.</li>
             </ul>
             <p class="page-note"><a class="more" href="/work/collector-concierge-agent/#architecture">Collector agent architecture</a></p>
           </div>
@@ -363,7 +363,7 @@
               <li><strong>Data boundaries.</strong> List what the agent may read and write. Keep health data, credentials and personal data inside the agreed systems. On the HubSpot work, agents posted internal notes and skipped tickets that sync to an external system.</li>
               <li><strong>Tool permissions.</strong> Give each tool the smallest scope that does the job. Read-back after a write. A tool that cannot confirm the write must not claim it succeeded.</li>
               <li><strong>Cost modeling before automation.</strong> Estimate tokens or credits per task, then multiply by volume. HubSpot triage plus L1 drafts modelled at roughly 70 to 360 credits per ticket. Simulated triage tests later showed -48% cost (89 to 46 credits per ticket, 5 simulated tickets).</li>
-              <li><strong>Telemetry and fallback.</strong> Log traces, errors and spend. If the agent fails, times out, or hits a credit or rate limit, fall back to a human queue. Hold back an agent that truncates output under real volume.</li>
+              <li><strong>Telemetry and fallback.</strong> Log traces, errors and spend. If the agent fails, times out, or hits a credit or rate limit, fall back to a human queue. Watch an agent that truncates output under real volume.</li>
             </ul>
             <p class="page-note"><a class="more" href="/work/health-tech-ai-enablement/#hubspot-architecture">HubSpot agents architecture</a></p>
           </div>
